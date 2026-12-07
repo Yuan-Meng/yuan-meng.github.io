@@ -40,6 +40,10 @@
       "in": [],
       "out": []
     },
+    "/notes/loss/": {
+      "in": [],
+      "out": []
+    },
     "/notes/meta_reflection/": {
       "in": [],
       "out": []
@@ -130,10 +134,10 @@
     },
     "/posts/generative_recommendation/": {
       "in": [
-        "/posts/ml_infra_interviews/",
         "/posts/mle_interviews_2.0/",
         "/posts/mle_interviews_2.0/",
-        "/posts/mle_interviews_2.0/"
+        "/posts/mle_interviews_2.0/",
+        "/posts/ml_infra_interviews/"
       ],
       "out": [
         "/posts/ebr/",
@@ -237,10 +241,10 @@
     },
     "/posts/seq_user_modeling/": {
       "in": [
-        "/posts/generative_recommendation/",
-        "/posts/hardware_aware_transformers/",
+        "/posts/mle_interviews_2.0/",
         "/posts/ml_infra_interviews/",
-        "/posts/mle_interviews_2.0/"
+        "/posts/generative_recommendation/",
+        "/posts/hardware_aware_transformers/"
       ],
       "out": [
         "/posts/attention_as_dict/",
@@ -302,6 +306,11 @@
       "permalink": "/notes/how_i_read_papers/",
       "section": "notes",
       "title": "How I Read Papers for Blogposts"
+    },
+    "/notes/loss/": {
+      "permalink": "/notes/loss/",
+      "section": "notes",
+      "title": "You Can Only Lose What You've Got"
     },
     "/notes/meta_reflection/": {
       "permalink": "/notes/meta_reflection/",

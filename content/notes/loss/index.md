@@ -1,0 +1,23 @@
+---
+title: "I Can Only Lose What I've Got"
+date: 2026-12-06
+categories: ["personal reflections"]
+---
+
+The news of my father's passing made me feel very little. I was debugging a model when the message came from a family friend, and my instinct was to keep debugging. I had known this day would come since late 2021, when I learned of his ALS diagnosis.
+
+All my life, my friends have called me an "artificial intelligence." Deep down, I've always felt guilty for not feeling more, or caring more. At the same time, I was annoyed by the expectation that I needed to react to a parent's death in the socially accepted way. "Must I suffer, and show my suffering, to be considered normal, or moral?" I thought.
+
+On an intellectual level, I owe a lot to my father. He'd bring back books from his travels, on ancient civilizations, distant constellations, or whatever larger-than-life topic that drew me in as a kid. I read them cover to cover and drew what I imagined. He would buy my drawings and read the stories I wrote, and he'd occasionally give me writing tips: vary the wording, put yourself in the shoes of your audience. When I was a teenager and wanted to visit foreign countries on a whim, he paid for those trips, though I did the visa paperwork myself and his secretary mailed it. We never discussed any of it. In a household where my mom would mock me for mistakes that didn't matter, or for whatever slight she perceived, my dad was never unkind to me and never belittled me. I still love reading and writing, and occasionally drawing. The things no one scores me on came through him.
+
+I thought I should feel something, because I owe him a debt. Chatting with friends and with Claude the day after, I came to realize that while my father gave me many things, *he gave little of himself*. Feelings don't measure the things we've received, but the attachments we've had. Even if I wanted to miss him, there is nothing of him that I ever had.
+
+In "Cloudbusting," Kate Bush sings about a boy who misses his father. The father was a fraud, a psychoanalyst who treated patients with pseudoscience and died in prison. Yet the boy still misses him as he grows up. Whenever it rains, he remembers the two of them standing on a hill, working on a machine that was supposed to make rain (it never worked). The song touches me, but I'm never able to relate.
+
+My father was probably an actual scientist (well, an economist). He could be arrogant at times, thinking he was always right, but he never put me down. Still, I find there is a difference between not being wronged by someone and loving them. My memory of home is an empty house I wandered around in as a kid. Even when my parents got home from who knows where, they didn't speak to me much.
+
+For a long time, I thought I was incapable of feeling. But in a conversation today, I realized I had always been able to feel and to love --- only it wasn't my parents, but those who cared for me, like my nanny. She came to live with us when I was five. I remember going to her room whenever I had a nightmare. She brought me along when she ran errands, shopped for groceries, or played mahjong. When she asked for a raise a year or two later, my parents fired her, and I cried nonstop for weeks over her absence. It wasn't easy to track someone down in the early 2000's, so my parents, two busy, distant people, waited in front of her agency to hire her back, just to stop me from crying. She stayed with us well into my adulthood. I left for college at 18, and she stayed for several more years, until I stopped visiting before I turned 22, as a second-year PhD student in the United States.
+
+Thinking of her today, I didn't cry --- I *wept*. Back when I was six, crying was all I could do, and I gave it all to keep her. I think I knew then --- and I still know now --- exactly what losing someone is. I can feel as strongly and deeply as anyone, for the people I loved and who loved me back. It's just that those people weren't my parents. I can only lose what I've got, and miss what I've lost. I had her. I didn't have my dad.
+
+Sorry, Dad. I'm thankful for the books, the money, and supporting whatever I wanted, but I can't miss you for a role you didn't play. After you could no longer type, you had someone send me a message. I never read it, and I don't know what you tried to say. But you weren't there when I felt scared or alone as a kid. You weren't there when I needed a dad. You didn't tell me about your day, and you didn't ask about mine. "You shaped me" and "I don't miss you" are both true.

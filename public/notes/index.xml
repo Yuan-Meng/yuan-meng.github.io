@@ -12,6 +12,13 @@
     <lastBuildDate>Mon, 01 Jan 0001 00:00:00 +0000</lastBuildDate>
     <atom:link href="http://localhost:1313/notes/index.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>I Can Only Lose What I&#39;ve Got</title>
+      <link>http://localhost:1313/notes/loss/</link>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate><author>mycaptainmy@gmail.com (Yuan Meng)</author>
+      <guid>http://localhost:1313/notes/loss/</guid>
+      <description>&lt;p&gt;The news of my father&amp;rsquo;s passing made me feel very little. I was debugging a model when the message came from a family friend, and my instinct was to keep debugging. I had known this day would come since late 2021, when I learned of his ALS diagnosis.&lt;/p&gt;&#xA;&lt;p&gt;All my life, my friends have called me an &amp;ldquo;artificial intelligence.&amp;rdquo; Deep down, I&amp;rsquo;ve always felt guilty for not feeling more, or caring more. At the same time, I was annoyed by the expectation that I needed to react to a parent&amp;rsquo;s death in the socially accepted way. &amp;ldquo;Must I suffer, and show my suffering, to be considered normal, or moral?&amp;rdquo; I thought.&lt;/p&gt;</description>
+    </item>
+    <item>
       <title>Since Joining Meta</title>
       <link>http://localhost:1313/notes/meta_reflection/</link>
       <pubDate>Sat, 03 Oct 2026 00:00:00 +0000</pubDate><author>mycaptainmy@gmail.com (Yuan Meng)</author>
