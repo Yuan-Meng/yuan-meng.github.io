@@ -16,6 +16,10 @@
       "in": [],
       "out": []
     },
+    "/notes/bereavement/": {
+      "in": [],
+      "out": []
+    },
     "/notes/birthday_2024/": {
       "in": [],
       "out": []
@@ -37,10 +41,6 @@
       "out": []
     },
     "/notes/how_i_read_papers/": {
-      "in": [],
-      "out": []
-    },
-    "/notes/loss/": {
       "in": [],
       "out": []
     },
@@ -98,8 +98,9 @@
     },
     "/posts/attention_as_dict/": {
       "in": [
-        "/posts/generative_recommendation/",
+        "/posts/rep_learning_primitives/",
         "/posts/hardware_aware_transformers/",
+        "/posts/generative_recommendation/",
         "/posts/seq_user_modeling/"
       ],
       "out": []
@@ -126,6 +127,7 @@
     },
     "/posts/ebr/": {
       "in": [
+        "/posts/rep_learning_primitives/",
         "/posts/generative_recommendation/",
         "/posts/seq_user_modeling/",
         "/notes/rag/"
@@ -134,10 +136,10 @@
     },
     "/posts/generative_recommendation/": {
       "in": [
+        "/posts/ml_infra_interviews/",
         "/posts/mle_interviews_2.0/",
         "/posts/mle_interviews_2.0/",
-        "/posts/mle_interviews_2.0/",
-        "/posts/ml_infra_interviews/"
+        "/posts/mle_interviews_2.0/"
       ],
       "out": [
         "/posts/ebr/",
@@ -217,12 +219,14 @@
     },
     "/posts/mtml/": {
       "in": [
+        "/posts/rep_learning_primitives/",
         "/posts/seq_user_modeling/"
       ],
       "out": []
     },
     "/posts/negative_sampling/": {
       "in": [
+        "/posts/rep_learning_primitives/",
         "/posts/seq_user_modeling/"
       ],
       "out": []
@@ -239,12 +243,23 @@
       "in": [],
       "out": []
     },
+    "/posts/rep_learning_primitives/": {
+      "in": [],
+      "out": [
+        "/posts/negative_sampling/",
+        "/posts/attention_as_dict/",
+        "/posts/seq_user_modeling/",
+        "/posts/ebr/",
+        "/posts/mtml/"
+      ]
+    },
     "/posts/seq_user_modeling/": {
       "in": [
-        "/posts/mle_interviews_2.0/",
-        "/posts/ml_infra_interviews/",
+        "/posts/rep_learning_primitives/",
+        "/posts/hardware_aware_transformers/",
         "/posts/generative_recommendation/",
-        "/posts/hardware_aware_transformers/"
+        "/posts/ml_infra_interviews/",
+        "/posts/mle_interviews_2.0/"
       ],
       "out": [
         "/posts/attention_as_dict/",
@@ -277,6 +292,11 @@
       "section": "notes",
       "title": "What Makes Deep Learning Ranking Beautiful"
     },
+    "/notes/bereavement/": {
+      "permalink": "/notes/bereavement/",
+      "section": "notes",
+      "title": "I Can Only Lose What I've Got"
+    },
     "/notes/birthday_2024/": {
       "permalink": "/notes/birthday_2024/",
       "section": "notes",
@@ -306,11 +326,6 @@
       "permalink": "/notes/how_i_read_papers/",
       "section": "notes",
       "title": "How I Read Papers for Blogposts"
-    },
-    "/notes/loss/": {
-      "permalink": "/notes/loss/",
-      "section": "notes",
-      "title": "You Can Only Lose What You've Got"
     },
     "/notes/meta_reflection/": {
       "permalink": "/notes/meta_reflection/",
@@ -476,6 +491,11 @@
       "permalink": "/posts/reasoning_models/",
       "section": "posts",
       "title": "What Does a Recommendation Model Get from Reasoning?"
+    },
+    "/posts/rep_learning_primitives/": {
+      "permalink": "/posts/rep_learning_primitives/",
+      "section": "posts",
+      "title": "Primitives of Representation Learning"
     },
     "/posts/seq_user_modeling/": {
       "permalink": "/posts/seq_user_modeling/",
