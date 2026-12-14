@@ -16,13 +16,11 @@ In life, you get to know someone by looking at the people around them (a social 
 
 Having worked on both graph and sequence models, it occurred to me how a sequence is a graph in disguise: nodes are items and user states $(u, t)$ over time; edges connect past and future states and each state to items engaged at that moment. Oh but not just these two --- all representation learning models can be described with a few primitives.
 
-One model morphs into another by changing one primitive at a time. I've been trying to be "productive" for so long --- this post is my theoretical indulgence. Perhaps the theory also sheds light on where models must overlap and where they can't.
+One model morphs into another by changing one primitive at a time. I've been trying to be "productive" for so long --- this post is my theoretical indulgence. Theory also sheds light on where models must overlap and where they can't. Let's run with a toy engagement log.
 
-So let me replay the epiphany on a log of six rows, and follow it as far as it goes.
+# One Engagement Log, Three Readings
 
-# One Log, Three Readings
-
-Two users, three items, two brands:
+Two users $u$ and $v$ engaged with three items from two brands:
 
 | Day | User | Item | Brand |
 |---|---|---|---|
@@ -33,10 +31,10 @@ Two users, three items, two brands:
 | 3 | $v$ | $i_3$ | $B$ |
 | 4 | $u$ | $i_1$ | $A$ |
 
-These six rows can be read three ways.
+These six logged engagement rows can be read three ways.
 
-1. **A sequence per user.** Sort each user's rows by day. $u$ engaged with $i_1 \to i_2 \to i_3 \to i_1$, and $v$ with $i_2 \to i_3$. This is what a sequence model reads.
-2. **A graph that keeps time.** Give each user one node per moment, a *state* $(u, t)$. Draw a *then* edge from each state to the same user's next state, and an *engaged* edge from each state to its item. Nothing is lost: follow the *then* edges, read the item at each stop, and the sequences come back.
+1. **A sequence per user.** Sort each user's rows by day. $u$ engaged with $i_1 \to i_2 \to i_3 \to i_1$, and $v$ with $i_2 \to i_3$. Engagements unfolding in time is what a sequence model reads.
+2. **A graph that keeps time.** Give each user one node per moment, depicting a *state* $(u, t)$. Draw a *then* edge from each state to the same user's next state, and an *engaged* edge from each state to its item. Nothing is lost: follow the *then* edges, read the item at each stop, and the sequences come back.
 3. **A graph that drops time.** Merge each user's states into one node. The *then* edges vanish, the two visits to $i_1$ become one edge, and what's left is the user–item graph that graph models train on. And a graph, unlike a timeline, has room for facts that were never events, like the brand behind an item.
 
 {{< figure src="sequence_is_a_graph.png" caption="One log, three readings. A history runs along one user's chain of states; shared items bridge the chains." width="1800">}}
