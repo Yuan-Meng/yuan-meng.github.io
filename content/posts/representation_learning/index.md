@@ -1,5 +1,5 @@
 ---
-title: "A Sequence Is a Graph in Disguise"
+title: "Primitives of Representation: A Sequence is a Graph In Disguise"
 date: 2026-12-13
 math: true
 categories: ["recommender systems", "representation learning"]
@@ -8,188 +8,228 @@ toc: true
 
 I keep a graph to track my posts and find that it all comes back to representation learning. The theme is quite fitting, for now I am a representation learning engineer at Meta Ranking AI.
 
-{{< figure src="https://www.dropbox.com/scl/fi/mdnfg1bly5qb4bjq5d2lv/Screenshot-2026-12-13-at-10.45.19-AM.png?rlkey=r6dfzkmmgc570ddiq2vnke7rc&st=ba7qaxex&raw=1" width="1800" >}}
+{{< figure src="https://www.dropbox.com/scl/fi/mdnfg1bly5qb4bjq5d2lv/Screenshot-2026-12-13-at-10.45.19-AM.png?rlkey=r6dfzkmmgc570ddiq2vnke7rc&st=ba7qaxex&raw=1" width="1800">}}
 
 In life, you get to know someone by looking at the people around them (a social graph) or the things they've done over time (an action sequence). At most companies, graph learning, sequence learning, and other kinds of representation learning each have their own turf and often contend with each other --- just as in a classic ML textbook like [Murphy (2022)](https://probml.github.io/pml-book/book1.html), where each gets its own chapter, hundreds of pages apart. But deep down, **all representation models are connected**.
 
 <!--more-->
 
-Having worked on both graph and sequence models, it only hit me recently that a sequence is just a graph in disguise: nodes are items and user states $(u, t)$ over time; edges connect past states to future ones and each state to the items engaged at that moment.
+Having worked on both graph and sequence models, it occurred to me how a sequence is a graph in disguise: nodes are items and user states $(u, t)$ over time; edges connect past and future states and each state to items engaged at that moment. Oh but not just these two --- all representation learning models can be described with a few primitives.
 
-If rival paradigms are just different readings of the same log optimizing the same underlying math, then **they must overlap in predictable ways --- and diverge in equally predictable ways.** I've been trying to be "productive" for so long --- this post is my theoretical indulgence. Maybe it also pays rent by showing where models are redundant, what each uniquely contributes, and how one can borrow from another.
+One model morphs into another by changing one primitive at a time. I've been trying to be "productive" for so long --- this post is my theoretical indulgence. Perhaps the theory also sheds light on where models must overlap and where they can't.
+
+So let me replay the epiphany on a log of six rows, and follow it as far as it goes.
 
 # One Log, Three Readings
 
-One tiny log is enough to see the whole story. User $u$ leaves four events over four days; a second user, $v$, views $i_2$ and later buys $i_3$.
+Two users, three items, two brands:
 
-| Day | User $u$'s event | Item (brand) | State after event | Next target to predict |
-|---|---|---|---|---|
-| 1 | view | $i_1$ ($A$) | $s_1 = f(i_1)$ | $i_2$: same brand $A$ (familiar) |
-| 2 | view | $i_2$ ($A$) | $s_2 = f(i_1, i_2)$ | $i_3$: new brand $B$ (novel) |
-| 3 | buy | $i_3$ ($B$) | $s_3 = f(i_1, i_2, i_3)$ | $i_1$: seen before (repeat) |
-| 4 | view | $i_1$ ($A$) | $s_4 = f(i_1, i_2, i_3, i_1)$ | whatever comes next |
-
-Watch how this single log admits three readings:
-
-{{< figure src="one_log_three_readings.jpg" caption="One log, three readings. Rewriting a sequence as a temporal graph is lossless. Collapsing time produces a static graph --- and you can only unroll it back if timestamps survived." width="1800" >}}
-
-1. **Sequence.** Keep $u$'s events in chronological order: $[i_1, i_2, i_3, i_1]$. Each prefix produces a state $s_t$ trained to predict what comes next.
-2. **Temporal graph (the lossless rewrite).** Split node $u$ into one state node per timestamp: $(u, t_1) \to (u, t_2) \to (u, t_3) \to (u, t_4)$, each linked to the item engaged at time $t$. Past edges are inputs; future edges are targets. Nothing is lost --- a sequence *is* this directed temporal graph.
-3. **Static graph (collapse time).** Merge $u$'s state nodes back into one node $u$, drop timestamps, and fold the day-1 and day-4 views of $i_1$ into a single edge. Put $v$ in the same graph and add side edges a timeline never carried: $i_1 \to A$, $i_2 \to A$, $i_3 \to B$.
-
-The round trip is asymmetric. Going **sequence $\to$ static graph** is always possible, and lossy: you trade away order, recency, and repeats for a global view across users and side entities. Going **static graph $\to$ sequence** works *only* if timestamps survived on the edges so you can sort $u$'s edges and unroll $u$ back into $(u, t)$ states.
-
-Between the two sits the temporal graph network ([TGAT](https://arxiv.org/abs/2002.07962)), making a user sequence model just a 1-hop temporal graph around one user. Practitioners walk this bridge constantly: [DeepWalk](https://arxiv.org/abs/1403.6652) turned graphs into sequences via random walks to borrow word2vec; [SR-GNN](https://arxiv.org/abs/1811.00855) turned sessions into directed graphs to run a GNN; Alibaba's [EGES](https://arxiv.org/abs/1803.02349) went full circle, building an item graph from behavior sequences and walking it back into sequences.
-
-# Same Edges, Same Loss --- Until You Change the Negatives
-
-Lay the main representation families side by side on our 6-event log, and their positive pairs line up almost one for one:
-
-| Family | Positive pair from the toy log | What "similar" means |
-|---|---|---|
-| Matrix factorization | A user and an engaged item: $(u, i_1), (v, i_3)$ | Engaged by the same users |
-| [Item2Vec](https://arxiv.org/abs/1603.04259) | Two items close in a timeline: $(i_1, i_2), (i_2, i_3)$ | Co-occur in sessions |
-| [DeepWalk](https://arxiv.org/abs/1403.6652) | Two nodes close on a random walk: all of the above, plus $(u, v)$ | Reachable by short paths |
-| Knowledge graph ([TransE](https://proceedings.neurips.cc/paper/2013/file/1cecc7a77928ca8133fa24680a88d2f9-Paper.pdf), [TwHIN](https://arxiv.org/abs/2202.05387)) | Two ends of a typed edge: $u \xrightarrow{\text{buy}} i_3$, $i_1 \to A$ | Linked by the same relations |
-| Contrastive sequence ([PinnerFormer](https://arxiv.org/abs/2205.04507)) | A history so far and a future item: $[i_1, i_2] \to i_3$ | Lead to the same futures |
-
-A knowledge graph's engagement edges and a sequence model's future targets are literally the same user--item pairs, seen without and with time.
-
-Even more striking, **their losses optimize for the exact same quantity.** As Lilian Weng surveys in her posts on [self-supervised](https://lilianweng.github.io/posts/2019-11-10-self-supervised/) and [contrastive learning](https://lilianweng.github.io/posts/2021-05-31-contrastive/), contrastive objectives balance pulling positive pairs together (*alignment*) and pushing unrelated pairs apart (*uniformity*, [Wang & Isola, 2020](https://arxiv.org/abs/2005.10242)). Train a dot-product score $s(x, y)$ with negative sampling or InfoNCE against negatives drawn from $q(y)$, and the optimal score converges to a log density ratio:
-
-$$s^*(x, y) = \log \frac{p(y \mid x)}{q(y)} + \text{const}.$$
-
-When negatives match item frequency ($q(y) = p(y)$), that ratio is the **pointwise mutual information (PMI)**:
-
-$$\text{PMI}(x, y) = \log \frac{p(x, y)}{p(x)p(y)}.$$
-
-This one optimum quietly unifies half of representation learning:
-
-- Word2vec with negative sampling factorizes a shifted PMI matrix ([Levy & Goldberg, 2014](https://proceedings.neurips.cc/paper/2014/hash/b78666971ceae55a8e87efb7cbfd9ad4-Abstract.html)).
-- DeepWalk, LINE, and node2vec factorize closed-form PMI-like graph matrices ([Qiu et al., 2018](https://arxiv.org/abs/1710.02971)).
-- InfoNCE recovers the exact same density ratio ([van den Oord et al., 2018](https://arxiv.org/abs/1807.03748)), and a spectral contrastive loss over augmented image pairs recovers the top eigenvectors of an implicit similarity graph ([HaoChen et al., 2021](https://arxiv.org/abs/2106.04156)).
-
-What *splits* two models with identical positives is the denominator $q(y)$ --- **what counts as "chance"**:
-
-- **In-batch (popularity) negatives** set $q(y) \propto p(y)$, dividing popularity out to recover pure PMI: what is *distinctive* about this user.
-- **Uniform corpus negatives** (or in-batch negatives with a $-\log q(y)$ **logQ correction**, [Yi et al., 2019](https://research.google/pubs/sampling-bias-corrected-neural-modeling-for-large-corpus-item-recommendations/)) flatten $q(y)$, estimating $\log p(y \mid x)$ with popularity kept in (see my {{< backlink "negative_sampling" "post" >}} on negative sampling).
-- **Shown-but-skipped impressions** change the question altogether: "chance" becomes "items the system already thought were plausible." That trains a sharp *ranker*, not a *retriever* --- at Facebook Search, training retrieval on non-click impressions instead of random negatives lost 55% recall in absolute terms ([Huang et al., 2020](https://arxiv.org/abs/2006.11632)).
-
-# What's Left Is Three Dials
-
-Once positives and negatives are fixed, only three choices separate a static graph model from a sequence model:
-
-1. **Order.** Collapse timestamps into one node per user, or unroll them into states $(u, t)$.
-2. **Store vs. compute.** *Store* a learned row per ID in a table (matrix factorization, DeepWalk, TwHIN) or *compute* a vector on the fly from neighbors and features ([GraphSAGE](https://arxiv.org/abs/1706.02216), [PinSage](https://arxiv.org/abs/1806.01973), sequence models) --- {{< sidenote "transductive vs. inductive" >}}Transductive models only hold vectors for IDs seen during training. Inductive models compute vectors for brand-new nodes from their features or neighbors.{{< /sidenote >}}.
-3. **Average.** How neighbors' vectors get combined --- uniform mean, fixed graph weights, or learned attention.
-
-Even **store vs. compute** is closer than it looks. Take one gradient step on user $u$'s stored row under a logistic loss pulling $u$ toward engaged items $a$ and away from negatives $n$:
-
-$$u \leftarrow u + \eta \Big( \sum_a w_a a - \sum_n w_n n \Big), \qquad w_a = 1 - \sigma(u \cdot a),\; w_n = \sigma(u \cdot n).$$
-
-**Training a lookup table is neighbor averaging in slow motion**: each step passes signal one hop, and over many steps $u$ and $v$ both drift toward $i_2$ and $i_3$, pulling $v$ near $i_1$ without explicitly walking any path. A computed model does the exact same averaging in **one forward pass**.
-
-Flip one dial at a time, and one end of the RecSys zoo walks straight into the other: start with **Matrix Factorization** (stored rows, no order) $\to$ turn on explicit neighbor *averaging* to get **[LightGCN](https://arxiv.org/abs/2002.02126)** $\to$ flip *store* to *compute* to get **GraphSAGE** $\to$ turn *order* on and let attention pick the weights to get **PinnerFormer**. (Or change MF's positives from user--item pairs to session pairs for **Item2Vec**, then swap sessions for random walks to get **DeepWalk**.)
-
-# The Same Dials Elsewhere
-
-I used to think this was just a quirky bridge between graphs and sequences. Then I flipped through [Murphy (2022)](https://probml.github.io/pml-book/book1.html) and saw the same dials turning one textbook chapter into another.
-
-My favorite example is how **attention (Ch. 15), kNN (Ch. 16), and k-means (Ch. 21)** are all one weighted average, $\text{out}(q) = \sum_i w_i v_i$, with different weights.
-
-Plug in three numbers. Suppose a query $q$ has similarities $s = [1.0,\; 0.8,\; 0.0]$ to three keys with values $[10,\; 20,\; 30]$. Turn the softmax temperature $\tau$ down:
-
-- **$\tau = 1.0$ (soft attention):** weights $[0.46,\; 0.37,\; 0.17] \;\to\; \text{output} = 17.1$.
-- **$\tau = 0.1$ (sharper attention):** weights $[0.88,\; 0.12,\; 0.00] \;\to\; \text{output} = 11.2$.
-- **$\tau = 0.01$ (1-NN):** weights $[1.00,\; 0.00,\; 0.00] \;\to\; \text{output} = 10.0$.
-
-Attention is a Nadaraya--Watson kernel smoother ([Tsai et al., 2019](https://arxiv.org/abs/1908.11775)), or a soft dictionary lookup (see my {{< backlink "attention_as_dict" "post" >}}); kNN is the same dictionary with a hard cutoff (for equal-length keys, maximizing $q \cdot k$ is identical to minimizing $\lVert q - k \rVert^2$). Run soft attention in *both* directions --- points attending over centroids, centroids averaging their points --- and you get **soft k-means** (and with learned projections, [Slot Attention](https://arxiv.org/abs/2006.15055) or [Set Transformer](https://arxiv.org/abs/1810.00825)).
-
-```python
-import torch
-
-def attention(q, K, V, tau):
-    # soft: every key gets weight; tau -> 0 recovers 1-NN
-    w = torch.softmax(K @ q / tau, dim=0)
-    return w @ V
-
-def knn(q, K, V, k):
-    # hard: top-k keys split the weight equally
-    idx = torch.topk(K @ q, k).indices
-    return V[idx].mean(dim=0)
-
-def soft_kmeans_step(X, C, beta):
-    # points attend to centroids, then centroids average their points
-    R = torch.softmax(-beta * torch.cdist(X, C) ** 2, dim=1)
-    return (R.T @ X) / R.sum(dim=0)[:, None]
-```
-
-Cognitive science met this exact continuum decades earlier: **exemplar models** attend over every stored memory, **prototype models** compress each category to a k-means centroid, and [Griffiths et al. (2007)](https://escholarship.org/uc/item/5p6505mf) showed they are two endpoints of one family --- a debate ML replayed as [Matching Networks](https://arxiv.org/abs/1606.04080) vs. [Prototypical Networks](https://arxiv.org/abs/1703.05175).
-
-Once you look for them, the same kind of translation connects chapters across all of representation learning:
-
-| Models | Why they are the same math | The dial that changes |
-|---|---|---|
-| **CNN** (Ch. 14) $\leftrightarrow$ **Transformer** (Ch. 15) $\leftrightarrow$ **GNN** (Ch. 23) | Same message passing over a 2D pixel grid, a complete token graph, or an arbitrary network ([Joshi, 2025](https://arxiv.org/abs/2506.22084)) | **Topology:** which nodes count as neighbors |
-| **PCA / MF** (Ch. 20, 22) $\leftrightarrow$ **Sparse Coding** $\leftrightarrow$ **GMM & K-Means** (Ch. 21) | All minimize $\lVert X - ZW \rVert_F^2$: unconstrained $Z$ gives PCA/MF; sparse $Z$ gives dictionary learning; soft probabilities give GMMs; one-hot $Z$ gives **k-means** | **Code constraint:** continuous vs. sparse vs. discrete clusters |
-| **Next-Token Softmax** ([SASRec](https://arxiv.org/abs/1808.09781), LLMs) $\leftrightarrow$ **InfoNCE** | Full-vocabulary softmax $\frac{\exp(s \cdot e_{y^+})}{\sum_v \exp(s \cdot e_v)}$ *is* InfoNCE with the entire catalog as negatives; sample the denominator and you're back at contrastive learning | **Negative set:** full catalog vs. sampled negatives |
-| **Contrastive SSL** ([SimCLR](https://arxiv.org/abs/2002.05709)) $\leftrightarrow$ **Covariance SSL** ([Barlow Twins](https://arxiv.org/abs/2103.03230), [VICReg](https://arxiv.org/abs/2105.04906)) | Contrastive pushes *examples* apart via $ZZ^\top$; non-contrastive decorrelates *dimensions* via $Z^\top Z$ --- and both matrices share the exact same nonzero eigenvalues ([Garrido et al., 2023](https://arxiv.org/abs/2206.02574)) | **Regularizer axis:** contrast rows ($ZZ^\top$) vs. columns ($Z^\top Z$) |
-
-Clustering is discrete matrix factorization. Next-token prediction is full-catalog contrastive learning. Even non-contrastive vision SSL is the transpose of contrastive SSL.
-
-# So What? Overlap, Unique Signal, and Blending
-
-This is where the theory earns its keep. If two representation models sit on the same raw log and train against corpus-wide negatives, **they have to overlap** --- especially on warm items, active users, and recent histories. Shipping a graph model alongside a contrastive sequence model and expecting orthogonal gains on warm traffic is fighting the PMI math.
-
-The real question is **what is genuinely unique to each paradigm, and what only *seems* unique.** Go back to our toy log: user $u$'s three future targets are three distinct paths in the graph.
-
-| Interest | Path from user to target | In the toy log | What it takes |
+| Day | User | Item | Brand |
 |---|---|---|---|
-| **Repeat** | 1 hop (already a neighbor) | Day 4: $u - i_1$ | Memory of recent items. Static graphs merge repeats away. |
-| **Familiar brand** | 3 hops via an entity: user -- item -- brand -- item | Day 2: $u - i_1 - A - i_2$ | Seeing the brand edge --- **genuinely graph-unique** unless brand is a sequence feature. |
-| **Novel discovery** | 3 hops via a peer: user -- shared item -- peer -- item | Day 3: $u - i_2 - v - i_3$ | Cross-user collaborative signal. |
+| 1 | $u$ | $i_1$ | $A$ |
+| 2 | $u$ | $i_2$ | $A$ |
+| 2 | $v$ | $i_2$ | $A$ |
+| 3 | $u$ | $i_3$ | $B$ |
+| 3 | $v$ | $i_3$ | $B$ |
+| 4 | $u$ | $i_1$ | $A$ |
 
-Notice the trap in row three:
+These six rows can be read three ways.
 
-- **What only *seems* unique to graphs:** cross-user collaborative filtering. Walking $u - i_2 - v - i_3$ looks graph-exclusive, yet a sequence model absorbs much of that same signal indirectly through item embeddings and Transformer weights trained across everyone.
-- **What is *genuinely* unique to graphs:** multi-hop paths through entities a user timeline never logs (brands, sellers, creators, products); long-horizon memory beyond any sequence window; and **multi-relational separation**. In our toy log, $u$ *viewed* $i_1$ and never *bought* it --- a positive for viewing, a potential negative for buying. Knowledge graphs let each relation apply its own transform (translation in TransE, rotation in [RotatE](https://arxiv.org/abs/1902.10197)) so two relations can disagree without pulling one user vector in opposite directions.
-- **What is *genuinely* unique to sequences:** order, recency, repeat cadence, and **inductive freshness** --- a new user with three clicks or a fresh item with content features gets a vector immediately, without waiting for a batch table retrain.
+1. **A sequence per user.** Sort each user's rows by day. $u$ engaged with $i_1 \to i_2 \to i_3 \to i_1$, and $v$ with $i_2 \to i_3$. This is what a sequence model reads.
+2. **A graph that keeps time.** Give each user one node per moment, a *state* $(u, t)$. Draw a *then* edge from each state to the same user's next state, and an *engaged* edge from each state to its item. Nothing is lost: follow the *then* edges, read the item at each stop, and the sequences come back.
+3. **A graph that drops time.** Merge each user's states into one node. The *then* edges vanish, the two visits to $i_1$ become one edge, and what's left is the user–item graph that graph models train on. And a graph, unlike a timeline, has room for facts that were never events, like the brand behind an item.
 
-## Borrowing Across Dials
+{{< figure src="sequence_is_a_graph.png" caption="One log, three readings. A history runs along one user's chain of states; shared items bridge the chains." width="1800">}}
 
-Because these models are one construction with different settings, you don't have to pick a camp. You can import whichever dial your model is missing.
+So a sequence does turn into a graph and back, on conditions:
 
-**Getting graph-unique signal into a sequence model (cheapest first):**
+| Turn | Into | The catch |
+|---|---|---|
+| A sequence | A graph that keeps time | None |
+| A graph that keeps time | A sequence | None: follow the *then* edges, or sort the edges by time |
+| A graph that keeps time | A graph that drops time | Order, gaps, and return visits are gone for good |
+| A graph that drops time | A sequence | Impossible: the order is gone, and all you can do is sample walks |
 
-1. **Graph vectors as item features.** Join pre-trained graph embeddings for items and brands onto each event token in the sequence so every token brings its multi-hop neighborhood into the Transformer. *(Always use a graph snapshot built strictly before the sequence window so future edges don't leak in.)*
-2. **Graph-retrieved neighbor tokens.** For a user's recent events, append top co-engaged items from an item-to-item graph as extra context tokens, giving attention explicit 2-hop context at inference time.
-3. **Graph-mined hard negatives.** Sample hard negatives two hops away in the graph --- items tied to the user's brands or peers that the user skipped (the personalized PageRank trick from [PinSage](https://arxiv.org/abs/1806.01973)).
-4. **Relation-specific heads (or joint objectives).** Borrow TransE's trick to stop multi-task tug-of-war: keep one shared sequence backbone with a separate projection head per action type (view vs. buy; see my {{< backlink "mtml" "post" >}} on MMoE) --- or train graph, sequence, and content objectives inside one encoder ([OmniSage](https://arxiv.org/abs/2504.17811)).
+None of the three readings is exotic. Move the timestamps from the nodes onto the edges, and reading 2 is the temporal graph that [TGAT](https://arxiv.org/abs/2002.07962) attends over. [TGN](https://arxiv.org/abs/2006.10637) goes further and gives every node a memory, updated at each of its events --- a sequence model per node, under another name. And where timestamps are gone, people make sequences up: [DeepWalk](https://arxiv.org/abs/1403.6652) samples random walks on the graph and feeds them to word2vec as sentences. Alibaba's [EGES](https://arxiv.org/abs/1803.02349) goes all the way around: sessions become an item graph, and walks on that graph become new sequences.
 
-You can borrow from the other rows of our table, too: use hard kNN search over lifelong histories before soft attention ([SIM](https://arxiv.org/abs/2006.05639)), or cluster a user's history into discrete multi-interest prototypes ([PinnerSage](https://arxiv.org/abs/2007.03634)) so one vector doesn't average unrelated tastes into mush.
+But a walk is not a history. A walk goes $u \to i_2 \to v \to i_3$: it hops *across* users through the items they share. A history runs *along* one user's chain. Along and across --- hold on to that picture.
 
-**And going the other way --- giving a graph what sequences have:**
+# Same Pairs, Same Loss
 
-1. **Time on edges.** Decay edge weights by recency, or split each user into a short-term and long-term node so the table stops averaging last hour with last quarter.
-2. **Directed "next" edges.** Add item $\to$ next-item transition edges from timelines (SR-GNN, EGES) so the graph sees order without a sequence encoder.
-3. **An inductive fallback.** For cold nodes missing from the table, aggregate their initial neighbors' rows GraphSAGE-style between retrains.
+Fine, one log can be drawn two ways. Surely the two kinds of model learn different things from it? Barely.
 
----
+**The pairs.** A graph model pulls together the two ends of an edge. A sequence model pulls together a state and the item that comes next. Line them up:
 
-None of this makes the engineering any easier. A dial is easy to name and hard to turn: "flip *store* to *compute*" hides a real-time serving stack, and "change your negatives" hides months of sampling experiments.
+| Graph: a user and an item | Sequence: a state and the next item |
+|---|---|
+| $(u, i_2)$ | $((u, 1), i_2)$ |
+| $(u, i_3)$ | $((u, 2), i_3)$ |
+| $(u, i_1)$ | $((u, 3), i_1)$ |
+| $(v, i_3)$ | $((v, 2), i_3)$ |
+| $(v, i_2)$ | None: $v$ has no past yet |
 
-But I like knowing the zoo is small. A new paper stops being a new species and becomes a new setting of dials I already recognize. When two models overlap, I know why; when they disagree, there are only a few places to look. And every so often, two things I learned years apart from different books turn out to be one thing wearing two outfits --- kNN and attention, PCA and k-means, exemplars and prototypes, a graph and a sequence. That never gets old.
+Erase the day and the right column is the left one. Both models play the game in Lilian Weng's [post](https://lilianweng.github.io/posts/2019-11-10-self-supervised/) on self-supervised learning: hide a piece of the data and predict it from the rest. They only disagree on what "the rest" is. The graph model hides one edge and may look at all the others, past or future. The sequence model hides one edge and everything after it.
+
+**The loss.** Both then score the true item against sampled ones. In its most common form:
+
+$$\mathcal{L} = -\log \frac{\exp s(c, i)}{\sum_j \exp s(c, j)}$$
+
+Here $c$ is the context --- $u$ for the graph, $(u, t)$ for the sequence --- and $j$ runs over $i$ and the negatives. The best score this loss can reach is the density ratio of [van den Oord et al. (2018)](https://arxiv.org/abs/1807.03748), written here for any negative sampler $q$:
+
+$$s^\star(c, i) = \log \frac{p(i \mid c)}{q(i)} + \text{const}$$
+
+That is, how much more often $i$ goes with $c$ than chance would have it, where "chance" is whatever the negatives are drawn from (see my {{< backlink "negative_sampling" "post" >}} on negative sampling). In the toy log, $u$ spends 2 of its 4 events on $i_1$, while $i_1$ takes 2 of all 6. With negatives drawn by popularity, the target for $(u, i_1)$ is $\log \frac{2/4}{2/6} = \log 1.5$. [Levy and Goldberg (2014)](https://proceedings.neurips.cc/paper/2014/hash/b78666971ceae55a8e87efb7cbfd9ad4-Abstract.html) found the same ratio hiding inside word2vec, and Weng's [tour](https://lilianweng.github.io/posts/2021-05-31-contrastive/) of contrastive learning maps the rest of the family.
+
+The two readings chase this ratio at two resolutions:
+
+$$p(i \mid u) = \sum_t p(t \mid u) \cdot p(i \mid u, t)$$
+
+The left side is the graph model's numerator. The right side is the sequence model's, averaged over the moments of $u$'s timeline. **If what a user does next doesn't depend on when you ask, the two models are fitting the same numbers.**
+
+One more result makes the title literal. [HaoChen et al. (2021)](https://arxiv.org/abs/2106.04156) start from contrastive learning on images, with no graph in sight, draw the positive pairs as the edges of a graph, and prove that their contrastive loss is a spectral decomposition of that graph. The graph was always there. A "graph model" is just one where somebody drew it.
+
+# What's Left to Differ
+
+Same pairs, same loss. What's left is how the context $c$ gets its vector, and there the choices fall like dominoes.
+
+- **Order.** Keep time and the context is a state $(u, t)$. Collapse it and the context is $u$.
+- **Store.** $u$ shows up in four rows of the log, so its vector can be a row in a table, learned directly. A state shows up once. Its row would be trained once and never looked up again, so a state has to be *computed* from things that do come back: the items.
+- **Average.** Computed how? By blending neighbors. On reading 2, an RNN builds each state from its two incoming edges, the previous state and the current item. A Transformer adds shortcut edges from every earlier state and lets attention weigh them; no wonder [Joshi (2025)](https://arxiv.org/abs/2506.22084) could title a paper "Transformers are Graph Neural Networks". Either way, **a sequence model is a graph neural network that never leaves one user's chain**.
+
+The stored row is an average too, only a slow one. Take one gradient step on $u$'s row, for a loss that pulls $u$ toward its items $a$ and away from negatives $n$:
+
+$$u \leftarrow u + \eta \Big( \sum_a w_a a - \sum_n w_n n \Big)$$
+
+The weights, $w_a = 1 - \sigma(u \cdot a)$ and $w_n = \sigma(u \cdot n)$, only say how wrong the model still is. Training a table is neighbor averaging in slow motion. [LightGCN](https://arxiv.org/abs/2002.02126) does the averaging in the forward pass instead, and [UltraGCN](https://arxiv.org/abs/2110.15114) moves it back into the loss.
+
+So the two families differ in *whose* vectors get blended into a user (everything they ever touched, or their past in order) and *when* (during training, or at request time). You can walk from one to the other one flip at a time, and every stop is a published model:
+
+| Model | Store | Average | Order |
+|---|---|---|---|
+| [TwHIN](https://arxiv.org/abs/2202.05387) | A row per node | In training only | Collapsed |
+| [LightGCN](https://arxiv.org/abs/2002.02126) | A row per node | **Graph neighbors** | Collapsed |
+| [GraphSAGE](https://arxiv.org/abs/1706.02216) | **Computed** | Graph neighbors | Collapsed |
+| [TGAT](https://arxiv.org/abs/2002.07962) | Computed | Graph neighbors | **Kept** |
+| [SASRec](https://arxiv.org/abs/1808.09781) | Computed | **Own past only** | Kept |
+
+There is no row where the graph model ends and the sequence model begins.
+
+# Not Just These Two
+
+Count what the comparison took: which pairs to *pull* together, what to *push* them away from, where to *store* a vector, whose vectors to *average*, and whether to keep *order*. Five primitives, and nothing about them is specific to graphs or sequences. So I went back to the textbook with the list in hand, and came back with a sixth: how to *compare* two vectors. My two models never disagreed on it, so it never came up.
+
+{{< figure src="primitive_flips.png" caption="Six primitives. Read across a row: one setting changes, and so does the chapter." width="1800">}}
+
+1. **Pull**: which pairs of entities belong together. Pair up words that share a document and you get latent semantic indexing. Pair up words that share a window and you get word2vec. Pair up nodes that share a random walk and you get DeepWalk (§20.5, §23.3). PCA belongs here too: it factorizes the dot products between all pairs of points, Laplacian eigenmaps keeps only each point's nearest neighbors, and a graph embedding is handed its edges (§20.1, §20.4, §23.3). Dimensionality reduction is graph embedding on a graph you draw yourself.
+2. **Push**: what pushes them apart, and so what counts as "chance". Something has to keep all vectors from collapsing onto one point: a constraint in Laplacian eigenmaps, a few sampled negatives in word2vec, every other class in a softmax (§20.4, §20.5, §10.3). The first two are closer than they look: for self-supervised image models, decorrelating the dimensions and pushing examples apart are equivalent under some assumptions ([Garrido et al., 2023](https://arxiv.org/abs/2206.02574)). A classifier, or a next-token model, is a contrastive learner whose negatives are every other class (§16.2). And a ranker is a retriever with different negatives: at Facebook Search, swapping random negatives for shown-but-skipped ones cost 55% recall in absolute terms ([Huang et al., 2020](https://arxiv.org/abs/2006.11632)).
+3. **Store**: where a vector lives --- a stored row in a table, or a function that computes it. Matrix factorization keeps a row per user; an autoencoder computes that row from the user's ratings, which is to say from their neighbors (§22.1). word2vec keeps a row per word; BERT computes one per word in context (§20.5).
+4. **Average**: how several vectors are reduced to one --- whose, and how sharply. kNN averages the top $k$; kernel regression weighs everyone by distance, and the book calls it "non-parametric attention" (§15.4, §16.3). k-means sends each point to one centroid; a Gaussian mixture sends it to all of them, softly (§21.4). PCA is in the family too: like k-means, it rebuilds each point from a small dictionary of vectors and minimizes the same squared error, but a point may mix all of them instead of picking one (§20.1, §21.3).
+5. **Order**: whether the arrangement of the input --- time, mostly --- is kept or collapsed. An RNN's neighbors sit on a line, a CNN's on a grid, a GNN's wherever the edges say (§15.5, §23.4). A Transformer has no order at all until positions are added (§15.5).
+6. **Compare**: how two vectors are scored against each other --- a dot product, a distance, or a learned function. The book sorts graph embeddings by exactly this, into product-based and distance-based (§23.3), though for vectors of equal length the two rank things the same way (§16.2). Bend the space into a hyperbolic one and trees fit better (§23.3). Replace the dot product with a small network and matrix factorization becomes neural matrix factorization (§22.2), which, together with *push*, is how a retriever turns into a ranker.
+
+Section numbers are from [Murphy (2022)](https://probml.github.io/pml-book/book1.html). The pairs really are hundreds of pages apart.
+
+My favorite example of methods in disguise sits in the fourth row: softmax attention, kNN, and k-means are one dial. Take the three items as a memory: $i_1 = (1, 0)$, $i_2 = (0.8, 0.6)$, $i_3 = (0, 1)$. The two brand-$A$ items point in similar directions; the brand-$B$ item is off on its own. A new brand-$A$ item arrives as a query, $q = (0.96, 0.28)$, with dot products 0.96, 0.94, and 0.28 against the memory. What should the memory answer?
+
+- **Softmax attention** answers with a weighted average of the memory, with weights $w_j \propto \exp(q \cdot i_j / \tau)$ (see my {{< backlink "attention_as_dict" "post" >}} on attention as a soft dictionary lookup).
+- **kNN** answers with the plain average of the top $k$: the same weights, rounded to $1/k$ or $0$.
+- **k-means** takes its averages before any query shows up. It splits the memory into $K$ clusters, keeps the centroids, and answers with the nearest one.
+
+{{< figure src="one_dial.png" caption="Three stops on one path. kNN and k-means land on them exactly; attention slides through them as its temperature drops. Every answer is an average of the memory, so none leaves the triangle." width="1800">}}
+
+| | The mean of everything | The brand-$A$ centroid | The nearest item |
+|---|---|---|---|
+| The exact point | $(0.60, 0.53)$ | $(0.90, 0.30)$ | $(1, 0)$ |
+| Attention | $\tau = 10$: $(0.61, 0.52)$ | $\tau = 0.2$: $(0.89, 0.29)$ | $\tau = 0.01$: $(0.98, 0.05)$ |
+| kNN | $k = 3$ | $k = 2$ | $k = 1$ |
+| k-means | $K = 1$ | $K = 2$ | $K = 3$ |
+
+At $\tau = 0.2$, attention puts weights of 0.52, 0.46, and 0.02 on the three items; kNN with $k = 2$ rounds them to 0.5, 0.5, and 0. One dial, how many neighbors blend into the answer, under three names. The only other difference is *store* again: attention and kNN average when the query arrives, while k-means averaged ahead of time and kept the result. [Ramsauer et al. (2021)](https://arxiv.org/abs/2008.02217) proved the general version: attention is the update rule of a modern Hopfield network, and what it settles on comes in exactly these three kinds --- an average of everything, an average of a subset, or one stored pattern. Recommenders have walked the dial too: YouTube mean-pooled the watch history ([Covington et al., 2016](https://research.google/pubs/deep-neural-networks-for-youtube-recommendations/)), [DIN](https://arxiv.org/abs/1706.06978) let the candidate set the weights, [SIM](https://arxiv.org/abs/2006.05639) took the top $k$ first, and [PinnerSage](https://arxiv.org/abs/2007.03634) kept a few clusters per user (see my {{< backlink "seq_user_modeling" "post" >}} on sequential user modeling).
+
+For readers who want the theorem instead of the toy: [I-Con](https://arxiv.org/abs/2504.16929) shows that over 23 objectives --- k-means, t-SNE, contrastive learning, and cross-entropy classification among them --- minimize a single KL divergence between two distributions over each point's neighbors, one from the data and one from the model. [Bronstein et al. (2021)](https://arxiv.org/abs/2104.13478) derive CNNs, RNNs, GNNs, and Transformers from one blueprint. And Murphy's own last chapter, on graph embeddings, is already organized around an encoder, a decoder, and a similarity to reconstruct ([Chami et al., 2022](https://arxiv.org/abs/2005.03675)).
+
+# So What?
+
+## Where Models Must Overlap
+
+Wherever they share *pull* and *push*. Two models that pull the same pairs against the same notion of chance are after the same table of ratios, whatever their encoders look like. The textbook has clean cases: a linear autoencoder ends up at the same subspace as PCA (§20.3), and word2vec and GloVe give similar results, and both come out of factorizing PMI counts (§20.5).
+
+For graphs and sequences, the shared part is everything about a user that doesn't depend on the moment, which is a lot. That's why the encoder often matters less than its chapter suggests. YouTube's 2016 candidate generator simply averaged the watch history: one round of neighbor averaging under a sequence's name. And [SimpleX](https://arxiv.org/abs/2109.12613) found that the loss and the number of negatives matter as much as the encoder; a plain model with both set right beat most of 29 baselines.
+
+So before stacking a graph embedding on a sequence model, or the reverse, expect a lot of it to be redundant. The gain can only come from what one sees and the other can't.
+
+## What Only One Can See
+
+Whatever its encoder is fed and the other's isn't. For our two, that comes down to along and across.
+
+**The sequence sees along.** The *then* edges carry order, recency, return visits, and a state that moves with every event.
+
+**The graph sees across.** Other users' chains at request time, where a sequence model reads other users only through item vectors frozen at its last training. Facts that were never events, like the edge from $i_1$ to $A$. And edges older than the window: a graph squeezes years into counts, while a sequence keeps order and has to cut off somewhere.
+
+**Some of that only seems unique.** Take the path $u$–$i_2$–$v$–$i_3$, the collaborative signal that looks like a graph's signature. A sequence model has it too. Its item vectors and weights were trained on everyone's chains, so it already knows that $i_3$ tends to follow $i_2$: the same signal, baked in ahead of time. The brand path $u$–$i_1$–$A$–$i_2$ is one feature away, since a feature shared by two tokens is an edge to a common node. What a sequence truly lacks is narrower: *fresh* edges across users, facts nobody turned into a feature, and whatever fell out of the window.
+
+## How to Borrow
+
+Flip one primitive toward the other model and leave the rest alone. To give a sequence model what a graph sees:
+
+- **Store.** Make each token a graph vector. In [PinnerFormer](https://arxiv.org/abs/2205.04507), every Pin in the sequence enters as its [PinSage](https://arxiv.org/abs/1806.01973) embedding, so each token already carries its neighborhood. (Use a graph snapshot from before the training window, so no future edges leak in.)
+- **Average.** Let attention reach past the window, or past the user. SIM searches a lifelong history for behaviors in the candidate's category, which is a walk on the graph: from the candidate to its category to the user's past items. [DGRec](https://arxiv.org/abs/1902.09362) attends over friends' recent sessions.
+- **Push.** Let the graph pick the hard negatives. PinSage ranks candidates by personalized PageRank and takes the near misses: close in the graph, but not the positive.
+- **Pull.** Add the graph's pairs as extra objectives, as [OmniSage](https://arxiv.org/abs/2504.17811) does with graph, sequence, and content losses in one model. Or widen the pairs you have: PinnerFormer is trained on a user's actions over a long future window instead of the next one, which moves its target toward the graph's time-averaged one.
+
+To give a graph what a sequence sees, flip *order*: timestamps on the edges (TGAT), a memory on the nodes (TGN), or *next* edges between consecutive items ([SR-GNN](https://arxiv.org/abs/1811.00855), EGES). The move isn't special to recommenders, either. [kNN-LM](https://arxiv.org/abs/1911.00172) bolts a memory onto a language model, and a Transformer gets word order back as a position feature.
+
+# The Company a Vector Keeps
+
+I opened with two ways of knowing someone: the people around them, or the things they've done over time. It's one log. Linguists have had a line for this since Firth: you know a word by the company it keeps. It holds for every vector in this post. A vector is an average of the company it was trained to keep; "graph" or "sequence" only settles who counts as company, and whether we remember the order they came in.
+
+None of this makes the engineering any easier. But the zoo is smaller than its table of contents, and when two models disagree, there are only six places to look. And every so often, two things I learned years apart, from different books, turn out to be one thing wearing two outfits --- kNN and attention, PCA and k-means, a graph and a sequence. That never gets old.
 
 # References
 
-1. The textbook where these models live chapters apart 👉 [*Probabilistic Machine Learning: An Introduction*](https://probml.github.io/pml-book/book1.html) (2022) by Kevin P. Murphy, *MIT Press*.
-2. Lilian Weng's two surveys on pretext tasks and contrastive objectives 👉 [*Self-Supervised Representation Learning*](https://lilianweng.github.io/posts/2019-11-10-self-supervised/) (2019) and [*Contrastive Representation Learning*](https://lilianweng.github.io/posts/2021-05-31-contrastive/) (2021).
-3. Word2vec negative sampling factorizes shifted PMI 👉 [*Neural Word Embedding as Implicit Matrix Factorization*](https://proceedings.neurips.cc/paper/2014/hash/b78666971ceae55a8e87efb7cbfd9ad4-Abstract.html) (2014) by Levy & Goldberg, *NeurIPS*.
-4. DeepWalk, LINE, PTE, and node2vec as matrix factorization 👉 [*Network Embedding as Matrix Factorization*](https://arxiv.org/abs/1710.02971) (2018) by Qiu et al., *WSDM*.
-5. InfoNCE and its density-ratio optimum 👉 [*Representation Learning with Contrastive Predictive Coding*](https://arxiv.org/abs/1807.03748) (2018) by van den Oord et al., *arXiv*.
-6. Contrastive learning as alignment and uniformity 👉 [*Understanding Contrastive Representation Learning through Alignment and Uniformity on the Hypersphere*](https://arxiv.org/abs/2005.10242) (2020) by Wang & Isola, *ICML*.
-7. Contrastive SSL as spectral graph factorization 👉 [*Provable Guarantees for Self-Supervised Deep Learning with Spectral Contrastive Loss*](https://arxiv.org/abs/2106.04156) (2021) by HaoChen et al., *NeurIPS*.
-8. Duality between sample-contrastive and covariance SSL 👉 [*On the Duality Between Contrastive and Non-Contrastive Self-Supervised Learning*](https://arxiv.org/abs/2206.02574) (2023) by Garrido et al., *ICLR*.
-9. Attention as a Nadaraya--Watson kernel smoother 👉 [*Transformer Dissection: A Unified Understanding of Transformer's Attention via the Lens of Kernel*](https://arxiv.org/abs/1908.11775) (2019) by Tsai et al., *EMNLP*.
-10. Transformers as GNNs on complete token graphs 👉 [*Transformers are Graph Neural Networks*](https://arxiv.org/abs/2506.22084) (2025) by Joshi, *arXiv*.
-11. Exemplars and prototypes unified 👉 [*Unifying Rational Models of Categorization via the Hierarchical Dirichlet Process*](https://escholarship.org/uc/item/5p6505mf) (2007) by Griffiths et al., *CogSci*.
+## The Textbook & Two Posts
+1. The textbook where these ideas live chapters apart 👉 [*Probabilistic Machine Learning: An Introduction*](https://probml.github.io/pml-book/book1.html) (2022) by Kevin P. Murphy, *MIT Press*.
+2. Hide a piece of the data, predict it from the rest 👉 [*Self-Supervised Representation Learning*](https://lilianweng.github.io/posts/2019-11-10-self-supervised/) (2019) by Lilian Weng, *Lil'Log*.
+3. A tour of contrastive losses 👉 [*Contrastive Representation Learning*](https://lilianweng.github.io/posts/2021-05-31-contrastive/) (2021) by Lilian Weng, *Lil'Log*.
+
+## Sequences as Graphs, Graphs as Sequences
+4. Attention over a node's time-stamped neighbors 👉 [*Inductive Representation Learning on Temporal Graphs*](https://arxiv.org/abs/2002.07962) (2020) by Xu et al., *ICLR*.
+5. A memory on every node, updated at each event 👉 [*Temporal Graph Networks for Deep Learning on Dynamic Graphs*](https://arxiv.org/abs/2006.10637) (2020) by Rossi et al., *arXiv*.
+6. Random walks turn a graph into "sentences" 👉 [*DeepWalk: Online Learning of Social Representations*](https://arxiv.org/abs/1403.6652) (2014) by Perozzi et al., *KDD*.
+7. Alibaba's round trip from sessions to an item graph and back to walks 👉 [*Billion-scale Commodity Embedding for E-commerce Recommendation in Alibaba*](https://arxiv.org/abs/1803.02349) (2018) by Wang et al., *KDD*.
+8. Sessions turned into graphs 👉 [*Session-based Recommendation with Graph Neural Networks*](https://arxiv.org/abs/1811.00855) (2019) by Wu et al., *AAAI*.
+9. The title says it all 👉 [*Transformers are Graph Neural Networks*](https://arxiv.org/abs/2506.22084) (2025) by Joshi, *arXiv*.
+
+## Same Pairs, Same Loss
+10. InfoNCE and the density ratio it estimates 👉 [*Representation Learning with Contrastive Predictive Coding*](https://arxiv.org/abs/1807.03748) (2018) by van den Oord et al., *arXiv*.
+11. Word2vec's negative sampling factorizes a shifted PMI matrix 👉 [*Neural Word Embedding as Implicit Matrix Factorization*](https://proceedings.neurips.cc/paper/2014/hash/b78666971ceae55a8e87efb7cbfd9ad4-Abstract.html) (2014) by Levy and Goldberg, *NeurIPS*.
+12. Positive pairs as edges, a contrastive loss as spectral decomposition 👉 [*Provable Guarantees for Self-Supervised Deep Learning with Spectral Contrastive Loss*](https://arxiv.org/abs/2106.04156) (2021) by HaoChen et al., *NeurIPS*.
+
+## From a Table to a Sequence Model
+13. A row per node, trained on typed edges 👉 [*TwHIN: Embedding the Twitter Heterogeneous Information Network for Personalized Recommendation*](https://arxiv.org/abs/2202.05387) (2022) by El-Kishky et al., *KDD*.
+14. Graph convolution with everything but neighbor averaging stripped away 👉 [*LightGCN: Simplifying and Powering Graph Convolution Network for Recommendation*](https://arxiv.org/abs/2002.02126) (2020) by He et al., *SIGIR*.
+15. Message passing replaced by a loss term 👉 [*UltraGCN: Ultra Simplification of Graph Convolutional Networks for Recommendation*](https://arxiv.org/abs/2110.15114) (2021) by Mao et al., *CIKM*.
+16. A node's vector computed from sampled neighbors 👉 [*Inductive Representation Learning on Large Graphs*](https://arxiv.org/abs/1706.02216) (2017) by Hamilton et al., *NeurIPS*.
+17. Self-attention over a user's own past items 👉 [*Self-Attentive Sequential Recommendation*](https://arxiv.org/abs/1808.09781) (2018) by Kang and McAuley, *ICDM*.
+
+## One Dial
+18. Attention's three kinds of fixed points 👉 [*Hopfield Networks is All You Need*](https://arxiv.org/abs/2008.02217) (2021) by Ramsauer et al., *ICLR*.
+19. Watch history, averaged 👉 [*Deep Neural Networks for YouTube Recommendations*](https://research.google/pubs/deep-neural-networks-for-youtube-recommendations/) (2016) by Covington et al., *RecSys*.
+20. The candidate sets the attention weights 👉 [*Deep Interest Network for Click-Through Rate Prediction*](https://arxiv.org/abs/1706.06978) (2018) by Zhou et al., *KDD*.
+21. Search first, attend second 👉 [*Search-based User Interest Modeling with Lifelong Sequential Behavior Data for Click-Through Rate Prediction*](https://arxiv.org/abs/2006.05639) (2020) by Pi et al., *CIKM*.
+22. A few clusters per user 👉 [*PinnerSage: Multi-Modal User Embedding Framework for Recommendations at Pinterest*](https://arxiv.org/abs/2007.03634) (2020) by Pal et al., *KDD*.
+
+## Unifying Views
+23. Over 23 losses as one KL divergence 👉 [*I-Con: A Unifying Framework for Representation Learning*](https://arxiv.org/abs/2504.16929) (2025) by Alshammari et al., *ICLR*.
+24. One blueprint for CNNs, RNNs, GNNs, and Transformers 👉 [*Geometric Deep Learning: Grids, Groups, Graphs, Geodesics, and Gauges*](https://arxiv.org/abs/2104.13478) (2021) by Bronstein et al., *arXiv*.
+25. Graph embeddings as an encoder, a decoder, and a similarity 👉 [*Machine Learning on Graphs: A Model and Comprehensive Taxonomy*](https://arxiv.org/abs/2005.03675) (2022) by Chami et al., *JMLR*.
+26. Contrastive and non-contrastive learning as two views of one criterion 👉 [*On the Duality Between Contrastive and Non-Contrastive Self-Supervised Learning*](https://arxiv.org/abs/2206.02574) (2023) by Garrido et al., *ICLR*.
+
+## Overlap & Borrowing
+27. The loss and the negatives matter as much as the encoder 👉 [*SimpleX: A Simple and Strong Baseline for Collaborative Filtering*](https://arxiv.org/abs/2109.12613) (2021) by Mao et al., *CIKM*.
+28. Shown-but-skipped items make poor retrieval negatives 👉 [*Embedding-based Retrieval in Facebook Search*](https://arxiv.org/abs/2006.11632) (2020) by Huang et al., *KDD*.
+29. A sequence model whose tokens are graph embeddings 👉 [*PinnerFormer: Sequence Modeling for User Representation at Pinterest*](https://arxiv.org/abs/2205.04507) (2022) by Pancha et al., *KDD*.
+30. Hard negatives from personalized PageRank 👉 [*Graph Convolutional Neural Networks for Web-Scale Recommender Systems*](https://arxiv.org/abs/1806.01973) (2018) by Ying et al., *KDD*.
+31. Attention over friends' sessions 👉 [*Session-based Social Recommendation via Dynamic Graph Attention Networks*](https://arxiv.org/abs/1902.09362) (2019) by Song et al., *WSDM*.
+32. Graph, sequence, and content objectives in one model 👉 [*OmniSage: Large Scale, Multi-Entity Heterogeneous Graph Representation Learning*](https://arxiv.org/abs/2504.17811) (2025) by Badrinath et al., *KDD*.
+33. A language model with a memory bolted on 👉 [*Generalization through Memorization: Nearest Neighbor Language Models*](https://arxiv.org/abs/1911.00172) (2020) by Khandelwal et al., *ICLR*.
