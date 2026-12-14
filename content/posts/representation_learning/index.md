@@ -1,6 +1,6 @@
 ---
 title: "Primitives of Representation: A Sequence is a Graph In Disguise"
-date: 2026-12-13
+date: 2026-12-14
 math: true
 categories: ["recommender systems", "representation learning"]
 toc: true
@@ -33,8 +33,8 @@ Two users, three items, two brands:
 
 These six rows can be read three ways.
 
-1. **A sequence per user.** Sort each user's rows by day. $u$ engaged with $i_1 \to i_2 \to i_3 \to i_1$, and $v$ with $i_2 \to i_3$. This is what a sequence model reads.
-2. **A graph that keeps time.** Give each user one node per moment, a *state* $(u, t)$. Draw a *then* edge from each state to the same user's next state, and an *engaged* edge from each state to its item. Nothing is lost: follow the *then* edges, read the item at each stop, and the sequences come back.
+1. **A sequence per user.** Sort each user's rows by day. $u$ engaged with $i_1 \to i_2 \to i_3 \to i_1$, and $v$ with $i_2 \to i_3$. How engagements unfolding in time is what a sequence model reads.
+2. **A graph that keeps time.** Assign each user one node per *moment* --- in other words, a *state* $(u, t)$. We can draw a *then* edge from each state to the same user's next state, and an *engaged* edge from each state to its item. Nothing is lost: follow the *then* edges, read the item at each stop, and the sequences come back.
 3. **A graph that drops time.** Merge each user's states into one node. The *then* edges vanish, the two visits to $i_1$ become one edge, and what's left is the user–item graph that graph models train on. And a graph, unlike a timeline, has room for facts that were never events, like the brand behind an item.
 
 {{< figure src="sequence_is_a_graph.png" caption="One log, three readings. A history runs along one user's chain of states; shared items bridge the chains." width="1800">}}
@@ -48,15 +48,15 @@ So a sequence is a graph unrolled in time, and a graph is everyone's sequences w
 | A graph that keeps time | A graph that drops time | Order, gaps, and return visits are gone for good |
 | A graph that drops time | A sequence | Impossible: the order is gone, and all you can do is sample walks |
 
-None of the three readings is exotic. Move the timestamps from the nodes onto the edges, and reading 2 is the temporal graph that [TGAT](https://arxiv.org/abs/2002.07962) attends over. [TGN](https://arxiv.org/abs/2006.10637) goes further and gives every node a memory, updated at each of its events --- a sequence model per node, under another name. And where timestamps are gone, people make sequences up: [DeepWalk](https://arxiv.org/abs/1403.6652) samples random walks on the graph and feeds them to word2vec as sentences. Alibaba's [EGES](https://arxiv.org/abs/1803.02349) goes all the way around: sessions become an item graph, and walks on that graph become new sequences.
+All three readings can be found in the literature. Move the timestamps from the nodes onto the edges, and reading 2 is the temporal graph that [TGAT](https://arxiv.org/abs/2002.07962) attends over. [TGN](https://arxiv.org/abs/2006.10637) goes further and gives every node a memory, updated at each of its events --- a sequence model per node, under another name. And even with timestamps are gone, people can still construct sequences from random walks on a graph: [DeepWalk](https://arxiv.org/abs/1403.6652) samples random walks on the graph and feeds them to word2vec as sentences. Alibaba's [EGES](https://arxiv.org/abs/1803.02349) goes all the way around: sessions become an item graph, and walks on that graph become new sequences.
 
-But a walk is not a history. A walk goes $u \to i_2 \to v \to i_3$: it hops *across* users through the items they share. A history runs *along* one user's chain. Along and across --- hold on to that picture.
+But a walk is not a history. A walk goes $u \to i_2 \to v \to i_3$: it hops *across* users through the items they share. A history runs *along* the same user's chain. "Along and across" --- hold on to that picture.
 
 # Same Pairs, Same Loss
 
 Fine, one log can be drawn two ways. Surely the two kinds of model learn different things from it? Barely.
 
-**The pairs.** A graph model pulls together the two ends of an edge. A sequence model pulls together a state and the item that comes next. Line them up:
+**The pairs.** A graph model pulls together the two ends of an edge. A sequence model pulls together a state and the item that comes next. 
 
 | Graph: a user and an item | Sequence: a state and the next item |
 |---|---|

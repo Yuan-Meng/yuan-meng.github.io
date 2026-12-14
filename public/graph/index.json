@@ -218,6 +218,7 @@
     },
     "/posts/mtml/": {
       "in": [
+        "/posts/representation_learning/",
         "/posts/seq_user_modeling/"
       ],
       "out": []
@@ -242,7 +243,8 @@
       "out": [
         "/posts/negative_sampling/",
         "/posts/attention_as_dict/",
-        "/posts/seq_user_modeling/"
+        "/posts/seq_user_modeling/",
+        "/posts/mtml/"
       ]
     },
     "/posts/seq_user_modeling/": {
