@@ -10,14 +10,14 @@
 <meta name="language" content="en" />
 <meta name="viewport" content="width=device-width" />
 <title>
-    Primitives of Representation: A Sequence is a Graph In Disguise | Yuan Meng
+    A Sequence Is a Graph in Disguise | Yuan Meng
 </title>
   <meta name="description" content="I keep a graph to track my posts and find that it all comes back to representation learning. The theme is quite fitting, for now I am a representation learning engineer at Meta Ranking AI.
 In life, you get to know someone by looking at the people around them (a social graph) or the things they’ve done over time (an action sequence). At most companies, graph learning, sequence learning, and other kinds of representation learning each have their own turf and often contend with each other — just as in a classic ML textbook like Murphy (2022), where each gets its own chapter, hundreds of pages apart. But deep down, all representation models are connected." />
 <link rel="icon" href="/favicon.ico" />
 <meta property="og:url" content="http://localhost:1313/posts/representation_learning/">
   <meta property="og:site_name" content="Yuan Meng">
-  <meta property="og:title" content="Primitives of Representation: A Sequence is a Graph In Disguise">
+  <meta property="og:title" content="A Sequence Is a Graph in Disguise">
   <meta property="og:description" content="I keep a graph to track my posts and find that it all comes back to representation learning. The theme is quite fitting, for now I am a representation learning engineer at Meta Ranking AI.
 In life, you get to know someone by looking at the people around them (a social graph) or the things they’ve done over time (an action sequence). At most companies, graph learning, sequence learning, and other kinds of representation learning each have their own turf and often contend with each other — just as in a classic ML textbook like Murphy (2022), where each gets its own chapter, hundreds of pages apart. But deep down, all representation models are connected.">
   <meta property="og:locale" content="en_us">
@@ -26,15 +26,15 @@ In life, you get to know someone by looking at the people around them (a social 
     <meta property="article:published_time" content="2026-12-13T00:00:00+00:00">
 
 
-  <meta itemprop="name" content="Primitives of Representation: A Sequence is a Graph In Disguise">
+  <meta itemprop="name" content="A Sequence Is a Graph in Disguise">
   <meta itemprop="description" content="I keep a graph to track my posts and find that it all comes back to representation learning. The theme is quite fitting, for now I am a representation learning engineer at Meta Ranking AI.
 In life, you get to know someone by looking at the people around them (a social graph) or the things they’ve done over time (an action sequence). At most companies, graph learning, sequence learning, and other kinds of representation learning each have their own turf and often contend with each other — just as in a classic ML textbook like Murphy (2022), where each gets its own chapter, hundreds of pages apart. But deep down, all representation models are connected.">
   <meta itemprop="datePublished" content="2026-12-13T00:00:00+00:00">
-  <meta itemprop="wordCount" content="5491">
+  <meta itemprop="wordCount" content="2929">
   <meta itemprop="keywords" content="Recommender systems,Representation learning">
 
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Primitives of Representation: A Sequence is a Graph In Disguise">
+  <meta name="twitter:title" content="A Sequence Is a Graph in Disguise">
   <meta name="twitter:description" content="I keep a graph to track my posts and find that it all comes back to representation learning. The theme is quite fitting, for now I am a representation learning engineer at Meta Ranking AI.
 In life, you get to know someone by looking at the people around them (a social graph) or the things they’ve done over time (an action sequence). At most companies, graph learning, sequence learning, and other kinds of representation learning each have their own turf and often contend with each other — just as in a classic ML textbook like Murphy (2022), where each gets its own chapter, hundreds of pages apart. But deep down, all representation models are connected.">
 
@@ -80,17 +80,17 @@ In life, you get to know someone by looking at the people around them (a social 
   "copyrightNotice": "Yuan Meng",
   "datePublished": "2026-12-13",
   "description": "I keep a graph to track my posts and find that it all comes back to representation learning. The theme is quite fitting, for now I am a representation learning engineer at Meta Ranking AI.\nIn life, you get to know someone by looking at the people around them (a social graph) or the things they’ve done over time (an action sequence). At most companies, graph learning, sequence learning, and other kinds of representation learning each have their own turf and often contend with each other — just as in a classic ML textbook like Murphy (2022), where each gets its own chapter, hundreds of pages apart. But deep down, all representation models are connected.",
-  "headline": "Primitives of Representation: A Sequence is a Graph In Disguise",
+  "headline": "A Sequence Is a Graph in Disguise",
   "isPartOf": {
     "@id": "http://localhost:1313/posts/",
     "@type": "Blog",
     "name": "Posts"
   },
   "mainEntityOfPage": "http://localhost:1313/posts/representation_learning/",
-  "name": "Primitives of Representation: A Sequence is a Graph In Disguise",
-  "timeRequired": "PT26M",
+  "name": "A Sequence Is a Graph in Disguise",
+  "timeRequired": "PT14M",
   "url": "http://localhost:1313/posts/representation_learning/",
-  "wordCount": 5491
+  "wordCount": 2929
 }
 </script>
 
@@ -126,14 +126,14 @@ In life, you get to know someone by looking at the people around them (a social 
       <main class="prose prose-slate relative md:prose-lg prose-h1:text-[2em]" id="maincontent">
         <article class="main">
     <header>
-      <h1 class="!mb-1">Primitives of Representation: A Sequence is a Graph In Disguise</h1><div class="flex flex-row items-center space-x-4">
+      <h1 class="!mb-1">A Sequence Is a Graph in Disguise</h1><div class="flex flex-row items-center space-x-4">
           <time class="text-sm italic opacity-80" datetime="2026-12-13T00:00:00&#43;00:00">December 13, 2026</time>
         </div>
     </header>
 
     
     
-      Reading time: 26 minutes
+      Reading time: 14 minutes
     
 
     
@@ -146,31 +146,16 @@ In life, you get to know someone by looking at the people around them (a social 
         <nav id="TableOfContents" class="toc-content">
           <nav id="TableOfContents">
   <ul>
-    <li><a href="#five-primitives-of-representation-learning">Five Primitives of Representation Learning</a>
+    <li><a href="#one-log-three-readings">One Log, Three Readings</a></li>
+    <li><a href="#same-edges-same-loss-----until-you-change-the-negatives">Same Edges, Same Loss &mdash; Until You Change the Negatives</a></li>
+    <li><a href="#whats-left-is-three-dials">What&rsquo;s Left Is Three Dials</a></li>
+    <li><a href="#the-same-dials-elsewhere">The Same Dials Elsewhere</a></li>
+    <li><a href="#so-what-overlap-unique-signal-and-blending">So What? Overlap, Unique Signal, and Blending</a>
       <ul>
-        <li><a href="#pull-which-pairs-belong-together">Pull: Which Pairs Belong Together</a></li>
-        <li><a href="#push-what-counts-as-chance">Push: What Counts as Chance</a></li>
-        <li><a href="#store-where-a-vector-lives">Store: Where a Vector Lives</a></li>
-        <li><a href="#average-whose-vectors-how-much-each">Average: Whose Vectors, How Much Each</a></li>
+        <li><a href="#borrowing-across-dials">Borrowing Across Dials</a></li>
       </ul>
     </li>
-    <li><a href="#an-old-debate-in-disguise">An Old Debate in Disguise</a></li>
-    <li><a href="#order-keep-time-or-collapse-it">Order: Keep Time or Collapse It</a></li>
-    <li><a href="#turning-one-model-into-another">Turning One Model into Another</a></li>
-    <li><a href="#three-interests-three-paths">Three Interests, Three Paths</a></li>
-    <li><a href="#a-vector-cant-be-richer-than-its-partners">A Vector Can&rsquo;t Be Richer Than Its Partners</a></li>
-    <li><a href="#trading-primitives">Trading Primitives</a></li>
-    <li><a href="#why-i-keep-coming-back-to-this">Why I Keep Coming Back to This</a></li>
-    <li><a href="#references">References</a>
-      <ul>
-        <li><a href="#books--old-debates">Books &amp; Old Debates</a></li>
-        <li><a href="#pull--push">Pull &amp; Push</a></li>
-        <li><a href="#the-model-zoo">The Model Zoo</a></li>
-        <li><a href="#attention-knn--k-means">Attention, kNN &amp; k-means</a></li>
-        <li><a href="#graphs--sequences">Graphs &amp; Sequences</a></li>
-        <li><a href="#embedding-collapse">Embedding Collapse</a></li>
-      </ul>
-    </li>
+    <li><a href="#references">References</a></li>
   </ul>
 </nav>
         </nav>
@@ -202,26 +187,12 @@ In life, you get to know someone by looking at the people around them (a social 
 </figure>
 
 <p>In life, you get to know someone by looking at the people around them (a social graph) or the things they&rsquo;ve done over time (an action sequence). At most companies, graph learning, sequence learning, and other kinds of representation learning each have their own turf and often contend with each other &mdash; just as in a classic ML textbook like <a href="https://probml.github.io/pml-book/book1.html">Murphy (2022)</a>, where each gets its own chapter, hundreds of pages apart. But deep down, <strong>all representation models are connected</strong>.</p>
-<p>Having worked on both graph and sequence models, it occurred to me how a sequence is a graph in disguise: nodes are items and user states $(u, t)$ over time; edges connect past and future states and each state to items engaged at that moment. Oh but not just these two &mdash; all representation learning models can be described with a few primitives.</p>
-<p>Every embedding model does two things. It picks pairs that should be close and pulls them together, and it picks things that should be far and pushes them apart. Models differ in which pairs they pick.</p>
-<figure><img src="/posts/representation_learning/five_primitives.png"
-    alt="Five choices. Every model in this post is one setting of each." width="1800"><figcaption>
-      <p>Five choices. Every model in this post is one setting of each.</p>
-    </figcaption>
-</figure>
-
-<ol>
-<li><strong>Pull</strong>: Which pair of entities belong together</li>
-<li><strong>Push</strong>: What pushes them away and what counts as &ldquo;chance&rdquo;</li>
-<li><strong>Store</strong>: Where the vector that represents something lives &mdash; as a stored row in a table, or a function that computes it from a state</li>
-<li><strong>Average</strong>: How to reduce multiple vectors to a representation</li>
-<li><strong>Order</strong>: Whether the time dimension is kept or collapsed</li>
-</ol>
-<p>One model morphs into another by changing one primitive at a time. I&rsquo;ve been trying to be &ldquo;productive&rdquo; for so long &mdash; this post is my theoretical indulgence. Perhaps the theory also sheds light on where models must overlap and where they can&rsquo;t.</p>
-<h2 id="five-primitives-of-representation-learning" class="scroll-mt-8 group">
-  Five Primitives of Representation Learning
+<p>Having worked on both graph and sequence models, it only hit me recently that a sequence is just a graph in disguise: nodes are items and user states $(u, t)$ over time; edges connect past states to future ones and each state to the items engaged at that moment.</p>
+<p>If rival paradigms are just different readings of the same log optimizing the same underlying math, then <strong>they must overlap in predictable ways &mdash; and diverge in equally predictable ways.</strong> I&rsquo;ve been trying to be &ldquo;productive&rdquo; for so long &mdash; this post is my theoretical indulgence. Maybe it also pays rent by showing where models are redundant, what each uniquely contributes, and how one can borrow from another.</p>
+<h2 id="one-log-three-readings" class="scroll-mt-8 group">
+  One Log, Three Readings
   
-    <a href="#five-primitives-of-representation-learning"
+    <a href="#one-log-three-readings"
         class="no-underline hidden opacity-50 hover:opacity-100 !text-inherit group-hover:inline-block"
         aria-hidden="true" title="Link to this heading" tabindex="-1">
         <svg
@@ -243,11 +214,66 @@ In life, you get to know someone by looking at the people around them (a social 
     </a>
   
 </h2>
-<p>I&rsquo;ll use one toy log throughout. User $u$ views item $i_1$ from brand $A$ on day 1, views $i_2$ (also from $A$) on day 2, buys $i_3$ from brand $B$ on day 3, and views $i_1$ again on day 4. A second user, $v$, views $i_2$ and then buys $i_3$.</p>
-<h3 id="pull-which-pairs-belong-together" class="scroll-mt-8 group">
-  Pull: Which Pairs Belong Together
+<p>One tiny log is enough to see the whole story. User $u$ leaves four events over four days; a second user, $v$, views $i_2$ and later buys $i_3$.</p>
+<table>
+  <thead>
+      <tr>
+          <th>Day</th>
+          <th>User $u$&rsquo;s event</th>
+          <th>Item (brand)</th>
+          <th>State after event</th>
+          <th>Next target to predict</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>1</td>
+          <td>view</td>
+          <td>$i_1$ ($A$)</td>
+          <td>$s_1 = f(i_1)$</td>
+          <td>$i_2$: same brand $A$ (familiar)</td>
+      </tr>
+      <tr>
+          <td>2</td>
+          <td>view</td>
+          <td>$i_2$ ($A$)</td>
+          <td>$s_2 = f(i_1, i_2)$</td>
+          <td>$i_3$: new brand $B$ (novel)</td>
+      </tr>
+      <tr>
+          <td>3</td>
+          <td>buy</td>
+          <td>$i_3$ ($B$)</td>
+          <td>$s_3 = f(i_1, i_2, i_3)$</td>
+          <td>$i_1$: seen before (repeat)</td>
+      </tr>
+      <tr>
+          <td>4</td>
+          <td>view</td>
+          <td>$i_1$ ($A$)</td>
+          <td>$s_4 = f(i_1, i_2, i_3, i_1)$</td>
+          <td>whatever comes next</td>
+      </tr>
+  </tbody>
+</table>
+<p>Watch how this single log admits three readings:</p>
+<figure><img src="/posts/representation_learning/one_log_three_readings.jpg"
+    alt="One log, three readings. Rewriting a sequence as a temporal graph is lossless. Collapsing time produces a static graph &mdash; and you can only unroll it back if timestamps survived." width="1800"><figcaption>
+      <p>One log, three readings. Rewriting a sequence as a temporal graph is lossless. Collapsing time produces a static graph &mdash; and you can only unroll it back if timestamps survived.</p>
+    </figcaption>
+</figure>
+
+<ol>
+<li><strong>Sequence.</strong> Keep $u$&rsquo;s events in chronological order: $[i_1, i_2, i_3, i_1]$. Each prefix produces a state $s_t$ trained to predict what comes next.</li>
+<li><strong>Temporal graph (the lossless rewrite).</strong> Split node $u$ into one state node per timestamp: $(u, t_1) \to (u, t_2) \to (u, t_3) \to (u, t_4)$, each linked to the item engaged at time $t$. Past edges are inputs; future edges are targets. Nothing is lost &mdash; a sequence <em>is</em> this directed temporal graph.</li>
+<li><strong>Static graph (collapse time).</strong> Merge $u$&rsquo;s state nodes back into one node $u$, drop timestamps, and fold the day-1 and day-4 views of $i_1$ into a single edge. Put $v$ in the same graph and add side edges a timeline never carried: $i_1 \to A$, $i_2 \to A$, $i_3 \to B$.</li>
+</ol>
+<p>The round trip is asymmetric. Going <strong>sequence $\to$ static graph</strong> is always possible, and lossy: you trade away order, recency, and repeats for a global view across users and side entities. Going <strong>static graph $\to$ sequence</strong> works <em>only</em> if timestamps survived on the edges so you can sort $u$&rsquo;s edges and unroll $u$ back into $(u, t)$ states.</p>
+<p>Between the two sits the temporal graph network (<a href="https://arxiv.org/abs/2002.07962">TGAT</a>), making a user sequence model just a 1-hop temporal graph around one user. Practitioners walk this bridge constantly: <a href="https://arxiv.org/abs/1403.6652">DeepWalk</a> turned graphs into sequences via random walks to borrow word2vec; <a href="https://arxiv.org/abs/1811.00855">SR-GNN</a> turned sessions into directed graphs to run a GNN; Alibaba&rsquo;s <a href="https://arxiv.org/abs/1803.02349">EGES</a> went full circle, building an item graph from behavior sequences and walking it back into sequences.</p>
+<h2 id="same-edges-same-loss-----until-you-change-the-negatives" class="scroll-mt-8 group">
+  Same Edges, Same Loss &mdash; Until You Change the Negatives
   
-    <a href="#pull-which-pairs-belong-together"
+    <a href="#same-edges-same-loss-----until-you-change-the-negatives"
         class="no-underline hidden opacity-50 hover:opacity-100 !text-inherit group-hover:inline-block"
         aria-hidden="true" title="Link to this heading" tabindex="-1">
         <svg
@@ -268,58 +294,67 @@ In life, you get to know someone by looking at the people around them (a social 
 
     </a>
   
-</h3>
-<p>Every embedding model does two things. It picks pairs that should be close and pulls them together, and it picks things that should be far and pushes them apart. Let&rsquo;s start with the pulling. Models differ in which pairs they pick:</p>
+</h2>
+<p>Lay the main representation families side by side on our 6-event log, and their positive pairs line up almost one for one:</p>
 <table>
   <thead>
       <tr>
-          <th>Method</th>
-          <th>A positive pair is&hellip;</th>
-          <th>So &ldquo;similar&rdquo; means&hellip;</th>
+          <th>Family</th>
+          <th>Positive pair from the toy log</th>
+          <th>What &ldquo;similar&rdquo; means</th>
       </tr>
   </thead>
   <tbody>
       <tr>
           <td>Matrix factorization</td>
-          <td>A user and an item they engaged with, like $(u, i_1)$ or $(v, i_3)$</td>
+          <td>A user and an engaged item: $(u, i_1), (v, i_3)$</td>
           <td>Engaged by the same users</td>
       </tr>
       <tr>
           <td><a href="https://arxiv.org/abs/1603.04259">Item2Vec</a></td>
-          <td>Two items close together in one user&rsquo;s timeline, like $(i_1, i_2)$ or $(i_2, i_3)$</td>
-          <td>Occur in the same sessions</td>
+          <td>Two items close in a timeline: $(i_1, i_2), (i_2, i_3)$</td>
+          <td>Co-occur in sessions</td>
       </tr>
       <tr>
           <td><a href="https://arxiv.org/abs/1403.6652">DeepWalk</a></td>
-          <td>Two nodes a few steps apart on a random walk over the graph: all of the above, plus pairs several hops apart, like $(u, v)$</td>
+          <td>Two nodes close on a random walk: all of the above, plus $(u, v)$</td>
           <td>Reachable by short paths</td>
       </tr>
       <tr>
-          <td>Knowledge graph embedding (<a href="https://proceedings.neurips.cc/paper/2013/file/1cecc7a77928ca8133fa24680a88d2f9-Paper.pdf">TransE</a>, <a href="https://arxiv.org/abs/2202.05387">TwHIN</a>)</td>
-          <td>The two ends of a typed edge, like $u \xrightarrow{\text{buy}} i_3$ or $i_1 \xrightarrow{\text{belongs to}} A$</td>
+          <td>Knowledge graph (<a href="https://proceedings.neurips.cc/paper/2013/file/1cecc7a77928ca8133fa24680a88d2f9-Paper.pdf">TransE</a>, <a href="https://arxiv.org/abs/2202.05387">TwHIN</a>)</td>
+          <td>Two ends of a typed edge: $u \xrightarrow{\text{buy}} i_3$, $i_1 \to A$</td>
           <td>Linked by the same relations</td>
       </tr>
       <tr>
-          <td>Contrastive sequence model (<a href="https://arxiv.org/abs/2205.04507">PinnerFormer</a>)</td>
-          <td>A user&rsquo;s history so far and an item they engage with later, like $[i_1, i_2] \to i_3$</td>
+          <td>Contrastive sequence (<a href="https://arxiv.org/abs/2205.04507">PinnerFormer</a>)</td>
+          <td>A history so far and a future item: $[i_1, i_2] \to i_3$</td>
           <td>Lead to the same futures</td>
-      </tr>
-      <tr>
-          <td>Ranking-supervised user model (<a href="https://arxiv.org/abs/2311.09544">SUM</a>, <a href="https://arxiv.org/abs/2601.20083">LLaTTE</a>)</td>
-          <td>A user&rsquo;s history and an item they were shown and engaged with, like $[i_1, i_2]$ with $i_3$ shown and bought</td>
-          <td>Have the same outcomes when shown</td>
       </tr>
   </tbody>
 </table>
-<p>Look at the examples: every row is cut from the same log. A knowledge graph&rsquo;s engagement edges and a sequence model&rsquo;s targets are the same user–item pairs, seen without and with their timestamps. That&rsquo;s why these models overlap so much, and the differences between rows are exactly where they can&rsquo;t.</p>
-<p>What does all this pulling converge to? Something simple. For models trained against sampled negatives or a softmax, the dot product of two vectors ends up estimating how much more often the pair occurs than chance would predict. That quantity has a name, the <strong>pointwise mutual information</strong>:</p>
-<p>$$\text{PMI}(x, y) = \log \frac{p(x, y)}{p(x) p(y)}.$$</p>
-<p><a href="https://proceedings.neurips.cc/paper/2014/hash/b78666971ceae55a8e87efb7cbfd9ad4-Abstract.html">Levy and Goldberg (2014)</a> proved it for word2vec&rsquo;s negative sampling, up to a shift of $\log k$ for $k$ negatives per positive. DeepWalk, LINE, and node2vec turned out to factorize matrices of the same kind (<a href="https://arxiv.org/abs/1710.02971">Qiu et al., 2018</a>). The InfoNCE loss behind most contrastive models has the same optimum: the score that minimizes it is, up to a constant, $\log \frac{p(y \mid x)}{p(y)}$, which is the PMI again (<a href="https://arxiv.org/abs/1807.03748">van den Oord et al., 2018</a>). Matrix factorization, graph embedding, and contrastive sequence learning sit in different chapters, yet trained this way, they estimate the same quantity.</p>
-<p>The last row of the table is the exception. A ranker trained only on shown items estimates the probability of engagement given that the item was shown. There&rsquo;s no &ldquo;chance&rdquo; term in it at all, which brings us to the second primitive.</p>
-<h3 id="push-what-counts-as-chance" class="scroll-mt-8 group">
-  Push: What Counts as Chance
+<p>A knowledge graph&rsquo;s engagement edges and a sequence model&rsquo;s future targets are literally the same user&ndash;item pairs, seen without and with time.</p>
+<p>Even more striking, <strong>their losses optimize for the exact same quantity.</strong> As Lilian Weng surveys in her posts on <a href="https://lilianweng.github.io/posts/2019-11-10-self-supervised/">self-supervised</a> and <a href="https://lilianweng.github.io/posts/2021-05-31-contrastive/">contrastive learning</a>, contrastive objectives balance pulling positive pairs together (<em>alignment</em>) and pushing unrelated pairs apart (<em>uniformity</em>, <a href="https://arxiv.org/abs/2005.10242">Wang &amp; Isola, 2020</a>). Train a dot-product score $s(x, y)$ with negative sampling or InfoNCE against negatives drawn from $q(y)$, and the optimal score converges to a log density ratio:</p>
+<p>$$s^*(x, y) = \log \frac{p(y \mid x)}{q(y)} + \text{const}.$$</p>
+<p>When negatives match item frequency ($q(y) = p(y)$), that ratio is the <strong>pointwise mutual information (PMI)</strong>:</p>
+<p>$$\text{PMI}(x, y) = \log \frac{p(x, y)}{p(x)p(y)}.$$</p>
+<p>This one optimum quietly unifies half of representation learning:</p>
+<ul>
+<li>Word2vec with negative sampling factorizes a shifted PMI matrix (<a href="https://proceedings.neurips.cc/paper/2014/hash/b78666971ceae55a8e87efb7cbfd9ad4-Abstract.html">Levy &amp; Goldberg, 2014</a>).</li>
+<li>DeepWalk, LINE, and node2vec factorize closed-form PMI-like graph matrices (<a href="https://arxiv.org/abs/1710.02971">Qiu et al., 2018</a>).</li>
+<li>InfoNCE recovers the exact same density ratio (<a href="https://arxiv.org/abs/1807.03748">van den Oord et al., 2018</a>), and a spectral contrastive loss over augmented image pairs recovers the top eigenvectors of an implicit similarity graph (<a href="https://arxiv.org/abs/2106.04156">HaoChen et al., 2021</a>).</li>
+</ul>
+<p>What <em>splits</em> two models with identical positives is the denominator $q(y)$ &mdash; <strong>what counts as &ldquo;chance&rdquo;</strong>:</p>
+<ul>
+<li><strong>In-batch (popularity) negatives</strong> set $q(y) \propto p(y)$, dividing popularity out to recover pure PMI: what is <em>distinctive</em> about this user.</li>
+<li><strong>Uniform corpus negatives</strong> (or in-batch negatives with a $-\log q(y)$ <strong>logQ correction</strong>, <a href="https://research.google/pubs/sampling-bias-corrected-neural-modeling-for-large-corpus-item-recommendations/">Yi et al., 2019</a>) flatten $q(y)$, estimating $\log p(y \mid x)$ with popularity kept in (see my <a href="/posts/negative_sampling/" class="backlink">post</a>
   
-    <a href="#push-what-counts-as-chance"
+   on negative sampling).</li>
+<li><strong>Shown-but-skipped impressions</strong> change the question altogether: &ldquo;chance&rdquo; becomes &ldquo;items the system already thought were plausible.&rdquo; That trains a sharp <em>ranker</em>, not a <em>retriever</em> &mdash; at Facebook Search, training retrieval on non-click impressions instead of random negatives lost 55% recall in absolute terms (<a href="https://arxiv.org/abs/2006.11632">Huang et al., 2020</a>).</li>
+</ul>
+<h2 id="whats-left-is-three-dials" class="scroll-mt-8 group">
+  What&rsquo;s Left Is Three Dials
+  
+    <a href="#whats-left-is-three-dials"
         class="no-underline hidden opacity-50 hover:opacity-100 !text-inherit group-hover:inline-block"
         aria-hidden="true" title="Link to this heading" tabindex="-1">
         <svg
@@ -340,49 +375,11 @@ In life, you get to know someone by looking at the people around them (a social 
 
     </a>
   
-</h3>
-<p>&ldquo;Chance&rdquo; in the PMI isn&rsquo;t a law of nature. It&rsquo;s whatever your negatives are drawn from. If negatives come from some distribution $q(y)$, the best score a model can learn is</p>
-<p>$$s(x, y) = \log \frac{p(y \mid x)}{q(y)} + \text{const},$$</p>
-<p>that is, how likely the pair is, relative to how likely the sampler was to offer it. (The constant is the same for every $y$, so it never changes a ranking.) Three cases are worth remembering:</p>
-<ul>
-<li><strong>Negatives in proportion to popularity.</strong> That&rsquo;s what in-batch negatives give you, since popular items show up in more batches. Now $q(y)$ is popularity, so popularity is divided out of the score and you&rsquo;re back at the PMI. The model learns what&rsquo;s special about this user, and a blockbuster gets no credit for being a blockbuster.</li>
-<li><strong>Negatives from the whole catalog, uniformly.</strong> Now $q(y)$ is flat and the score estimates $\log p(y \mid x)$, popularity included. You can get the same effect while keeping in-batch negatives: subtract $\log q(y)$ from the logit during training, which is the logQ correction (<a href="https://research.google/pubs/sampling-bias-corrected-neural-modeling-for-large-corpus-item-recommendations/">Yi et al., 2019</a>). Same positives, same negatives, different meaning (see my <a href="/posts/negative_sampling/" class="backlink">post</a>
-  
-   on negative sampling for details).</li>
-<li><strong>Negatives from what was shown and skipped.</strong> Now &ldquo;chance&rdquo; means &ldquo;things the system already thought were plausible&rdquo;. The model learns to split hairs among plausible items, but never learns to tell a plausible item from the rest of the corpus. At Facebook Search, a retrieval model trained on non-click impressions instead of random negatives lost 55% recall in absolute terms (<a href="https://arxiv.org/abs/2006.11632">Huang et al., 2020</a>).</li>
-</ul>
-<p>So two models with identical positives can disagree purely because of what they push away. It&rsquo;s also why a retrieval model and a ranking model aren&rsquo;t worse versions of each other. One answers &ldquo;out of everything, what belongs with this user?&rdquo; and the other &ldquo;among the things I&rsquo;d show, which one wins?&rdquo; Each is right about its own question.</p>
-<h3 id="store-where-a-vector-lives" class="scroll-mt-8 group">
-  Store: Where a Vector Lives
-  
-    <a href="#store-where-a-vector-lives"
-        class="no-underline hidden opacity-50 hover:opacity-100 !text-inherit group-hover:inline-block"
-        aria-hidden="true" title="Link to this heading" tabindex="-1">
-        <svg
-  xmlns="http://www.w3.org/2000/svg"
-  width="16"
-  height="16"
-  fill="none"
-  stroke="currentColor"
-  stroke-linecap="round"
-  stroke-linejoin="round"
-  stroke-width="2"
-  class="lucide lucide-link w-4 h-4 block"
-  viewBox="0 0 24 24"
->
-  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-</svg>
-
-    </a>
-  
-</h3>
-<p>A vector has to come from somewhere, and there are only two places.</p>
-<ul>
-<li><strong>Stored.</strong> One row per ID in a table, learned directly. Matrix factorization, DeepWalk, and knowledge graph embeddings work this way.</li>
-<li><strong>Computed.</strong> A function of the entity&rsquo;s features or neighbors, run when needed. A sequence model computes a user&rsquo;s vector from the items in their history. A graph neural network computes a node&rsquo;s vector from its neighbors (<a href="https://arxiv.org/abs/1706.02216">GraphSAGE</a>, <a href="https://arxiv.org/abs/1806.01973">PinSage</a>). An item tower computes an item&rsquo;s vector from its features.</li>
-</ul>
-<p>Graph people call the first kind <span class="sidenote">
+</h2>
+<p>Once positives and negatives are fixed, only three choices separate a static graph model from a sequence model:</p>
+<ol>
+<li><strong>Order.</strong> Collapse timestamps into one node per user, or unroll them into states $(u, t)$.</li>
+<li><strong>Store vs. compute.</strong> <em>Store</em> a learned row per ID in a table (matrix factorization, DeepWalk, TwHIN) or <em>compute</em> a vector on the fly from neighbors and features (<a href="https://arxiv.org/abs/1706.02216">GraphSAGE</a>, <a href="https://arxiv.org/abs/1806.01973">PinSage</a>, sequence models) &mdash; <span class="sidenote">
   <input
     aria-label="Show sidenote"
     type="checkbox"
@@ -395,53 +392,23 @@ In life, you get to know someone by looking at the people around them (a social 
     aria-details="sidenote-04"
     for="sidenote-checkbox-04"
     class="sidenote-mark"
-    >transductive</label
+    >transductive vs. inductive</label
   >
   <small id="sidenote-04" class="sidenote-content">
-    <span class="sr-only"> (sidenote: </span>A transductive model only has vectors for the nodes it was trained on. An inductive model can produce a vector for a node it has never seen, which was the whole point of GraphSAGE.<span class="sr-only">)</span>
+    <span class="sr-only"> (sidenote: </span>Transductive models only hold vectors for IDs seen during training. Inductive models compute vectors for brand-new nodes from their features or neighbors.<span class="sr-only">)</span>
   </small>
 </span>
- and the second inductive. The surprise is how close the two are. Take one gradient step on user $u$&rsquo;s stored row, for a loss that pulls $u$ toward the items they engaged with and away from sampled negatives:</p>
-<p>$$u \leftarrow u + \eta \Big( \sum_a w_a a - \sum_n w_n n \Big)$$</p>
-<p>Here $a$ runs over the engaged items and $n$ over the negatives. The weights are $w_a = 1 - \sigma(u \cdot a)$ and $w_n = \sigma(u \cdot n)$, so a pair pulls or pushes harder the more the model is still getting it wrong.</p>
-<p>The first sum is a weighted sum of $u$&rsquo;s neighbors in the graph. <strong>Training a table is neighbor averaging in slow motion</strong>: each step passes information one hop, and over many steps it travels further. That&rsquo;s how a table learns that $v$ might like $i_1$, an item $v$ never touched, without following any path explicitly. Both users are pulled toward $i_2$ and $i_3$, so they end up close to each other, and $i_1$ sits next to $u$.</p>
-<p>A computed model does the same averaging inside one forward pass. Mean-pool a user&rsquo;s history and you have, up to normalization, one layer of <a href="https://arxiv.org/abs/2002.02126">LightGCN</a> on the user node. Let attention choose the weights and time choose the order, and you have a sequence model. Other users still reach it, through the item vectors it reads and the weights it shares, both of which were trained on everyone. It&rsquo;s the same collaborative signal a table holds, kept in a different place.</p>
-<p>So the two kinds of model do the same thing at different moments, and the timing is what you feel in practice:</p>
-<table>
-  <thead>
-      <tr>
-          <th></th>
-          <th>Stored</th>
-          <th>Computed</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td>A new user or item</td>
-          <td>Has no row until the next training</td>
-          <td>Gets a vector as soon as it has history or features</td>
-      </tr>
-      <tr>
-          <td>Freshness</td>
-          <td>Changes only when the table is retrained</td>
-          <td>Can change the moment a new event arrives, if you compute it online</td>
-      </tr>
-      <tr>
-          <td>What it can hold</td>
-          <td>Anything that co-occurs often enough, however long ago, for any kind of entity</td>
-          <td>Only what its inputs contain: the events inside its window</td>
-      </tr>
-      <tr>
-          <td>Cost</td>
-          <td>One row per entity; serving is a lookup</td>
-          <td>A model call per update</td>
-      </tr>
-  </tbody>
-</table>
-<h3 id="average-whose-vectors-how-much-each" class="scroll-mt-8 group">
-  Average: Whose Vectors, How Much Each
+.</li>
+<li><strong>Average.</strong> How neighbors&rsquo; vectors get combined &mdash; uniform mean, fixed graph weights, or learned attention.</li>
+</ol>
+<p>Even <strong>store vs. compute</strong> is closer than it looks. Take one gradient step on user $u$&rsquo;s stored row under a logistic loss pulling $u$ toward engaged items $a$ and away from negatives $n$:</p>
+<p>$$u \leftarrow u + \eta \Big( \sum_a w_a a - \sum_n w_n n \Big), \qquad w_a = 1 - \sigma(u \cdot a),; w_n = \sigma(u \cdot n).$$</p>
+<p><strong>Training a lookup table is neighbor averaging in slow motion</strong>: each step passes signal one hop, and over many steps $u$ and $v$ both drift toward $i_2$ and $i_3$, pulling $v$ near $i_1$ without explicitly walking any path. A computed model does the exact same averaging in <strong>one forward pass</strong>.</p>
+<p>Flip one dial at a time, and one end of the RecSys zoo walks straight into the other: start with <strong>Matrix Factorization</strong> (stored rows, no order) $\to$ turn on explicit neighbor <em>averaging</em> to get <strong><a href="https://arxiv.org/abs/2002.02126">LightGCN</a></strong> $\to$ flip <em>store</em> to <em>compute</em> to get <strong>GraphSAGE</strong> $\to$ turn <em>order</em> on and let attention pick the weights to get <strong>PinnerFormer</strong>. (Or change MF&rsquo;s positives from user&ndash;item pairs to session pairs for <strong>Item2Vec</strong>, then swap sessions for random walks to get <strong>DeepWalk</strong>.)</p>
+<h2 id="the-same-dials-elsewhere" class="scroll-mt-8 group">
+  The Same Dials Elsewhere
   
-    <a href="#average-whose-vectors-how-much-each"
+    <a href="#the-same-dials-elsewhere"
         class="no-underline hidden opacity-50 hover:opacity-100 !text-inherit group-hover:inline-block"
         aria-hidden="true" title="Link to this heading" tabindex="-1">
         <svg
@@ -462,46 +429,18 @@ In life, you get to know someone by looking at the people around them (a social 
 
     </a>
   
-</h3>
-<p>Both ways of getting a vector end in the same operation: take a query, find its neighbors, average them.</p>
-<p>$$\text{out}(q) = \sum_i w_i v_i$$</p>
-<p>Each neighbor $i$ has a key $k_i$ and a value $v_i$, and its weight $w_i$ grows with the similarity between the query $q$ and $k_i$. My favorite example of methods in disguise is that kNN, attention, and k-means are this one operation with different settings:</p>
-<table>
-  <thead>
-      <tr>
-          <th></th>
-          <th>How similarity becomes weight</th>
-          <th>Who gets weight</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td>kNN</td>
-          <td>$1/k$ for the $k$ most similar keys, 0 for the rest</td>
-          <td>A few neighbors, equally</td>
-      </tr>
-      <tr>
-          <td>Attention</td>
-          <td>$w_i \propto \exp(q \cdot k_i / \tau)$, with $\tau = \sqrt{d}$</td>
-          <td>Every key, closer ones more</td>
-      </tr>
-      <tr>
-          <td>Soft k-means, assignment step</td>
-          <td>$r_{ij} \propto \exp(-\beta \lVert x_i - c_j \rVert^2)$</td>
-          <td>Every centroid, closer ones more</td>
-      </tr>
-  </tbody>
-</table>
+</h2>
+<p>I used to think this was just a quirky bridge between graphs and sequences. Then I flipped through <a href="https://probml.github.io/pml-book/book1.html">Murphy (2022)</a> and saw the same dials turning one textbook chapter into another.</p>
+<p>My favorite example is how <strong>attention (Ch. 15), kNN (Ch. 16), and k-means (Ch. 21)</strong> are all one weighted average, $\text{out}(q) = \sum_i w_i v_i$, with different weights.</p>
+<p>Plug in three numbers. Suppose a query $q$ has similarities $s = [1.0,; 0.8,; 0.0]$ to three keys with values $[10,; 20,; 30]$. Turn the softmax temperature $\tau$ down:</p>
 <ul>
-<li><strong>Attention is a soft kNN.</strong> In statistics, this weighted average is called a kernel smoother (Nadaraya and Watson wrote it down in 1964), and attention is one (<a href="https://arxiv.org/abs/1908.11775">Tsai et al., 2019</a>). Lower the temperature $\tau$ and the weight piles onto the closest key; in the limit, attention returns the single nearest neighbor. kNN ranks by distance and attention by dot product, which give the same order when keys have equal length, since $\lVert q - k \rVert^2 = \lVert q \rVert^2 + \lVert k \rVert^2 - 2 q \cdot k$. I once wrote about attention as a soft dictionary lookup (see my <a href="/posts/attention_as_dict/" class="backlink">post</a>
-  
-  ); kNN is the same dictionary with a hard cutoff.</li>
-<li><strong>k-means is attention run in both directions.</strong> In the assignment step, each point attends over the centroids. In the update step, each centroid becomes the average of the points, weighted by how much each point assigned to it. <a href="https://arxiv.org/abs/2006.15055">Slot Attention</a> runs this loop with learned projections, and <a href="https://arxiv.org/abs/1810.00825">Set Transformer</a> pools a set by letting learned seed vectors attend over it. <a href="https://arxiv.org/abs/2007.03634">PinnerSage</a> clusters a user&rsquo;s history into a few interests in the same spirit, keeping one representative item per cluster instead of an average.</li>
-<li><strong>What changes is where the neighbors come from.</strong> A graph model averages over the edges it was given. A sequence model averages over the user&rsquo;s own past events, with attention deciding which ones matter. Retrieval averages over whatever a similarity search returns: <a href="https://arxiv.org/abs/2006.05639">SIM</a> searches a user&rsquo;s lifelong history for the behaviors relevant to a candidate, then attends over the few it finds &mdash; hard attention first, soft attention second (see my <a href="/posts/seq_user_modeling/" class="backlink">post</a>
-  
-   on sequential user modeling).</li>
+<li><strong>$\tau = 1.0$ (soft attention):</strong> weights $[0.46,; 0.37,; 0.17] ;\to; \text{output} = 17.1$.</li>
+<li><strong>$\tau = 0.1$ (sharper attention):</strong> weights $[0.88,; 0.12,; 0.00] ;\to; \text{output} = 11.2$.</li>
+<li><strong>$\tau = 0.01$ (1-NN):</strong> weights $[1.00,; 0.00,; 0.00] ;\to; \text{output} = 10.0$.</li>
 </ul>
-<p>The same three in a few lines of PyTorch:</p>
+<p>Attention is a Nadaraya&ndash;Watson kernel smoother (<a href="https://arxiv.org/abs/1908.11775">Tsai et al., 2019</a>), or a soft dictionary lookup (see my <a href="/posts/attention_as_dict/" class="backlink">post</a>
+  
+  ); kNN is the same dictionary with a hard cutoff (for equal-length keys, maximizing $q \cdot k$ is identical to minimizing $\lVert q - k \rVert^2$). Run soft attention in <em>both</em> directions &mdash; points attending over centroids, centroids averaging their points &mdash; and you get <strong>soft k-means</strong> (and with learned projections, <a href="https://arxiv.org/abs/2006.15055">Slot Attention</a> or <a href="https://arxiv.org/abs/1810.00825">Set Transformer</a>).</p>
 <figure class="codeblock not-prose relative scroll-mt-8" id="codeblock-01">
   <aside
     class="absolute right-0 top-0 hidden rounded-bl-sm rounded-tr-sm bg-white/10 px-2 py-1 text-white/70 transition-opacity md:inline-block"
@@ -565,28 +504,61 @@ In life, you get to know someone by looking at the people around them (a social 
   <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">torch</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">attention</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="n">V</span><span class="p">,</span> <span class="n">tau</span><span class="p">):</span>
-</span></span><span class="line"><span class="cl">    <span class="c1"># soft: every key gets some weight</span>
+</span></span><span class="line"><span class="cl">    <span class="c1"># soft: every key gets weight; tau -&gt; 0 recovers 1-NN</span>
 </span></span><span class="line"><span class="cl">    <span class="n">w</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">softmax</span><span class="p">(</span><span class="n">K</span> <span class="o">@</span> <span class="n">q</span> <span class="o">/</span> <span class="n">tau</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">w</span> <span class="o">@</span> <span class="n">V</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">knn</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="n">V</span><span class="p">,</span> <span class="n">k</span><span class="p">):</span>
-</span></span><span class="line"><span class="cl">    <span class="c1"># hard: the k most similar keys share the weight equally</span>
+</span></span><span class="line"><span class="cl">    <span class="c1"># hard: top-k keys split the weight equally</span>
 </span></span><span class="line"><span class="cl">    <span class="n">idx</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">topk</span><span class="p">(</span><span class="n">K</span> <span class="o">@</span> <span class="n">q</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span><span class="o">.</span><span class="n">indices</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">V</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">soft_kmeans_step</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">beta</span><span class="p">):</span>
-</span></span><span class="line"><span class="cl">    <span class="c1"># points attend over centroids, then centroids average their points</span>
+</span></span><span class="line"><span class="cl">    <span class="c1"># points attend to centroids, then centroids average their points</span>
 </span></span><span class="line"><span class="cl">    <span class="n">R</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">softmax</span><span class="p">(</span><span class="o">-</span><span class="n">beta</span> <span class="o">*</span> <span class="n">torch</span><span class="o">.</span><span class="n">cdist</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">C</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="p">(</span><span class="n">R</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">X</span><span class="p">)</span> <span class="o">/</span> <span class="n">R</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="mi">0</span><span class="p">)[:,</span> <span class="kc">None</span><span class="p">]</span></span></span></code></pre></div>
   <p class="sr-only">python code snippet end</p>
 
   
 </figure>
-<p>Turn <code>tau</code> down and <code>attention</code> becomes <code>knn</code> with $k = 1$. Turn <code>beta</code> up and <code>soft_kmeans_step</code> becomes the k-means you learned in school.</p>
-<h2 id="an-old-debate-in-disguise" class="scroll-mt-8 group">
-  An Old Debate in Disguise
+<p>Cognitive science met this exact continuum decades earlier: <strong>exemplar models</strong> attend over every stored memory, <strong>prototype models</strong> compress each category to a k-means centroid, and <a href="https://escholarship.org/uc/item/5p6505mf">Griffiths et al. (2007)</a> showed they are two endpoints of one family &mdash; a debate ML replayed as <a href="https://arxiv.org/abs/1606.04080">Matching Networks</a> vs. <a href="https://arxiv.org/abs/1703.05175">Prototypical Networks</a>.</p>
+<p>Once you look for them, the same kind of translation connects chapters across all of representation learning:</p>
+<table>
+  <thead>
+      <tr>
+          <th>Models</th>
+          <th>Why they are the same math</th>
+          <th>The dial that changes</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><strong>CNN</strong> (Ch. 14) $\leftrightarrow$ <strong>Transformer</strong> (Ch. 15) $\leftrightarrow$ <strong>GNN</strong> (Ch. 23)</td>
+          <td>Same message passing over a 2D pixel grid, a complete token graph, or an arbitrary network (<a href="https://arxiv.org/abs/2506.22084">Joshi, 2025</a>)</td>
+          <td><strong>Topology:</strong> which nodes count as neighbors</td>
+      </tr>
+      <tr>
+          <td><strong>PCA / MF</strong> (Ch. 20, 22) $\leftrightarrow$ <strong>Sparse Coding</strong> $\leftrightarrow$ <strong>GMM &amp; K-Means</strong> (Ch. 21)</td>
+          <td>All minimize $\lVert X - ZW \rVert_F^2$: unconstrained $Z$ gives PCA/MF; sparse $Z$ gives dictionary learning; soft probabilities give GMMs; one-hot $Z$ gives <strong>k-means</strong></td>
+          <td><strong>Code constraint:</strong> continuous vs. sparse vs. discrete clusters</td>
+      </tr>
+      <tr>
+          <td><strong>Next-Token Softmax</strong> (<a href="https://arxiv.org/abs/1808.09781">SASRec</a>, LLMs) $\leftrightarrow$ <strong>InfoNCE</strong></td>
+          <td>Full-vocabulary softmax $\frac{\exp(s \cdot e_{y^+})}{\sum_v \exp(s \cdot e_v)}$ <em>is</em> InfoNCE with the entire catalog as negatives; sample the denominator and you&rsquo;re back at contrastive learning</td>
+          <td><strong>Negative set:</strong> full catalog vs. sampled negatives</td>
+      </tr>
+      <tr>
+          <td><strong>Contrastive SSL</strong> (<a href="https://arxiv.org/abs/2002.05709">SimCLR</a>) $\leftrightarrow$ <strong>Covariance SSL</strong> (<a href="https://arxiv.org/abs/2103.03230">Barlow Twins</a>, <a href="https://arxiv.org/abs/2105.04906">VICReg</a>)</td>
+          <td>Contrastive pushes <em>examples</em> apart via $ZZ^\top$; non-contrastive decorrelates <em>dimensions</em> via $Z^\top Z$ &mdash; and both matrices share the exact same nonzero eigenvalues (<a href="https://arxiv.org/abs/2206.02574">Garrido et al., 2023</a>)</td>
+          <td><strong>Regularizer axis:</strong> contrast rows ($ZZ^\top$) vs. columns ($Z^\top Z$)</td>
+      </tr>
+  </tbody>
+</table>
+<p>Clustering is discrete matrix factorization. Next-token prediction is full-catalog contrastive learning. Even non-contrastive vision SSL is the transpose of contrastive SSL.</p>
+<h2 id="so-what-overlap-unique-signal-and-blending" class="scroll-mt-8 group">
+  So What? Overlap, Unique Signal, and Blending
   
-    <a href="#an-old-debate-in-disguise"
+    <a href="#so-what-overlap-unique-signal-and-blending"
         class="no-underline hidden opacity-50 hover:opacity-100 !text-inherit group-hover:inline-block"
         aria-hidden="true" title="Link to this heading" tabindex="-1">
         <svg
@@ -608,308 +580,8 @@ In life, you get to know someone by looking at the people around them (a social 
     </a>
   
 </h2>
-<p>If you&rsquo;ve sat through a lecture on categorization, you&rsquo;ve met this operation before. <strong>Exemplar models</strong>, such as Nosofsky&rsquo;s Generalized Context Model, keep every example in memory and classify a new item by its summed similarity to each of them, with similarity falling off as distance grows (Shepard&rsquo;s law of generalization). That&rsquo;s attention over a memory of examples, where the values are labels. <strong>Prototype models</strong> keep one average per category, which is the k-means end of the table. Psychologists spent decades asking which one people use, until <a href="https://escholarship.org/uc/item/5p6505mf">Griffiths et al. (2007)</a> showed the two are endpoints of one family: what varies is how many clusters a category is allowed to have.</p>
-<p>Machine learning replayed the debate a decade later. <a href="https://arxiv.org/abs/1606.04080">Matching Networks</a> classify a new example by attending over a handful of labeled ones &mdash; an exemplar model. <a href="https://arxiv.org/abs/1703.05175">Prototypical Networks</a> average each class into a prototype and take a softmax over distances &mdash; a prototype model. It&rsquo;s the same choice either way: average over everything you&rsquo;ve seen, or over a summary of it.</p>
-<h2 id="order-keep-time-or-collapse-it" class="scroll-mt-8 group">
-  Order: Keep Time or Collapse It
-  
-    <a href="#order-keep-time-or-collapse-it"
-        class="no-underline hidden opacity-50 hover:opacity-100 !text-inherit group-hover:inline-block"
-        aria-hidden="true" title="Link to this heading" tabindex="-1">
-        <svg
-  xmlns="http://www.w3.org/2000/svg"
-  width="16"
-  height="16"
-  fill="none"
-  stroke="currentColor"
-  stroke-linecap="round"
-  stroke-linejoin="round"
-  stroke-width="2"
-  class="lucide lucide-link w-4 h-4 block"
-  viewBox="0 0 24 24"
->
-  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-</svg>
-
-    </a>
-  
-</h2>
-<p>The last primitive is the one textbooks hide best, because it decides which chapter a model lands in. A sequence is a graph unrolled in time, and a graph is a sequence with time collapsed. With the other four primitives in hand, converting between a knowledge graph embedding and a contrastive sequence model is mechanical. Start from $u$&rsquo;s timeline:</p>
-<table>
-  <thead>
-      <tr>
-          <th>Day</th>
-          <th>Event</th>
-          <th>Item (brand)</th>
-          <th>User state after the event</th>
-          <th>Next engagement the state should predict</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td>1</td>
-          <td>view</td>
-          <td>$i_1$ ($A$)</td>
-          <td>$s_1 = f(i_1)$</td>
-          <td>$i_2$: same brand $A$ (familiar)</td>
-      </tr>
-      <tr>
-          <td>2</td>
-          <td>view</td>
-          <td>$i_2$ ($A$)</td>
-          <td>$s_2 = f(i_1, i_2)$</td>
-          <td>$i_3$: new brand $B$ (novel)</td>
-      </tr>
-      <tr>
-          <td>3</td>
-          <td>buy</td>
-          <td>$i_3$ ($B$)</td>
-          <td>$s_3 = f(i_1, i_2, i_3)$</td>
-          <td>$i_1$: seen before (repeat)</td>
-      </tr>
-      <tr>
-          <td>4</td>
-          <td>view</td>
-          <td>$i_1$ ($A$)</td>
-          <td>$s_4 = f(i_1, i_2, i_3, i_1)$</td>
-          <td>whatever comes next</td>
-      </tr>
-  </tbody>
-</table>
-<p><strong>Sequence → graph: collapse time.</strong></p>
-<ol>
-<li>Turn each event into an edge between the user and the item, labeled with its action: $u \xrightarrow{\text{view}} i_1$, $u \xrightarrow{\text{view}} i_2$, $u \xrightarrow{\text{buy}} i_3$.</li>
-<li>Drop the timestamps and merge repeats. The day-1 and day-4 views of $i_1$ become one edge.</li>
-<li>Put every user in the same graph. User $v$ also links to $i_2$ and $i_3$.</li>
-<li>Add edges a timeline never had: $i_1 \to A$, $i_2 \to A$, $i_3 \to B$.</li>
-<li>Store one vector per node and train them so that real edges score above corrupted ones. You now have a knowledge graph embedding.</li>
-</ol>
-<p><strong>Graph → sequence: unroll time.</strong></p>
-<ol>
-<li>Keep the timestamps on $u$&rsquo;s edges and sort them. A graph that already threw its timestamps away can&rsquo;t be unrolled.</li>
-<li>Split the node $u$ into one node per moment, ($u$, day 1) through ($u$, day 4). Each is linked to the items engaged before it, which are its inputs, and to the items engaged after it, which are its targets.</li>
-<li>Stop storing a vector for $u$. Compute each ($u$, day $t$) vector from its inputs with attention.</li>
-<li>Train so that each state scores its future items above other items. You now have a contrastive sequence model.</li>
-</ol>
-<figure><img src="/posts/representation_learning/one_log_two_views.png"
-    alt="One log, two views. Collapsing time puts every user&rsquo;s events in one graph and adds edges a timeline never had. Unrolling time gives each user a row of states, each scored against the item that comes next." width="1800"><figcaption>
-      <p>One log, two views. Collapsing time puts every user&rsquo;s events in one graph and adds edges a timeline never had. Unrolling time gives each user a row of states, each scored against the item that comes next.</p>
-    </figcaption>
-</figure>
-
-<p>Between the two sits the temporal graph, where edges keep their timestamps and node vectors are computed from past edges (<a href="https://arxiv.org/abs/2002.07962">TGAT</a>). A sequence model is a temporal graph model that looks one hop around the user. And the round trip isn&rsquo;t a thought experiment. DeepWalk turned graphs into sequences by walking them and reusing word2vec. <a href="https://arxiv.org/abs/1811.00855">SR-GNN</a> turned sessions into graphs and ran a graph network on them. Alibaba&rsquo;s <a href="https://arxiv.org/abs/1803.02349">EGES</a> goes all the way around: it builds an item graph from behavior sequences, then learns embeddings from walks on that graph. Pinterest&rsquo;s <a href="https://arxiv.org/abs/2504.17811">OmniSage</a> trains graph, sequence, and content objectives in one model. And a Transformer itself is a graph network on a fully connected graph of its tokens (<a href="https://arxiv.org/abs/2506.22084">Joshi, 2025</a>).</p>
-<p>Each direction keeps some things and gives up others:</p>
-<table>
-  <thead>
-      <tr>
-          <th></th>
-          <th>Collapsing time (toward a graph)</th>
-          <th>Unrolling time (toward a sequence)</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td>Keeps</td>
-          <td>Every user&rsquo;s edges in one place. Paths through brands, sellers, or any other entity you add. A vector for every entity, not only users. As much memory as the table has been trained on.</td>
-          <td>Order and recency. A state that updates with each event. Vectors for a user with a few events and for a new item with features. A target that is literally &ldquo;what comes next&rdquo;.</td>
-      </tr>
-      <tr>
-          <td>Gives up</td>
-          <td>Order, recency, and repeat visits. Anything about a node created since the last training.</td>
-          <td>Other users&rsquo; recent behavior at inference time. Entities and event types that aren&rsquo;t in the sequence. Everything before the window.</td>
-      </tr>
-  </tbody>
-</table>
-<h2 id="turning-one-model-into-another" class="scroll-mt-8 group">
-  Turning One Model into Another
-  
-    <a href="#turning-one-model-into-another"
-        class="no-underline hidden opacity-50 hover:opacity-100 !text-inherit group-hover:inline-block"
-        aria-hidden="true" title="Link to this heading" tabindex="-1">
-        <svg
-  xmlns="http://www.w3.org/2000/svg"
-  width="16"
-  height="16"
-  fill="none"
-  stroke="currentColor"
-  stroke-linecap="round"
-  stroke-linejoin="round"
-  stroke-width="2"
-  class="lucide lucide-link w-4 h-4 block"
-  viewBox="0 0 24 24"
->
-  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-</svg>
-
-    </a>
-  
-</h2>
-<p>Here&rsquo;s the whole zoo as five settings each. Two of the five set the objective, that is, what a model learns from:</p>
-<table>
-  <thead>
-      <tr>
-          <th>Model</th>
-          <th>Pull</th>
-          <th>Push</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td>Matrix factorization</td>
-          <td>A user and an engaged item</td>
-          <td>Unseen items, sampled or all at low weight</td>
-      </tr>
-      <tr>
-          <td>Item2Vec</td>
-          <td>Two items in one session</td>
-          <td>Random items, by popularity</td>
-      </tr>
-      <tr>
-          <td>DeepWalk</td>
-          <td>Two nodes on one random walk</td>
-          <td>All other nodes, through a softmax</td>
-      </tr>
-      <tr>
-          <td>TransE, TwHIN</td>
-          <td>The two ends of a typed edge</td>
-          <td>The same edge with one end swapped</td>
-      </tr>
-      <tr>
-          <td>LightGCN</td>
-          <td>A user and an engaged item</td>
-          <td>Random unseen items</td>
-      </tr>
-      <tr>
-          <td>GraphSAGE, PinSage</td>
-          <td>Nodes that co-occur</td>
-          <td>Random negatives (PinSage adds hard ones)</td>
-      </tr>
-      <tr>
-          <td>Two-tower retrieval</td>
-          <td>A user and an engaged item</td>
-          <td>The rest of the batch</td>
-      </tr>
-      <tr>
-          <td>PinnerFormer</td>
-          <td>A history and what follows it</td>
-          <td>The batch plus random items</td>
-      </tr>
-      <tr>
-          <td>Ranking-supervised user model</td>
-          <td>A shown item that was engaged</td>
-          <td>Shown items that weren&rsquo;t</td>
-      </tr>
-  </tbody>
-</table>
-<p>The other three set the encoder, that is, how a vector gets made:</p>
-<table>
-  <thead>
-      <tr>
-          <th>Model</th>
-          <th>Store</th>
-          <th>Average</th>
-          <th>Order</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td>Matrix factorization</td>
-          <td>A row per user and item</td>
-          <td>Nothing explicit; training does it slowly</td>
-          <td>Dropped</td>
-      </tr>
-      <tr>
-          <td>Item2Vec</td>
-          <td>A row per item</td>
-          <td>Nothing explicit</td>
-          <td>A window at most</td>
-      </tr>
-      <tr>
-          <td>DeepWalk</td>
-          <td>A row per node</td>
-          <td>Walks stand in for hops</td>
-          <td>Dropped</td>
-      </tr>
-      <tr>
-          <td>TransE, TwHIN</td>
-          <td>A row per node, a transform per relation</td>
-          <td>Nothing explicit</td>
-          <td>Dropped</td>
-      </tr>
-      <tr>
-          <td>LightGCN</td>
-          <td>Rows, then mixed</td>
-          <td>Neighbors&rsquo; rows, fixed weights</td>
-          <td>Dropped</td>
-      </tr>
-      <tr>
-          <td>GraphSAGE, PinSage</td>
-          <td>Computed from features</td>
-          <td>Sampled neighbors, learned aggregator</td>
-          <td>Dropped</td>
-      </tr>
-      <tr>
-          <td>Two-tower retrieval</td>
-          <td>Computed from features</td>
-          <td>Whatever the towers pool</td>
-          <td>Mostly dropped</td>
-      </tr>
-      <tr>
-          <td>PinnerFormer</td>
-          <td>Computed from history</td>
-          <td>Attention over past events</td>
-          <td>Kept</td>
-      </tr>
-      <tr>
-          <td>Ranking-supervised user model</td>
-          <td>Computed from history</td>
-          <td>Pooling or attention, inside a ranker</td>
-          <td>Kept</td>
-      </tr>
-  </tbody>
-</table>
-<p>Now walk the tables a flip or two at a time:</p>
-<ul>
-<li><strong>Matrix factorization → Item2Vec.</strong> Change <em>pull</em> from user–item pairs to item–item pairs inside a session. Users leave the table; they&rsquo;re implied by which items sit together.</li>
-<li><strong>Item2Vec → DeepWalk.</strong> The &ldquo;session&rdquo; becomes a random walk on a graph, so pairs can be several hops apart.</li>
-<li><strong>DeepWalk → TransE.</strong> Give edges types, and let each relation transform the vectors before they&rsquo;re compared.</li>
-<li><strong>Matrix factorization → LightGCN.</strong> Turn on <em>average</em>. A row is no longer used as is; it&rsquo;s mixed with its neighbors&rsquo; rows first.</li>
-<li><strong>LightGCN → GraphSAGE.</strong> Flip <em>store</em> to computed. Vectors come from features and sampled neighbors, so a node the model has never seen still gets one.</li>
-<li><strong>Matrix factorization → two-tower retrieval.</strong> Flip <em>store</em> on both sides, and let the rest of the batch do the <em>pushing</em> (see my <a href="/posts/ebr/" class="backlink">post</a>
-  
-   on embedding-based retrieval).</li>
-<li><strong>Two-tower → PinnerFormer.</strong> Flip <em>order</em>. The user tower reads a time-ordered history, and the pair becomes &ldquo;history so far → what follows&rdquo;.</li>
-<li><strong>PinnerFormer → ranking-supervised user model.</strong> Change <em>push</em> from the corpus to shown-but-skipped items, and the question changes from &ldquo;what belongs with this user?&rdquo; to &ldquo;which shown item wins?&rdquo;</li>
-</ul>
-<p>Nine models, each a flip or two from its neighbor. That&rsquo;s what I mean by same atoms, different bonds.</p>
-<h2 id="three-interests-three-paths" class="scroll-mt-8 group">
-  Three Interests, Three Paths
-  
-    <a href="#three-interests-three-paths"
-        class="no-underline hidden opacity-50 hover:opacity-100 !text-inherit group-hover:inline-block"
-        aria-hidden="true" title="Link to this heading" tabindex="-1">
-        <svg
-  xmlns="http://www.w3.org/2000/svg"
-  width="16"
-  height="16"
-  fill="none"
-  stroke="currentColor"
-  stroke-linecap="round"
-  stroke-linejoin="round"
-  stroke-width="2"
-  class="lucide lucide-link w-4 h-4 block"
-  viewBox="0 0 24 24"
->
-  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-</svg>
-
-    </a>
-  
-</h2>
-<p>The graph view also explains something a timeline hides. When we call a recommendation a repeat, a familiar brand, or a discovery, we&rsquo;re describing three kinds of path from the user to the item:</p>
+<p>This is where the theory earns its keep. If two representation models sit on the same raw log and train against corpus-wide negatives, <strong>they have to overlap</strong> &mdash; especially on warm items, active users, and recent histories. Shipping a graph model alongside a contrastive sequence model and expecting orthogonal gains on warm traffic is fighting the PMI math.</p>
+<p>The real question is <strong>what is genuinely unique to each paradigm, and what only <em>seems</em> unique.</strong> Go back to our toy log: user $u$&rsquo;s three future targets are three distinct paths in the graph.</p>
 <table>
   <thead>
       <tr>
@@ -921,32 +593,35 @@ In life, you get to know someone by looking at the people around them (a social 
   </thead>
   <tbody>
       <tr>
-          <td>Repeat</td>
-          <td>1 hop: the item is already a neighbor</td>
-          <td>Day 4: $u$ – $i_1$</td>
-          <td>Memory. A list of the user&rsquo;s recent items already has it.</td>
+          <td><strong>Repeat</strong></td>
+          <td>1 hop (already a neighbor)</td>
+          <td>Day 4: $u - i_1$</td>
+          <td>Memory of recent items. Static graphs merge repeats away.</td>
       </tr>
       <tr>
-          <td>Familiar brand</td>
-          <td>3 hops through a brand: user – engaged item – brand – new item</td>
-          <td>Day 2: $u$ – $i_1$ – $A$ – $i_2$</td>
-          <td>Seeing the brand. A graph has the edge. A sequence model sees it only if brand is a feature on its events.</td>
+          <td><strong>Familiar brand</strong></td>
+          <td>3 hops via an entity: user &ndash; item &ndash; brand &ndash; item</td>
+          <td>Day 2: $u - i_1 - A - i_2$</td>
+          <td>Seeing the brand edge &mdash; <strong>genuinely graph-unique</strong> unless brand is a sequence feature.</td>
       </tr>
       <tr>
-          <td>Novel</td>
-          <td>3 hops through another user: user – shared item – other user – new item</td>
-          <td>Day 3: $u$ – $i_2$ – $v$ – $i_3$</td>
-          <td>Collaborative signal. A table gets it by training over shared rows; a sequence model gets it from item vectors and weights trained on everyone.</td>
+          <td><strong>Novel discovery</strong></td>
+          <td>3 hops via a peer: user &ndash; shared item &ndash; peer &ndash; item</td>
+          <td>Day 3: $u - i_2 - v - i_3$</td>
+          <td>Cross-user collaborative signal.</td>
       </tr>
   </tbody>
 </table>
-<p>It explains a tug of war, too. Say you train one sequence model with two kinds of positives, views and purchases. User $u$ viewed $i_1$ and never bought it, so $(u, i_1)$ is a positive for the first objective and fair game as a negative for the second: one loss pulls the pair together while the other pushes the very same pair apart. In graph terms, those are two <strong>relation types</strong>, and the same pair is an edge under <em>view</em> and a non-edge under <em>buy</em>. A knowledge graph handles this routinely: each entity keeps one shared vector, and each relation gets its own transform of it &mdash; a translation in TransE, a rotation in <a href="https://arxiv.org/abs/1902.10197">RotatE</a> &mdash; so the two relations can disagree about a pair and both be satisfied. A sequence model can borrow the recipe: one shared history, a separate head per relation, much like the task towers in a multi-task ranker (see my <a href="/posts/mtml/" class="backlink">post</a>
+<p>Notice the trap in row three:</p>
+<ul>
+<li><strong>What only <em>seems</em> unique to graphs:</strong> cross-user collaborative filtering. Walking $u - i_2 - v - i_3$ looks graph-exclusive, yet a sequence model absorbs much of that same signal indirectly through item embeddings and Transformer weights trained across everyone.</li>
+<li><strong>What is <em>genuinely</em> unique to graphs:</strong> multi-hop paths through entities a user timeline never logs (brands, sellers, creators, products); long-horizon memory beyond any sequence window; and <strong>multi-relational separation</strong>. In our toy log, $u$ <em>viewed</em> $i_1$ and never <em>bought</em> it &mdash; a positive for viewing, a potential negative for buying. Knowledge graphs let each relation apply its own transform (translation in TransE, rotation in <a href="https://arxiv.org/abs/1902.10197">RotatE</a>) so two relations can disagree without pulling one user vector in opposite directions.</li>
+<li><strong>What is <em>genuinely</em> unique to sequences:</strong> order, recency, repeat cadence, and <strong>inductive freshness</strong> &mdash; a new user with three clicks or a fresh item with content features gets a vector immediately, without waiting for a batch table retrain.</li>
+</ul>
+<h3 id="borrowing-across-dials" class="scroll-mt-8 group">
+  Borrowing Across Dials
   
-   on MMoE).</p>
-<h2 id="a-vector-cant-be-richer-than-its-partners" class="scroll-mt-8 group">
-  A Vector Can&rsquo;t Be Richer Than Its Partners
-  
-    <a href="#a-vector-cant-be-richer-than-its-partners"
+    <a href="#borrowing-across-dials"
         class="no-underline hidden opacity-50 hover:opacity-100 !text-inherit group-hover:inline-block"
         aria-hidden="true" title="Link to this heading" tabindex="-1">
         <svg
@@ -967,112 +642,27 @@ In life, you get to know someone by looking at the people around them (a social 
 
     </a>
   
-</h2>
-<p>Here&rsquo;s a law that falls out of the primitives for free. An embedding can be 256 wide and still live in a few dozen directions. <a href="https://arxiv.org/abs/2310.04400">Guo et al. (2024)</a> call this <strong>embedding collapse</strong> and measure it with <em>information abundance</em>: the sum of the singular values of the embedding matrix divided by the largest one. It equals 1 when every vector points the same way, and the full width when every direction is used equally.</p>
-<p>Why would training waste width? Go back to the gradient step in the &ldquo;store&rdquo; section. Every step adds to $u$ a multiple of some item vector, because the gradient of $u \cdot a$ with respect to $u$ is $a$. Apart from its random start, a row is therefore always a weighted sum of the vectors it was multiplied with, and training can&rsquo;t move it outside the space they span. It&rsquo;s neighbor averaging seen from its other side: <strong>a vector can&rsquo;t be richer than its partners</strong>.</p>
-<p>In a ranker, each feature&rsquo;s embedding is multiplied with many other features&rsquo; embeddings, and some of those partners are poor: a field with three values has three vectors at most. Guo et al. show that such fields drag down the fields they interact with, and that this is one reason larger models stop getting better. Graph networks know a version of the same thing as over-smoothing: average over neighbors too many times and nodes become indistinguishable (<a href="https://arxiv.org/abs/1801.07606">Li et al., 2018</a>).</p>
-<p>So two things decide how exposed a model is: what its vectors are multiplied with during training (<em>pull</em> and <em>average</em>), and whether the loss spreads unrelated things apart (<em>push</em>).</p>
-<table>
-  <thead>
-      <tr>
-          <th></th>
-          <th>Multiplied with</th>
-          <th>Spread apart by</th>
-          <th>Where it can go wrong</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td>A user vector trained inside a ranker</td>
-          <td>The ranker&rsquo;s interaction layers: candidate features and other fields, rich and poor</td>
-          <td>Nothing directly. A few binary labels only need the directions that move the logit.</td>
-          <td>This is the setting Guo et al. studied: past some width, a wider vector stops helping.</td>
-      </tr>
-      <tr>
-          <td>A two-tower contrastive model</td>
-          <td>One kind of partner: the item tower&rsquo;s vectors, as targets and as negatives</td>
-          <td>In-batch and hard negatives, which spread vectors over the sphere (<a href="https://arxiv.org/abs/2005.10242">Wang and Isola, 2020</a>)</td>
-          <td>Negatives don&rsquo;t rule collapse out (<a href="https://arxiv.org/abs/2110.09348">Jing et al., 2022</a>). If the item tower collapses, user vectors follow, since they&rsquo;re built against it.</td>
-      </tr>
-      <tr>
-          <td>A table of graph embeddings</td>
-          <td>Rows of several entity types under several relations; some types have few nodes</td>
-          <td>Corrupted edges</td>
-          <td>Popular nodes pulling every row toward one direction. Rarely trained rows stay near their random start, which looks abundant and is noise.</td>
-      </tr>
-  </tbody>
-</table>
-<p>Three things keep this honest:</p>
-<ul>
-<li><strong>More abundance isn&rsquo;t better by itself.</strong> Random vectors score about as high as it gets. In Guo et al.&rsquo;s experiments, the network with no explicit interaction was the less collapsed one, and it still got worse as it grew, because interaction is also what keeps a model from fitting noise.</li>
-<li><strong>It can be tied to quality.</strong> For self-supervised encoders, effective rank alone, with no labels, tracked downstream performance well enough to pick hyperparameters (<a href="https://arxiv.org/abs/2210.02885">Garrido et al., 2023</a>).</li>
-<li><strong>The fix is familiar.</strong> Instead of one wider embedding, Guo et al. train several embedding sets, each with its own interaction module, which keeps the sets diverse. It rhymes with the separate-heads recipe from the last section: several vectors, each with its own job, instead of one vector asked to do everything.</li>
-</ul>
-<h2 id="trading-primitives" class="scroll-mt-8 group">
-  Trading Primitives
+</h3>
+<p>Because these models are one construction with different settings, you don&rsquo;t have to pick a camp. You can import whichever dial your model is missing.</p>
+<p><strong>Getting graph-unique signal into a sequence model (cheapest first):</strong></p>
+<ol>
+<li><strong>Graph vectors as item features.</strong> Join pre-trained graph embeddings for items and brands onto each event token in the sequence so every token brings its multi-hop neighborhood into the Transformer. <em>(Always use a graph snapshot built strictly before the sequence window so future edges don&rsquo;t leak in.)</em></li>
+<li><strong>Graph-retrieved neighbor tokens.</strong> For a user&rsquo;s recent events, append top co-engaged items from an item-to-item graph as extra context tokens, giving attention explicit 2-hop context at inference time.</li>
+<li><strong>Graph-mined hard negatives.</strong> Sample hard negatives two hops away in the graph &mdash; items tied to the user&rsquo;s brands or peers that the user skipped (the personalized PageRank trick from <a href="https://arxiv.org/abs/1806.01973">PinSage</a>).</li>
+<li><strong>Relation-specific heads (or joint objectives).</strong> Borrow TransE&rsquo;s trick to stop multi-task tug-of-war: keep one shared sequence backbone with a separate projection head per action type (view vs. buy; see my <a href="/posts/mtml/" class="backlink">post</a>
   
-    <a href="#trading-primitives"
-        class="no-underline hidden opacity-50 hover:opacity-100 !text-inherit group-hover:inline-block"
-        aria-hidden="true" title="Link to this heading" tabindex="-1">
-        <svg
-  xmlns="http://www.w3.org/2000/svg"
-  width="16"
-  height="16"
-  fill="none"
-  stroke="currentColor"
-  stroke-linecap="round"
-  stroke-linejoin="round"
-  stroke-width="2"
-  class="lucide lucide-link w-4 h-4 block"
-  viewBox="0 0 24 24"
->
-  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-</svg>
-
-    </a>
-  
-</h2>
-<p>Since these models are one construction with different choices, each can take a choice from the other. A sequence model can borrow from a graph, cheapest first:</p>
-<ul>
-<li><strong>Graph vectors as item features.</strong> Feed a graph&rsquo;s item and brand vectors into the sequence model&rsquo;s item tower and event tokens. Each item then carries its graph neighborhood into the sequence for the cost of a join. (Use a snapshot from before the training window, so no future edges leak in.)</li>
-<li><strong>Neighbor tokens.</strong> For the user&rsquo;s last few events, append the top co-engaged items from a precomputed item-to-item graph as extra context.</li>
-<li><strong>Graph-informed negatives.</strong> Pick hard negatives from the graph, such as popular items two hops away that the user didn&rsquo;t engage with. PinSage trains this way, with hard negatives chosen by personalized PageRank.</li>
-<li><strong>Distillation.</strong> Add an auxiliary loss that pulls the sequence model&rsquo;s user state toward the graph&rsquo;s user vector, or has it predict the user&rsquo;s graph neighbors.</li>
-</ul>
-<p>And a graph can borrow from a sequence:</p>
-<ul>
-<li><strong>Time on edges.</strong> Weight edges by recency, or give a user a recent node and a long-term node, so the table stops averaging last week with last quarter.</li>
-<li><strong>&ldquo;Next&rdquo; edges.</strong> Add item → item transition edges from timelines, as SR-GNN and EGES do. The graph gets a sense of order with no sequence model.</li>
-<li><strong>A computed fallback.</strong> For a node with no row yet, compute a vector from its neighbors&rsquo; rows, GraphSAGE-style, so new items and new users are covered between trainings.</li>
-</ul>
-<h2 id="why-i-keep-coming-back-to-this" class="scroll-mt-8 group">
-  Why I Keep Coming Back to This
-  
-    <a href="#why-i-keep-coming-back-to-this"
-        class="no-underline hidden opacity-50 hover:opacity-100 !text-inherit group-hover:inline-block"
-        aria-hidden="true" title="Link to this heading" tabindex="-1">
-        <svg
-  xmlns="http://www.w3.org/2000/svg"
-  width="16"
-  height="16"
-  fill="none"
-  stroke="currentColor"
-  stroke-linecap="round"
-  stroke-linejoin="round"
-  stroke-width="2"
-  class="lucide lucide-link w-4 h-4 block"
-  viewBox="0 0 24 24"
->
-  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-</svg>
-
-    </a>
-  
-</h2>
-<p>None of this makes the engineering any easier. A primitive is easy to name and hard to change: &ldquo;flip <em>store</em> to computed&rdquo; hides a serving system, and &ldquo;change what you <em>push</em>&rdquo; hides months of sampling experiments.</p>
-<p>But I like knowing the zoo is small. A new paper stops being a new species and becomes a new setting of something I already know. When two models disagree, there are only five places to look. And every so often, two things I learned years apart, from different books, turn out to be one thing wearing two outfits &mdash; kNN and attention, exemplars and prototypes, a graph and a sequence. That never gets old.</p>
+   on MMoE) &mdash; or train graph, sequence, and content objectives inside one encoder (<a href="https://arxiv.org/abs/2504.17811">OmniSage</a>).</li>
+</ol>
+<p>You can borrow from the other rows of our table, too: use hard kNN search over lifelong histories before soft attention (<a href="https://arxiv.org/abs/2006.05639">SIM</a>), or cluster a user&rsquo;s history into discrete multi-interest prototypes (<a href="https://arxiv.org/abs/2007.03634">PinnerSage</a>) so one vector doesn&rsquo;t average unrelated tastes into mush.</p>
+<p><strong>And going the other way &mdash; giving a graph what sequences have:</strong></p>
+<ol>
+<li><strong>Time on edges.</strong> Decay edge weights by recency, or split each user into a short-term and long-term node so the table stops averaging last hour with last quarter.</li>
+<li><strong>Directed &ldquo;next&rdquo; edges.</strong> Add item $\to$ next-item transition edges from timelines (SR-GNN, EGES) so the graph sees order without a sequence encoder.</li>
+<li><strong>An inductive fallback.</strong> For cold nodes missing from the table, aggregate their initial neighbors&rsquo; rows GraphSAGE-style between retrains.</li>
+</ol>
+<hr>
+<p>None of this makes the engineering any easier. A dial is easy to name and hard to turn: &ldquo;flip <em>store</em> to <em>compute</em>&rdquo; hides a real-time serving stack, and &ldquo;change your negatives&rdquo; hides months of sampling experiments.</p>
+<p>But I like knowing the zoo is small. A new paper stops being a new species and becomes a new setting of dials I already recognize. When two models overlap, I know why; when they disagree, there are only a few places to look. And every so often, two things I learned years apart from different books turn out to be one thing wearing two outfits &mdash; kNN and attention, PCA and k-means, exemplars and prototypes, a graph and a sequence. That never gets old.</p>
 <h2 id="references" class="scroll-mt-8 group">
   References
   
@@ -1098,202 +688,18 @@ In life, you get to know someone by looking at the people around them (a social 
     </a>
   
 </h2>
-<h3 id="books--old-debates" class="scroll-mt-8 group">
-  Books &amp; Old Debates
-  
-    <a href="#books--old-debates"
-        class="no-underline hidden opacity-50 hover:opacity-100 !text-inherit group-hover:inline-block"
-        aria-hidden="true" title="Link to this heading" tabindex="-1">
-        <svg
-  xmlns="http://www.w3.org/2000/svg"
-  width="16"
-  height="16"
-  fill="none"
-  stroke="currentColor"
-  stroke-linecap="round"
-  stroke-linejoin="round"
-  stroke-width="2"
-  class="lucide lucide-link w-4 h-4 block"
-  viewBox="0 0 24 24"
->
-  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-</svg>
-
-    </a>
-  
-</h3>
 <ol>
-<li>The textbook where these ideas live chapters apart 👉 <a href="https://probml.github.io/pml-book/book1.html"><em>Probabilistic Machine Learning: An Introduction</em></a> (2022) by Kevin P. Murphy, <em>MIT Press</em>.</li>
-<li>Prototypes and exemplars as two ends of one family 👉 <a href="https://escholarship.org/uc/item/5p6505mf"><em>Unifying Rational Models of Categorization via the Hierarchical Dirichlet Process</em></a> (2007) by Griffiths et al., <em>CogSci</em>.</li>
-<li>The exemplar model, reinvented for few-shot learning 👉 <a href="https://arxiv.org/abs/1606.04080"><em>Matching Networks for One Shot Learning</em></a> (2016) by Vinyals et al., <em>NeurIPS</em>.</li>
-<li>The prototype model, reinvented for few-shot learning 👉 <a href="https://arxiv.org/abs/1703.05175"><em>Prototypical Networks for Few-shot Learning</em></a> (2017) by Snell et al., <em>NeurIPS</em>.</li>
-</ol>
-<h3 id="pull--push" class="scroll-mt-8 group">
-  Pull &amp; Push
-  
-    <a href="#pull--push"
-        class="no-underline hidden opacity-50 hover:opacity-100 !text-inherit group-hover:inline-block"
-        aria-hidden="true" title="Link to this heading" tabindex="-1">
-        <svg
-  xmlns="http://www.w3.org/2000/svg"
-  width="16"
-  height="16"
-  fill="none"
-  stroke="currentColor"
-  stroke-linecap="round"
-  stroke-linejoin="round"
-  stroke-width="2"
-  class="lucide lucide-link w-4 h-4 block"
-  viewBox="0 0 24 24"
->
-  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-</svg>
-
-    </a>
-  
-</h3>
-<ol start="5">
-<li>Word2vec&rsquo;s negative sampling factorizes a shifted PMI matrix 👉 <a href="https://proceedings.neurips.cc/paper/2014/hash/b78666971ceae55a8e87efb7cbfd9ad4-Abstract.html"><em>Neural Word Embedding as Implicit Matrix Factorization</em></a> (2014) by Levy and Goldberg, <em>NeurIPS</em>.</li>
-<li>So do DeepWalk, LINE, PTE, and node2vec 👉 <a href="https://arxiv.org/abs/1710.02971"><em>Network Embedding as Matrix Factorization: Unifying DeepWalk, LINE, PTE, and node2vec</em></a> (2018) by Qiu et al., <em>WSDM</em>.</li>
-<li>InfoNCE and the density ratio it estimates 👉 <a href="https://arxiv.org/abs/1807.03748"><em>Representation Learning with Contrastive Predictive Coding</em></a> (2018) by van den Oord et al., <em>arXiv</em>.</li>
-<li>The logQ correction for in-batch negatives 👉 <a href="https://research.google/pubs/sampling-bias-corrected-neural-modeling-for-large-corpus-item-recommendations/"><em>Sampling-Bias-Corrected Neural Modeling for Large Corpus Item Recommendations</em></a> (2019) by Yi et al., <em>RecSys</em>.</li>
-<li>Shown-but-skipped items make poor retrieval negatives 👉 <a href="https://arxiv.org/abs/2006.11632"><em>Embedding-based Retrieval in Facebook Search</em></a> (2020) by Huang et al., <em>KDD</em>.</li>
-</ol>
-<h3 id="the-model-zoo" class="scroll-mt-8 group">
-  The Model Zoo
-  
-    <a href="#the-model-zoo"
-        class="no-underline hidden opacity-50 hover:opacity-100 !text-inherit group-hover:inline-block"
-        aria-hidden="true" title="Link to this heading" tabindex="-1">
-        <svg
-  xmlns="http://www.w3.org/2000/svg"
-  width="16"
-  height="16"
-  fill="none"
-  stroke="currentColor"
-  stroke-linecap="round"
-  stroke-linejoin="round"
-  stroke-width="2"
-  class="lucide lucide-link w-4 h-4 block"
-  viewBox="0 0 24 24"
->
-  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-</svg>
-
-    </a>
-  
-</h3>
-<ol start="10">
-<li>Word2vec for items in a session 👉 <a href="https://arxiv.org/abs/1603.04259"><em>Item2Vec: Neural Item Embedding for Collaborative Filtering</em></a> (2016) by Barkan and Koenigstein, <em>MLSP</em>.</li>
-<li>Random walks turn a graph into &ldquo;sentences&rdquo; 👉 <a href="https://arxiv.org/abs/1403.6652"><em>DeepWalk: Online Learning of Social Representations</em></a> (2014) by Perozzi et al., <em>KDD</em>.</li>
-<li>A relation as a translation 👉 <a href="https://proceedings.neurips.cc/paper/2013/file/1cecc7a77928ca8133fa24680a88d2f9-Paper.pdf"><em>Translating Embeddings for Modeling Multi-relational Data</em></a> (2013) by Bordes et al., <em>NeurIPS</em>.</li>
-<li>A relation as a rotation 👉 <a href="https://arxiv.org/abs/1902.10197"><em>RotatE: Knowledge Graph Embedding by Relational Rotation in Complex Space</em></a> (2019) by Sun et al., <em>ICLR</em>.</li>
-<li>Twitter&rsquo;s knowledge graph embeddings of users, content, and advertisers 👉 <a href="https://arxiv.org/abs/2202.05387"><em>TwHIN: Embedding the Twitter Heterogeneous Information Network for Personalized Recommendation</em></a> (2022) by El-Kishky et al., <em>KDD</em>.</li>
-<li>A node&rsquo;s vector computed from sampled neighbors 👉 <a href="https://arxiv.org/abs/1706.02216"><em>Inductive Representation Learning on Large Graphs</em></a> (2017) by Hamilton et al., <em>NeurIPS</em>.</li>
-<li>Pinterest&rsquo;s web-scale version, with hard negatives from personalized PageRank 👉 <a href="https://arxiv.org/abs/1806.01973"><em>Graph Convolutional Neural Networks for Web-Scale Recommender Systems</em></a> (2018) by Ying et al., <em>KDD</em>.</li>
-<li>Graph convolution with everything but neighbor averaging stripped away 👉 <a href="https://arxiv.org/abs/2002.02126"><em>LightGCN: Simplifying and Powering Graph Convolution Network for Recommendation</em></a> (2020) by He et al., <em>SIGIR</em>.</li>
-<li>Pinterest&rsquo;s contrastive user sequence model 👉 <a href="https://arxiv.org/abs/2205.04507"><em>PinnerFormer: Sequence Modeling for User Representation at Pinterest</em></a> (2022) by Pancha et al., <em>KDD</em>.</li>
-<li>Pinterest&rsquo;s multi-interest user embeddings via clustering 👉 <a href="https://arxiv.org/abs/2007.03634"><em>PinnerSage: Multi-Modal User Embedding Framework for Recommendations at Pinterest</em></a> (2020) by Pal et al., <em>KDD</em>.</li>
-<li>Alibaba&rsquo;s search-then-attend model for lifelong histories 👉 <a href="https://arxiv.org/abs/2006.05639"><em>Search-based User Interest Modeling with Lifelong Sequential Behavior Data for Click-Through Rate Prediction</em></a> (2020) by Pi et al., <em>CIKM</em>.</li>
-<li>Meta&rsquo;s upstream user models, whose embeddings feed downstream ads rankers 👉 <a href="https://arxiv.org/abs/2311.09544"><em>Scaling User Modeling: Large-scale Online User Representations for Ads Personalization in Meta</em></a> (2024) by Zhang et al., <em>WWW Companion</em>.</li>
-<li>Meta&rsquo;s multi-stage sequence model with a large upstream user encoder 👉 <a href="https://arxiv.org/abs/2601.20083"><em>LLaTTE: Scaling Laws for Multi-Stage Sequence Modeling in Large-Scale Ads Recommendation</em></a> (2026) by Xiong et al., <em>arXiv</em>.</li>
-</ol>
-<h3 id="attention-knn--k-means" class="scroll-mt-8 group">
-  Attention, kNN &amp; k-means
-  
-    <a href="#attention-knn--k-means"
-        class="no-underline hidden opacity-50 hover:opacity-100 !text-inherit group-hover:inline-block"
-        aria-hidden="true" title="Link to this heading" tabindex="-1">
-        <svg
-  xmlns="http://www.w3.org/2000/svg"
-  width="16"
-  height="16"
-  fill="none"
-  stroke="currentColor"
-  stroke-linecap="round"
-  stroke-linejoin="round"
-  stroke-width="2"
-  class="lucide lucide-link w-4 h-4 block"
-  viewBox="0 0 24 24"
->
-  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-</svg>
-
-    </a>
-  
-</h3>
-<ol start="23">
-<li>Attention as a kernel smoother 👉 <a href="https://arxiv.org/abs/1908.11775"><em>Transformer Dissection: A Unified Understanding of Transformer&rsquo;s Attention via the Lens of Kernel</em></a> (2019) by Tsai et al., <em>EMNLP</em>.</li>
-<li>Soft k-means with learned projections 👉 <a href="https://arxiv.org/abs/2006.15055"><em>Object-Centric Learning with Slot Attention</em></a> (2020) by Locatello et al., <em>NeurIPS</em>.</li>
-<li>Pooling a set by attention from learned seeds 👉 <a href="https://arxiv.org/abs/1810.00825"><em>Set Transformer: A Framework for Attention-based Permutation-Invariant Neural Networks</em></a> (2019) by Lee et al., <em>ICML</em>.</li>
-</ol>
-<h3 id="graphs--sequences" class="scroll-mt-8 group">
-  Graphs &amp; Sequences
-  
-    <a href="#graphs--sequences"
-        class="no-underline hidden opacity-50 hover:opacity-100 !text-inherit group-hover:inline-block"
-        aria-hidden="true" title="Link to this heading" tabindex="-1">
-        <svg
-  xmlns="http://www.w3.org/2000/svg"
-  width="16"
-  height="16"
-  fill="none"
-  stroke="currentColor"
-  stroke-linecap="round"
-  stroke-linejoin="round"
-  stroke-width="2"
-  class="lucide lucide-link w-4 h-4 block"
-  viewBox="0 0 24 24"
->
-  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-</svg>
-
-    </a>
-  
-</h3>
-<ol start="26">
-<li>Attention over a node&rsquo;s time-stamped neighbors 👉 <a href="https://arxiv.org/abs/2002.07962"><em>Inductive Representation Learning on Temporal Graphs</em></a> (2020) by Xu et al., <em>ICLR</em>.</li>
-<li>Sessions turned into graphs 👉 <a href="https://arxiv.org/abs/1811.00855"><em>Session-based Recommendation with Graph Neural Networks</em></a> (2019) by Wu et al., <em>AAAI</em>.</li>
-<li>Alibaba&rsquo;s round trip from sequences to an item graph and back to walks 👉 <a href="https://arxiv.org/abs/1803.02349"><em>Billion-scale Commodity Embedding for E-commerce Recommendation in Alibaba</em></a> (2018) by Wang et al., <em>KDD</em>.</li>
-<li>Pinterest&rsquo;s graph, sequence, and content objectives in one model 👉 <a href="https://arxiv.org/abs/2504.17811"><em>OmniSage: Large Scale, Multi-Entity Heterogeneous Graph Representation Learning</em></a> (2025) by Badrinath et al., <em>KDD</em>.</li>
-<li>The title says it all 👉 <a href="https://arxiv.org/abs/2506.22084"><em>Transformers are Graph Neural Networks</em></a> (2025) by Joshi, <em>arXiv</em>.</li>
-</ol>
-<h3 id="embedding-collapse" class="scroll-mt-8 group">
-  Embedding Collapse
-  
-    <a href="#embedding-collapse"
-        class="no-underline hidden opacity-50 hover:opacity-100 !text-inherit group-hover:inline-block"
-        aria-hidden="true" title="Link to this heading" tabindex="-1">
-        <svg
-  xmlns="http://www.w3.org/2000/svg"
-  width="16"
-  height="16"
-  fill="none"
-  stroke="currentColor"
-  stroke-linecap="round"
-  stroke-linejoin="round"
-  stroke-width="2"
-  class="lucide lucide-link w-4 h-4 block"
-  viewBox="0 0 24 24"
->
-  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-</svg>
-
-    </a>
-  
-</h3>
-<ol start="31">
-<li>Information abundance, interaction collapse, and the multi-embedding fix 👉 <a href="https://arxiv.org/abs/2310.04400"><em>On the Embedding Collapse when Scaling up Recommendation Models</em></a> (2024) by Guo et al., <em>ICML</em>.</li>
-<li>Over-smoothing in graph convolution 👉 <a href="https://arxiv.org/abs/1801.07606"><em>Deeper Insights into Graph Convolutional Networks for Semi-Supervised Learning</em></a> (2018) by Li et al., <em>AAAI</em>.</li>
-<li>Contrastive learning as alignment plus uniformity 👉 <a href="https://arxiv.org/abs/2005.10242"><em>Understanding Contrastive Representation Learning through Alignment and Uniformity on the Hypersphere</em></a> (2020) by Wang and Isola, <em>ICML</em>.</li>
-<li>Dimensional collapse happens even with negatives 👉 <a href="https://arxiv.org/abs/2110.09348"><em>Understanding Dimensional Collapse in Contrastive Self-supervised Learning</em></a> (2022) by Jing et al., <em>ICLR</em>.</li>
-<li>Effective rank as a label-free quality signal 👉 <a href="https://arxiv.org/abs/2210.02885"><em>RankMe: Assessing the Downstream Performance of Pretrained Self-Supervised Representations by Their Rank</em></a> (2023) by Garrido et al., <em>ICML</em>.</li>
+<li>The textbook where these models live chapters apart 👉 <a href="https://probml.github.io/pml-book/book1.html"><em>Probabilistic Machine Learning: An Introduction</em></a> (2022) by Kevin P. Murphy, <em>MIT Press</em>.</li>
+<li>Lilian Weng&rsquo;s two surveys on pretext tasks and contrastive objectives 👉 <a href="https://lilianweng.github.io/posts/2019-11-10-self-supervised/"><em>Self-Supervised Representation Learning</em></a> (2019) and <a href="https://lilianweng.github.io/posts/2021-05-31-contrastive/"><em>Contrastive Representation Learning</em></a> (2021).</li>
+<li>Word2vec negative sampling factorizes shifted PMI 👉 <a href="https://proceedings.neurips.cc/paper/2014/hash/b78666971ceae55a8e87efb7cbfd9ad4-Abstract.html"><em>Neural Word Embedding as Implicit Matrix Factorization</em></a> (2014) by Levy &amp; Goldberg, <em>NeurIPS</em>.</li>
+<li>DeepWalk, LINE, PTE, and node2vec as matrix factorization 👉 <a href="https://arxiv.org/abs/1710.02971"><em>Network Embedding as Matrix Factorization</em></a> (2018) by Qiu et al., <em>WSDM</em>.</li>
+<li>InfoNCE and its density-ratio optimum 👉 <a href="https://arxiv.org/abs/1807.03748"><em>Representation Learning with Contrastive Predictive Coding</em></a> (2018) by van den Oord et al., <em>arXiv</em>.</li>
+<li>Contrastive learning as alignment and uniformity 👉 <a href="https://arxiv.org/abs/2005.10242"><em>Understanding Contrastive Representation Learning through Alignment and Uniformity on the Hypersphere</em></a> (2020) by Wang &amp; Isola, <em>ICML</em>.</li>
+<li>Contrastive SSL as spectral graph factorization 👉 <a href="https://arxiv.org/abs/2106.04156"><em>Provable Guarantees for Self-Supervised Deep Learning with Spectral Contrastive Loss</em></a> (2021) by HaoChen et al., <em>NeurIPS</em>.</li>
+<li>Duality between sample-contrastive and covariance SSL 👉 <a href="https://arxiv.org/abs/2206.02574"><em>On the Duality Between Contrastive and Non-Contrastive Self-Supervised Learning</em></a> (2023) by Garrido et al., <em>ICLR</em>.</li>
+<li>Attention as a Nadaraya&ndash;Watson kernel smoother 👉 <a href="https://arxiv.org/abs/1908.11775"><em>Transformer Dissection: A Unified Understanding of Transformer&rsquo;s Attention via the Lens of Kernel</em></a> (2019) by Tsai et al., <em>EMNLP</em>.</li>
+<li>Transformers as GNNs on complete token graphs 👉 <a href="https://arxiv.org/abs/2506.22084"><em>Transformers are Graph Neural Networks</em></a> (2025) by Joshi, <em>arXiv</em>.</li>
+<li>Exemplars and prototypes unified 👉 <a href="https://escholarship.org/uc/item/5p6505mf"><em>Unifying Rational Models of Categorization via the Hierarchical Dirichlet Process</em></a> (2007) by Griffiths et al., <em>CogSci</em>.</li>
 </ol>
     </div>
   </article>
@@ -1474,28 +880,28 @@ In life, you get to know someone by looking at the people around them (a social 
         <header class="grow">
           <h3>
             <a
-              href="/posts/seq_user_modeling/"
+              href="/posts/mtml/"
               class="truncate text-sm underline decoration-slate-300 decoration-2 underline-offset-4 hover:decoration-inherit"
-              title="Down the Rabbit Hole: Sequential User Modeling"
-              >Down the Rabbit Hole: Sequential User Modeling</a
+              title="The Annotated Multi-Task Ranker: An MMoE Code Example"
+              >The Annotated Multi-Task Ranker: An MMoE Code Example</a
             >
           </h3>
         </header>
           <ul class="flex flex-row items-center justify-end space-x-2">
               <li>
                 <a
-                  href="/categories/recommender-systems/"
-                  class="taxonomy"
-                  title="Posts and notes on Recommender systems"
-                  >Recommender systems</a
-                >
-              </li>
-              <li>
-                <a
                   href="/categories/information-retrieval/"
                   class="taxonomy"
                   title="Posts and notes on Information retrieval"
                   >Information retrieval</a
+                >
+              </li>
+              <li>
+                <a
+                  href="/categories/multi-task-learning/"
+                  class="taxonomy"
+                  title="Posts and notes on Multi-task learning"
+                  >Multi-task learning</a
                 >
               </li>
           </ul>
@@ -1506,36 +912,60 @@ In life, you get to know someone by looking at the people around them (a social 
         <header class="grow">
           <h3>
             <a
-              href="/posts/ebr/"
+              href="/posts/negative_sampling/"
               class="truncate text-sm underline decoration-slate-300 decoration-2 underline-offset-4 hover:decoration-inherit"
-              title="An Introduction to Embedding-Based Retrieval"
-              >An Introduction to Embedding-Based Retrieval</a
+              title="Negative Sampling for Learning Two-Tower Networks"
+              >Negative Sampling for Learning Two-Tower Networks</a
             >
           </h3>
         </header>
           <ul class="flex flex-row items-center justify-end space-x-2">
               <li>
                 <a
-                  href="/categories/embedding/"
+                  href="/categories/negative-sampling/"
                   class="taxonomy"
-                  title="Posts and notes on Embedding"
-                  >Embedding</a
+                  title="Posts and notes on Negative sampling"
+                  >Negative sampling</a
                 >
               </li>
               <li>
                 <a
-                  href="/categories/information-retrieval/"
+                  href="/categories/recommender-system/"
                   class="taxonomy"
-                  title="Posts and notes on Information retrieval"
-                  >Information retrieval</a
+                  title="Posts and notes on Recommender system"
+                  >Recommender system</a
+                >
+              </li>
+          </ul>
+      </article>
+    </li>
+    <li>
+      <article class="flex flex-row items-center">
+        <header class="grow">
+          <h3>
+            <a
+              href="/posts/attention_as_dict/"
+              class="truncate text-sm underline decoration-slate-300 decoration-2 underline-offset-4 hover:decoration-inherit"
+              title="Attention as Soft Dictionary Lookup"
+              >Attention as Soft Dictionary Lookup</a
+            >
+          </h3>
+        </header>
+          <ul class="flex flex-row items-center justify-end space-x-2">
+              <li>
+                <a
+                  href="/categories/machine-learning/"
+                  class="taxonomy"
+                  title="Posts and notes on Machine learning"
+                  >Machine learning</a
                 >
               </li>
               <li>
                 <a
-                  href="/categories/vector-based-search/"
+                  href="/categories/natural-language-processing/"
                   class="taxonomy"
-                  title="Posts and notes on Vector-based search"
-                  >Vector-based search</a
+                  title="Posts and notes on Natural language processing"
+                  >Natural language processing</a
                 >
               </li>
           </ul>
