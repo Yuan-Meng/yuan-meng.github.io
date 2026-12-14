@@ -1,26 +1,40 @@
 ---
-title: "Primitives of Representation Learning"
+title: "Primitives of Representation: A Sequence is a Graph In Disguise"
 date: 2026-12-13
 math: true
 categories: ["recommender systems", "representation learning"]
 toc: true
 ---
 
-# Same Atoms, Different Bonds
+I keep a graph to track my posts and find that it all comes back to representation learning. The theme is quite fitting, for now I am a representation learning engineer at Meta Ranking AI.
 
-Diamond and graphite are made of the same carbon atoms. What differs is how the atoms are bonded, and that alone decides whether you get an engagement ring or a pencil.
 
-I've come to see representation models the same way. Flip through a textbook such as Kevin Murphy's [PML book](https://probml.github.io/pml-book/book1.html) and you'd find attention in the chapter on sequences, kNN under exemplar-based methods, k-means under clustering, and graph embeddings at the very end: four chapters spread across some 250 pages. In a recommender system, they're all made of the same atoms --- a log of who engaged with what, and when --- bonded in different ways.
+{{< figure src="https://www.dropbox.com/scl/fi/mdnfg1bly5qb4bjq5d2lv/Screenshot-2026-12-13-at-10.45.19-AM.png?rlkey=r6dfzkmmgc570ddiq2vnke7rc&st=ba7qaxex&raw=1" width="1800">}}
+
+In life, you get to know someone by looking at the people around them (a social graph) or the things they've done over time (an action sequence). At most companies, graph learning, sequence learning, and other kinds of representation learning each have their own turf and often contend with each other --- just as in a classic ML textbook like [Murphy (2022)](https://probml.github.io/pml-book/book1.html), where each gets its own chapter, hundreds of pages apart. But deep down, **all representation models are connected**.
 
 <!--more-->
 
-This post is an indulgence. There's no new model and no production lesson here, just the five choices that made a zoo of models fold into one family for me: which pairs you **pull** together, what you **push** them away from, whether you **store** a vector or compute it, whose vectors you **average**, and whether you keep events in **order**. To me, they're the primitives of {{< sidenote "representation learning" >}}By "representation learning" I mean embedding models trained on co-occurrence: recommenders, word and graph embeddings, contrastive learning. Models trained to reconstruct raw inputs such as pixels have no negatives to push away, so they're built from different parts.{{< /sidenote >}} --- change one, and one model turns into another.
+Having worked on both graph and sequence models, it occurred to me how a sequence is a graph in disguise: nodes are items and user states $(u, t)$ over time; edges connect past and future states and each state to items engaged at that moment. Oh but not just these two --- all representation learning models can be described with a few primitives.
+
+Every embedding model does two things. It picks pairs that should be close and pulls them together, and it picks things that should be far and pushes them apart. Models differ in which pairs they pick.
+
 
 {{< figure src="five_primitives.png" caption="Five choices. Every model in this post is one setting of each." width="1800">}}
 
+1. **Pull**: Which pair of entities belong together
+2. **Push**: What pushes them away and what counts as "chance"
+3. **Store**: Where the vector that represents something lives --- as a stored row in a table, or a function that computes it from a state
+4. **Average**: How to reduce multiple vectors to a representation
+5. **Order**: Whether the time dimension is kept or collapsed
+
+One model morphs into another by changing one primitive at a time. I've been trying to be "productive" for so long --- this post is my theoretical indulgence. Perhaps the theory also sheds light on where models must overlap and where they can't.
+
+# Five Primitives of Representation Learning
+
 I'll use one toy log throughout. User $u$ views item $i_1$ from brand $A$ on day 1, views $i_2$ (also from $A$) on day 2, buys $i_3$ from brand $B$ on day 3, and views $i_1$ again on day 4. A second user, $v$, views $i_2$ and then buys $i_3$.
 
-# Pull: Which Pairs Belong Together
+## Pull: Which Pairs Belong Together
 
 Every embedding model does two things. It picks pairs that should be close and pulls them together, and it picks things that should be far and pushes them apart. Let's start with the pulling. Models differ in which pairs they pick:
 
@@ -41,9 +55,9 @@ $$\text{PMI}(x, y) = \log \frac{p(x, y)}{p(x) p(y)}.$$
 
 [Levy and Goldberg (2014)](https://proceedings.neurips.cc/paper/2014/hash/b78666971ceae55a8e87efb7cbfd9ad4-Abstract.html) proved it for word2vec's negative sampling, up to a shift of $\log k$ for $k$ negatives per positive. DeepWalk, LINE, and node2vec turned out to factorize matrices of the same kind ([Qiu et al., 2018](https://arxiv.org/abs/1710.02971)). The InfoNCE loss behind most contrastive models has the same optimum: the score that minimizes it is, up to a constant, $\log \frac{p(y \mid x)}{p(y)}$, which is the PMI again ([van den Oord et al., 2018](https://arxiv.org/abs/1807.03748)). Matrix factorization, graph embedding, and contrastive sequence learning sit in different chapters, yet trained this way, they estimate the same quantity.
 
-The last row of the table is the exception. A ranker trained only on shown items estimates the probability of engagement given that the item was shown. There's no "chance" term in it at all, which brings us to the second primitive.
+The last row of the table is the exception. A ranker trained only on shown items estimates the probability of engagement given that the item was shown. There's no "chance" term in it at all, which brings us to the second primitive. 
 
-# Push: What Counts as Chance
+## Push: What Counts as Chance
 
 "Chance" in the PMI isn't a law of nature. It's whatever your negatives are drawn from. If negatives come from some distribution $q(y)$, the best score a model can learn is
 
@@ -57,7 +71,7 @@ that is, how likely the pair is, relative to how likely the sampler was to offer
 
 So two models with identical positives can disagree purely because of what they push away. It's also why a retrieval model and a ranking model aren't worse versions of each other. One answers "out of everything, what belongs with this user?" and the other "among the things I'd show, which one wins?" Each is right about its own question.
 
-# Store: Where a Vector Lives
+## Store: Where a Vector Lives
 
 A vector has to come from somewhere, and there are only two places.
 
@@ -83,7 +97,7 @@ So the two kinds of model do the same thing at different moments, and the timing
 | What it can hold | Anything that co-occurs often enough, however long ago, for any kind of entity | Only what its inputs contain: the events inside its window |
 | Cost | One row per entity; serving is a lookup | A model call per update |
 
-# Average: Whose Vectors, How Much Each
+## Average: Whose Vectors, How Much Each
 
 Both ways of getting a vector end in the same operation: take a query, find its neighbors, average them.
 
@@ -124,7 +138,7 @@ def soft_kmeans_step(X, C, beta):
 
 Turn `tau` down and `attention` becomes `knn` with $k = 1$. Turn `beta` up and `soft_kmeans_step` becomes the k-means you learned in school.
 
-## An Old Debate in Disguise
+# An Old Debate in Disguise
 
 If you've sat through a lecture on categorization, you've met this operation before. **Exemplar models**, such as Nosofsky's Generalized Context Model, keep every example in memory and classify a new item by its summed similarity to each of them, with similarity falling off as distance grows (Shepard's law of generalization). That's attention over a memory of examples, where the values are labels. **Prototype models** keep one average per category, which is the k-means end of the table. Psychologists spent decades asking which one people use, until [Griffiths et al. (2007)](https://escholarship.org/uc/item/5p6505mf) showed the two are endpoints of one family: what varies is how many clusters a category is allowed to have.
 
