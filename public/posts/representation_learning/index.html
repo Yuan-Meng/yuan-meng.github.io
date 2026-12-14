@@ -30,7 +30,7 @@ In life, you get to know someone by looking at the people around them (a social 
   <meta itemprop="description" content="I keep a graph to track my posts and find that it all comes back to representation learning. The theme is quite fitting, for now I am a representation learning engineer at Meta Ranking AI.
 In life, you get to know someone by looking at the people around them (a social graph) or the things they’ve done over time (an action sequence). At most companies, graph learning, sequence learning, and other kinds of representation learning each have their own turf and often contend with each other — just as in a classic ML textbook like Murphy (2022), where each gets its own chapter, hundreds of pages apart. But deep down, all representation models are connected.">
   <meta itemprop="datePublished" content="2026-12-14T00:00:00+00:00">
-  <meta itemprop="wordCount" content="4581">
+  <meta itemprop="wordCount" content="4639">
   <meta itemprop="keywords" content="Recommender systems,Representation learning">
 
   <meta name="twitter:card" content="summary">
@@ -90,7 +90,7 @@ In life, you get to know someone by looking at the people around them (a social 
   "name": "Primitives of Representation: A Sequence is a Graph In Disguise",
   "timeRequired": "PT22M",
   "url": "http://localhost:1313/posts/representation_learning/",
-  "wordCount": 4581
+  "wordCount": 4639
 }
 </script>
 
@@ -147,14 +147,14 @@ In life, you get to know someone by looking at the people around them (a social 
           <nav id="TableOfContents">
   <ul>
     <li><a href="#one-engagement-log-three-readings">One Engagement Log, Three Readings</a></li>
-    <li><a href="#same-pairs-same-loss">Same Pairs, Same Loss</a></li>
-    <li><a href="#whats-left-to-differ">What&rsquo;s Left to Differ</a></li>
-    <li><a href="#not-just-these-two">Not Just These Two</a></li>
+    <li><a href="#graph-and-sequence-share-positive-pairs-and-losses">Graph and Sequence Share (Positive) Pairs and Losses</a></li>
+    <li><a href="#whats-left-to-differ">What&rsquo;s Left to Differ?</a></li>
+    <li><a href="#the-full-suite-of-representation-primitives">The Full Suite of Representation Primitives</a></li>
     <li><a href="#so-what">So What?</a>
       <ul>
         <li><a href="#where-models-must-overlap">Where Models Must Overlap</a></li>
-        <li><a href="#what-only-one-can-see">What Only One Can See</a></li>
-        <li><a href="#how-to-borrow">How to Borrow</a></li>
+        <li><a href="#what-only-one-model-can-see">What Only One Model Can See</a></li>
+        <li><a href="#how-to-borrow-from-one-other">How to Borrow from One Other</a></li>
       </ul>
     </li>
     <li><a href="#the-company-a-vector-keeps">The Company a Vector Keeps</a></li>
@@ -162,7 +162,7 @@ In life, you get to know someone by looking at the people around them (a social 
       <ul>
         <li><a href="#the-textbook--two-posts">The Textbook &amp; Two Posts</a></li>
         <li><a href="#sequences-as-graphs-graphs-as-sequences">Sequences as Graphs, Graphs as Sequences</a></li>
-        <li><a href="#same-pairs-same-loss-1">Same Pairs, Same Loss</a></li>
+        <li><a href="#same-pairs-same-loss">Same Pairs, Same Loss</a></li>
         <li><a href="#from-a-table-to-a-sequence-model">From a Table to a Sequence Model</a></li>
         <li><a href="#one-dial">One Dial</a></li>
         <li><a href="#unifying-views">Unifying Views</a></li>
@@ -200,7 +200,7 @@ In life, you get to know someone by looking at the people around them (a social 
 </figure>
 
 <p>In life, you get to know someone by looking at the people around them (a social graph) or the things they&rsquo;ve done over time (an action sequence). At most companies, graph learning, sequence learning, and other kinds of representation learning each have their own turf and often contend with each other &mdash; just as in a classic ML textbook like <a href="https://probml.github.io/pml-book/book1.html">Murphy (2022)</a>, where each gets its own chapter, hundreds of pages apart. But deep down, <strong>all representation models are connected</strong>.</p>
-<p>Having worked on both graph and sequence models, it occurred to me how a sequence is a graph in disguise: nodes are items and user states $(u, t)$ over time; edges connect past and future states and each state to items engaged at that moment. Oh but not just these two &mdash; all representation learning models can be described with a few primitives.</p>
+<p>Having worked on both graph and sequence models, it only hit me now that a sequence is a graph in disguise: nodes are items and each user state $(u, t)$ over time; edges connect past and future states and each state to items engaged at that moment. Not just these two &mdash; all representation learning models can be described with a few primitives.</p>
 <p>One model morphs into another by changing one primitive at a time. I&rsquo;ve been trying to be &ldquo;productive&rdquo; for so long &mdash; this post is my theoretical indulgence. Perhaps the theory might also sheds light on where representation models must overlap and where they can&rsquo;t. Let&rsquo;s run with a toy engagement log and see how far it goes.</p>
 <h2 id="one-engagement-log-three-readings" class="scroll-mt-8 group">
   One Engagement Log, Three Readings
@@ -227,7 +227,7 @@ In life, you get to know someone by looking at the people around them (a social 
     </a>
   
 </h2>
-<p>Two users, three items, two brands:</p>
+<p>In this toy engagement log below, we have two users engaging with three items from two brands in a span of four days:</p>
 <table>
   <thead>
       <tr>
@@ -276,18 +276,18 @@ In life, you get to know someone by looking at the people around them (a social 
       </tr>
   </tbody>
 </table>
-<p>These six rows can be read three ways.</p>
-<ol>
-<li><strong>A sequence per user.</strong> Sort each user&rsquo;s rows by day. $u$ engaged with $i_1 \to i_2 \to i_3 \to i_1$, and $v$ with $i_2 \to i_3$. How engagements unfolding in time is what a sequence model reads.</li>
-<li><strong>A graph that keeps time.</strong> Assign each user one node per <em>moment</em> &mdash; in other words, a <em>state</em> $(u, t)$. We can draw a <em>then</em> edge from each state to the same user&rsquo;s next state, and an <em>engaged</em> edge from each state to its item. Nothing is lost: follow the <em>then</em> edges, read the item at each stop, and the sequences come back.</li>
-<li><strong>A graph that drops time.</strong> Merge each user&rsquo;s states into one node. The <em>then</em> edges vanish, the two visits to $i_1$ become one edge, and what&rsquo;s left is the user–item graph that graph models train on. And a graph, unlike a timeline, has room for facts that were never events, like the brand behind an item.</li>
-</ol>
+<p>We can read the six impression rows as two user sequences or a graph connecting all users and items, with or without the time dimension.</p>
 <figure><img src="/posts/representation_learning/sequence_is_a_graph.png"
-    alt="One log, three readings. A history runs along one user&rsquo;s chain of states; shared items bridge the chains." width="1800"><figcaption>
-      <p>One log, three readings. A history runs along one user&rsquo;s chain of states; shared items bridge the chains.</p>
+    alt="One engagement log, three readings. A history runs along one user&rsquo;s chain of states; shared items bridge the chains." width="1800"><figcaption>
+      <p>One engagement log, three readings. A history runs along one user&rsquo;s chain of states; shared items bridge the chains.</p>
     </figcaption>
 </figure>
 
+<ol>
+<li><strong>A sequence per user.</strong> Sort each user&rsquo;s rows by day. $u$ engaged with $i_1 \to i_2 \to i_3 \to i_1$, and $v$ with $i_2 \to i_3$. A sequence model reads how each user&rsquo;s engagements unfold in time.</li>
+<li><strong>A graph that keeps time.</strong> Assign each user one node per <em>moment</em> &mdash; in other words, a <em>state</em> $(u, t)$. We can draw a <em>then</em> edge from each state to the same user&rsquo;s next state, and an <em>engaged</em> edge from each state to its item. Nothing is lost: follow the <em>then</em> edges, read the item at each stop, and the sequences come back.</li>
+<li><strong>A graph that drops time.</strong> We can merge states of each user into one node. The <em>then</em> edges vanish, the two visits to $i_1$ become one edge, and what&rsquo;s left is the user–item graph that most graph models train on. And a graph, unlike a timeline, has room for facts that were never events, like the brand behind an item.</li>
+</ol>
 <p>So a sequence is a graph unrolled in time, and a graph is everyone&rsquo;s sequences with time collapsed. Each trip has its conditions:</p>
 <table>
   <thead>
@@ -320,12 +320,12 @@ In life, you get to know someone by looking at the people around them (a social 
       </tr>
   </tbody>
 </table>
-<p>All three readings can be found in the literature. Move the timestamps from the nodes onto the edges, and reading 2 is the temporal graph that <a href="https://arxiv.org/abs/2002.07962">TGAT</a> attends over. <a href="https://arxiv.org/abs/2006.10637">TGN</a> goes further and gives every node a memory, updated at each of its events &mdash; a sequence model per node, under another name. And even with timestamps are gone, people can still construct sequences from random walks on a graph: <a href="https://arxiv.org/abs/1403.6652">DeepWalk</a> samples random walks on the graph and feeds them to word2vec as sentences. Alibaba&rsquo;s <a href="https://arxiv.org/abs/1803.02349">EGES</a> goes all the way around: sessions become an item graph, and walks on that graph become new sequences.</p>
+<p>These are not new ideas. Many iconic papers view graphs and sequences through the lends of one another. Move the timestamps from the nodes onto the edges, and reading 2 is the temporal graph that <a href="https://arxiv.org/abs/2002.07962">TGAT</a> attends over. <a href="https://arxiv.org/abs/2006.10637">TGN</a> goes further and gives every node a memory, updated at each of its events &mdash; a sequence model per node, under another name. And even with timestamps are gone, people can still construct sequences from random walks on a graph: <a href="https://arxiv.org/abs/1403.6652">DeepWalk</a> samples random walks on the graph and feeds them to word2vec as sentences. Alibaba&rsquo;s <a href="https://arxiv.org/abs/1803.02349">EGES</a> goes all the way around: sessions become an item graph, and walks on that graph become new sequences.</p>
 <p>But a walk is not a history. A walk goes $u \to i_2 \to v \to i_3$: it hops <em>across</em> users through the items they share. A history runs <em>along</em> the same user&rsquo;s chain. &ldquo;Along and across&rdquo; &mdash; hold on to that picture.</p>
-<h2 id="same-pairs-same-loss" class="scroll-mt-8 group">
-  Same Pairs, Same Loss
+<h2 id="graph-and-sequence-share-positive-pairs-and-losses" class="scroll-mt-8 group">
+  Graph and Sequence Share (Positive) Pairs and Losses
   
-    <a href="#same-pairs-same-loss"
+    <a href="#graph-and-sequence-share-positive-pairs-and-losses"
         class="no-underline hidden opacity-50 hover:opacity-100 !text-inherit group-hover:inline-block"
         aria-hidden="true" title="Link to this heading" tabindex="-1">
         <svg
@@ -392,7 +392,7 @@ In life, you get to know someone by looking at the people around them (a social 
 <p>The left side is the graph model&rsquo;s numerator. The right side is the sequence model&rsquo;s, averaged over the moments of $u$&rsquo;s timeline. <strong>If what a user does next doesn&rsquo;t depend on when you ask, the two models are fitting the same numbers.</strong></p>
 <p>One more result makes the title literal. <a href="https://arxiv.org/abs/2106.04156">HaoChen et al. (2021)</a> start from contrastive learning on images, with no graph in sight, draw the positive pairs as the edges of a graph, and prove that their contrastive loss is a spectral decomposition of that graph. The graph was always there. A &ldquo;graph model&rdquo; is just one where somebody drew it.</p>
 <h2 id="whats-left-to-differ" class="scroll-mt-8 group">
-  What&rsquo;s Left to Differ
+  What&rsquo;s Left to Differ?
   
     <a href="#whats-left-to-differ"
         class="no-underline hidden opacity-50 hover:opacity-100 !text-inherit group-hover:inline-block"
@@ -469,10 +469,10 @@ In life, you get to know someone by looking at the people around them (a social 
   </tbody>
 </table>
 <p>There is no row where the graph model ends and the sequence model begins.</p>
-<h2 id="not-just-these-two" class="scroll-mt-8 group">
-  Not Just These Two
+<h2 id="the-full-suite-of-representation-primitives" class="scroll-mt-8 group">
+  The Full Suite of Representation Primitives
   
-    <a href="#not-just-these-two"
+    <a href="#the-full-suite-of-representation-primitives"
         class="no-underline hidden opacity-50 hover:opacity-100 !text-inherit group-hover:inline-block"
         aria-hidden="true" title="Link to this heading" tabindex="-1">
         <svg
@@ -617,10 +617,10 @@ In life, you get to know someone by looking at the people around them (a social 
 <p>Wherever they share <em>pull</em> and <em>push</em>. Two models that pull the same pairs against the same notion of chance are after the same table of ratios, whatever their encoders look like. The textbook has clean cases: a linear autoencoder ends up at the same subspace as PCA (§20.3); word2vec and GloVe give similar results, and both come out of factorizing PMI counts (§20.5).</p>
 <p>For graphs and sequences, the shared part is everything about a user that doesn&rsquo;t depend on the moment, which is a lot. I&rsquo;d expect the most overlap on popular items and active users, where both models have seen plenty of the same pairs, and the sequence model ahead on what happens next, where order and recency matter. It&rsquo;s also why the encoder often matters less than its chapter suggests: <a href="https://arxiv.org/abs/2109.12613">SimpleX</a> found that the loss and the number of negatives matter as much as the encoder, and a plain model with both set right beat most of 29 baselines.</p>
 <p>So before stacking a graph embedding on a sequence model, or either one on a ranker trained on the same labels, expect a lot of it to be redundant. The gain can only come from what one sees and the other can&rsquo;t.</p>
-<h3 id="what-only-one-can-see" class="scroll-mt-8 group">
-  What Only One Can See
+<h3 id="what-only-one-model-can-see" class="scroll-mt-8 group">
+  What Only One Model Can See
   
-    <a href="#what-only-one-can-see"
+    <a href="#what-only-one-model-can-see"
         class="no-underline hidden opacity-50 hover:opacity-100 !text-inherit group-hover:inline-block"
         aria-hidden="true" title="Link to this heading" tabindex="-1">
         <svg
@@ -647,10 +647,10 @@ In life, you get to know someone by looking at the people around them (a social 
 <p><strong>The graph sees across.</strong> Facts that were never events, like the edge from $i_1$ to $A$. Edges older than any window: a graph squeezes years into counts, while a sequence keeps order and has to cut off somewhere. A vector for every kind of node, brands included. And, if its vectors are computed from live neighbors, what other users did since the last training, which a sequence model reads only through item vectors frozen at that point.</p>
 <p><strong>Some of that only seems unique.</strong> Take the path $u$–$i_2$–$v$–$i_3$, the collaborative signal that looks like a graph&rsquo;s signature. A sequence model has it too. Its item vectors and weights were trained on everyone&rsquo;s chains, so it already knows that $i_3$ tends to follow $i_2$: the same signal, baked in ahead of time. The brand path $u$–$i_1$–$A$–$i_2$ is one feature away, since a feature shared by two tokens is an edge to a common node. And the day-4 return to $i_1$ needs neither model: $i_1$ is already $u$&rsquo;s neighbor, and a plain list of recent items has it. What a sequence truly lacks is narrower: <em>fresh</em> edges across users, facts nobody turned into a feature, and whatever fell out of the window.</p>
 <p><strong>And some of it is <em>store</em>, not graph or sequence.</strong> A stored row is a cheap lookup, but a new user or item has none until the next training. A computed state costs a model call, but it exists after a user&rsquo;s first few events. A graph model can be either: TwHIN stores, GraphSAGE computes.</p>
-<h3 id="how-to-borrow" class="scroll-mt-8 group">
-  How to Borrow
+<h3 id="how-to-borrow-from-one-other" class="scroll-mt-8 group">
+  How to Borrow from One Other
   
-    <a href="#how-to-borrow"
+    <a href="#how-to-borrow-from-one-other"
         class="no-underline hidden opacity-50 hover:opacity-100 !text-inherit group-hover:inline-block"
         aria-hidden="true" title="Link to this heading" tabindex="-1">
         <svg
@@ -805,10 +805,10 @@ In life, you get to know someone by looking at the people around them (a social 
 <li>Sessions turned into graphs 👉 <a href="https://arxiv.org/abs/1811.00855"><em>Session-based Recommendation with Graph Neural Networks</em></a> (2019) by Wu et al., <em>AAAI</em>.</li>
 <li>The title says it all 👉 <a href="https://arxiv.org/abs/2506.22084"><em>Transformers are Graph Neural Networks</em></a> (2025) by Joshi, <em>arXiv</em>.</li>
 </ol>
-<h3 id="same-pairs-same-loss-1" class="scroll-mt-8 group">
+<h3 id="same-pairs-same-loss" class="scroll-mt-8 group">
   Same Pairs, Same Loss
   
-    <a href="#same-pairs-same-loss-1"
+    <a href="#same-pairs-same-loss"
         class="no-underline hidden opacity-50 hover:opacity-100 !text-inherit group-hover:inline-block"
         aria-hidden="true" title="Link to this heading" tabindex="-1">
         <svg

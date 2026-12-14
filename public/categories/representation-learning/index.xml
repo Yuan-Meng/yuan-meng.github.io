@@ -14,7 +14,7 @@
     <item>
       <title>Primitives of Representation: A Sequence is a Graph In Disguise</title>
       <link>http://localhost:1313/posts/representation_learning/</link>
-      <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate><author>mycaptainmy@gmail.com (Yuan Meng)</author>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate><author>mycaptainmy@gmail.com (Yuan Meng)</author>
       <guid>http://localhost:1313/posts/representation_learning/</guid>
       <description>&lt;p&gt;I keep a graph to track my posts and find that it all comes back to representation learning. The theme is quite fitting, for now I am a representation learning engineer at Meta Ranking AI.&lt;/p&gt;&#xA;&lt;figure&gt;&lt;img src=&#34;https://www.dropbox.com/scl/fi/mdnfg1bly5qb4bjq5d2lv/Screenshot-2026-12-13-at-10.45.19-AM.png?rlkey=r6dfzkmmgc570ddiq2vnke7rc&amp;amp;st=ba7qaxex&amp;amp;raw=1&#34; width=&#34;1800&#34;&gt;&#xA;&lt;/figure&gt;&#xA;&#xA;&lt;p&gt;In life, you get to know someone by looking at the people around them (a social graph) or the things they&amp;rsquo;ve done over time (an action sequence). At most companies, graph learning, sequence learning, and other kinds of representation learning each have their own turf and often contend with each other &amp;mdash; just as in a classic ML textbook like &lt;a href=&#34;https://probml.github.io/pml-book/book1.html&#34;&gt;Murphy (2022)&lt;/a&gt;, where each gets its own chapter, hundreds of pages apart. But deep down, &lt;strong&gt;all representation models are connected&lt;/strong&gt;.&lt;/p&gt;</description>
     </item>
