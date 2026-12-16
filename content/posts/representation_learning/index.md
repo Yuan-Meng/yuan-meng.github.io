@@ -63,11 +63,11 @@ To keep the event order, the temporal graph attention network (TGAT; [Xu et al.,
 
 {{< figure src="tgn_toy.png" caption="TGN on the toy log: memory along, attention across." width="1800">}}
 
-*Along and across* --- hold on to that picture. In the end, this is what still separates a graph model from a sequence model after superficial gaps are bridged, and tells us what each can borrow from the other.
+*Along and across* --- hold on to that picture. In the end, this is what still separates a graph model from a sequence model after superficial commonalities are stripped, and tells us what each can borrow from the other.
 
 ## Graphs and Sequences Share Positives and Losses
 
-Fine, one log can be drawn two ways. Surely the two kinds of model learn different things from it? Barely.
+A major commonality is that a graph model and a sequence model share the same positive pairs and loss definitions, if we take a closer look. 
 
 **The pairs.** A graph model pulls together the two ends of an edge. A sequence model pulls together a state and the item that comes next. 
 
