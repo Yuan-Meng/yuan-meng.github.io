@@ -10,16 +10,17 @@ I use a graph to track my blogposts and find that it all comes back to represent
 
 {{< figure src="https://www.dropbox.com/scl/fi/mdnfg1bly5qb4bjq5d2lv/Screenshot-2026-12-13-at-10.45.19-AM.png?rlkey=r6dfzkmmgc570ddiq2vnke7rc&st=ba7qaxex&raw=1" width="1800">}}
 
-I recently enjoyed reading my colleague's [blog](https://renee-jia.github.io/research-blog/), in which she said all sequence models aim to "know someone a bit better." I guess so does every representation model, including the human mind. In life, you get to know someone by looking at the people around them (a social graph) or the things they've done over time (an action sequence). At most companies, different kinds of representation learning each have their own turf --- just as in a classic ML textbook like [Murphy (2023)](https://probml.github.io/pml-book/book2.html), where each method gets its own chapter, hundreds of pages apart. 
+I recently enjoyed reading my colleague's [blog](https://renee-jia.github.io/research-blog/), in which she said all sequence models aim to "know someone a bit better." Doesn't every representation model, including the human mind? In life, you get to know someone by looking at the people around them (a social graph) and the things they've done over time (an action sequence). 
+
+At most companies, each representation learning model has its own turf (a team or an org with a dedicated scope) --- like in a classic ML textbook like [Murphy (2023)](https://probml.github.io/pml-book/book2.html), each one gets its own chapter, hundreds of pages apart. But it hit me now, having worked on graph and sequence models back and forth, that *a sequence is a graph in disguise*. Nodes are user states over time and engaged items; edges connect one's past and future and from each state to items engaged in it.
 
 
 {{< figure src="https://www.dropbox.com/scl/fi/blxu5510is8j6b9xhuci9/Screenshot-2026-12-15-at-6.32.40-PM.png?rlkey=g0pnq733fpqyzz0mjlcu2ktec&st=n4usu8u7&raw=1" width="1800">}}
 
-But it hit me now, having worked on graph and sequence models back and forth, that *a sequence is a graph in disguise*: nodes are user states over time and engaged items; edges connect one's past and future and from each state to items engaged in it. Perhaps representation learning models can all be described with a few primitives and one model can morph into another by changing one primitive at a time. 
 
 <!--more-->
 
-I've been trying to be "productive" for so long --- this post is my theoretical indulgence. The theory also sheds light on where representation models must overlap and where they can't. 
+Perhaps representation learning models can all be described with a few primitives and one model can morph into another by changing one primitive at a time.  I've been trying to be "productive" for so long --- this post is my theoretical indulgence. The theory also sheds light on where representation models must overlap and where they can't. 
 
 {{< admonition >}} I don't write about Meta internal models, unless they have become public knowledge. Opinions are my own and don't reflect that of Meta. {{< /admonition >}}
 
@@ -69,22 +70,10 @@ To keep the event order, the temporal graph attention network (TGAT; [Xu et al.,
 
 ## Graphs and Sequences Share Positives and Losses
 
-A major commonality is that a graph model and a sequence model share the same positive pairs and loss definitions. As a result, the two are trained to learn nearly the same thing. Here's the claim in full:
-
-- Each model gives a score to a user and an item. When a model's loss can't go slower, every score settles at this ratio --- how much more often than **chance** does the user engage with the item. 
-- The graph model learns one ratio for each user and item. Take $u$ and $i_1$ in from toy log: $u$ spends 2 of its 4 engagements on $i_1$, while $i_1$ takes up only 2 of all 6 engagements (the chance), so $u$ engages with $i_1$ $\frac{2/4}{2/6} = 1.5$ times as often as chance.
--  The sequence model learns one for each user state --- how much more often than **chance** does the user engage with the item at the time. On days when when $i_1$ is the next item, the ratio is $i_1$ $\frac{1}{1/3} = 3$ (a sure thing, over a one-in-three chance, because there are 3 items), and 0 on days when $i_1$ isn't the next item. 
-- We can see that the graph model's ratio is the average of the sequence model's: $(3 + 0 + 0 + 3) / 4 = 1.5$. As an equation: $$\frac{p(i \mid u)}{q(i)} = \sum_t p(t \mid u) \cdot \frac{p(i \mid u, t)}{q(i)}$$
-
-	- $p(i \mid u)$ is the fraction of $u$'s engagements that fall on $i$
-	- $q(i)$ is how often $i$ turns up by chance among all items
-	- $p(i \mid u, t)$ is how likely $u$ is to engage with $i$ at moment $t$
-	- $p(t \mid u)$ is the weight of that moment in $u$'s timeline. 
+A graph model and a sequence model share the same positive pairs and the same loss. Both are trained to fit the same number. For a user and an item, that number is the log of how much more often than chance the user engages with the said item. For $u$ and $i_1$ in our toy log, it is $\log \frac{2/4}{2/6} = \log 1.5$: $u$ spends 2 of their 4 engagements on $i_1$, an item that only takes up 2 of 6 impressions. The graph model and the sequence model will both converge on it. Proof in 4 steps.
 
 
-So, **the graph model's target is the sequence model's target, averaged over time**. Whatever doesn't change from moment to moment, both models must learn, so they can't help but overlap. Proof in 4 steps.
-
-**Step 1: shared positives.** Every row of the log is a positive pair for each model. Both put engaged item on one side. On the other, the graph model puts the user, and the sequence model puts the user's state before the engagement (everything that user has done so far).
+**Step 1: shared positives.** Every row of the log is a positive pair for each model. Both put the engaged item on one side. On the other, the graph model puts the user, and the sequence model puts the user's state before the engagement (everything that user has done so far).
 
 | Day | Engagement | Graph pair | Sequence pair |
 |---|---|---|---|
@@ -95,44 +84,74 @@ So, **the graph model's target is the sequence model's target, averaged over tim
 | 3 | $v$ engages $i_3$ | $(v, i_3)$ | $((v, 2), i_3)$ |
 | 4 | $u$ engages $i_1$ | $(u, i_1)$ again | $((u, 3), i_1)$ |
 
-A state is written as a pair: who and when. $(u, 2)$ is user $u$ as of day 2, and it stands for everything $u$ has done by then: $i_1 \rightarrow i_2$. For an engagement on day $t$, the sequence pair uses the state from the day before, $(u, t - 1)$, so the model never sees the answer. $(u, 0)$ and $(v, 1)$ are empty states: users haven't done anything yet. With no history to read, a sequence model can only predict a first engagement from whatever else it knows about the user, and many models skip it. Without the day, graph and sequence pairs are the same.
+A state is written as a pair: who and when. $(u, 2)$ is user $u$ as of day 2, and it stands for everything $u$ has done by then: $i_1 \rightarrow i_2$. For an engagement on day $t$, the sequence pair uses the state from the day before, $(u, t - 1)$, so the model never sees the answer. $(u, 0)$ and $(v, 1)$ are empty states: the user hasn't done anything yet. With no history to read, a sequence model can only predict a first engagement from whatever else it knows about the user, and many models skip it. Drop the day, and the graph and sequence columns are the same.
 
-Both models play the game from Lilian Weng's [post](https://lilianweng.github.io/posts/2019-11-10-self-supervised/): we hide a subset of information and predict it using the request --- in other words, we "let the data supervise itself." Here, we hide which item was engaged and ask the model to pick it out of a list of candidates. The hidden item is the positive. The models only differ in what "the rest" is: the graph model may look at every other engagement in the log, earlier or later; the sequence model, only at what the same user did before.
+Both models play the game from Lilian Weng's [post](https://lilianweng.github.io/posts/2019-11-10-self-supervised/): we hide a subset of information and predict it using the rest --- in other words, we let the data supervise itself. Here, we hide which item was engaged and ask the model to pick it out of a list of candidates. The hidden item is the *positive*. The models only differ in what "the rest" is: the graph model may look at every other engagement in the log, earlier or later; the sequence model, only at what the same user did before.
 
-**Step 2: shared loss.** To play the guessing game, we hide the positive item $i$ amongst $K$ negatives, drawn at random from some distribution $q$. We give some clues to the model, or *context* $c$. For the graph model, $c$ is the user $u$ and for the sequence model, the state $(u, t)$. The model gives each candidate $j$ a score $s(c, j)$, usually a dot product of two embeddings, and is rewarded for scoring the positive highest:
+**Step 2: shared loss.** To play the guessing game, we hide the positive item $i$ amongst $K$ *negatives*, items drawn at random from some distribution $q$. We also give the model a clue, the *context* $c$: the user $u$ for the graph model, the state $(u, t)$ for the sequence model. The model gives each candidate $j$ a score $s(c, j)$, usually a dot product of two embeddings, and is rewarded for scoring the positive highest:
 
 $$\mathcal{L} = -\log \frac{\exp s(c, i)}{\sum_{j \in \mathcal{C}} \exp s(c, j)}$$
 
-So the model is graded on a multiple-choice question with $(K + 1)$ options and one right answer and the score is given by the InfoNCE loss ([van den Oord et al., 2018](https://arxiv.org/abs/1807.03748)) in contrastive learning, or "sampled softmax." And $q$ is where the wrong options come from: uniform if we draw them from the catalog at random, popularity if we reuse the other positives in the batch (see my {{< backlink "negative_sampling" "post" >}} on negative sampling).
+Here $\mathcal{C}$ is the list of candidates: the positive plus the $K$ negatives. The model is graded on a multiple-choice question with $K + 1$ options and one right answer. The grade is the InfoNCE loss ([van den Oord et al., 2018](https://arxiv.org/abs/1807.03748)) from contrastive learning, also known as the sampled softmax. And $q$ is where the wrong options come from: uniform if we draw them from the catalog at random, popularity if we reuse the other positives in the batch (see my {{< backlink "negative_sampling" "post" >}} on negative sampling).
 
-**Step 3: what the loss wants.** Which scores make this loss as small as it can get? Suppose we knew the truth: $p(j \mid c)$, how likely $c$ is to really engage with $j$, and $q(j)$, how likely $j$ is to be drawn as a negative. Then the chance that candidate $j$ is the real one would be
+**Step 3: what the loss wants.** Which scores make this loss as small as it can get? Suppose we knew two things about the data:
+
+- $p(j \mid c)$: given context $c$, how likely candidate $j$ will be engaged. To the graph model, $c$ is the user: for user $u$, this likelihood is $2/4$ for $i_1$ and $1/4$ for $i_2$ and $i_3$ each and for user $v$, it's 1/2 for $i_2$ and $i_3$ each. To the sequence model, $c$ is a user state and the likelihood is $\frac{1}{1/3} = 3$ if $i$ is the next engaged item (a sure thing, over a one-in-three chance picking a random item) and 0 if no. 
+- $q(j)$: how likely $j$ is to be drawn as a negative. With in-batch negatives, that is $j$'s share over all engagements, which happens to be $2/6$ for each of the 3 items in our toy log.
+
+
+If $j$ is the real item, it shows up with probability $p(j \mid c)$ and $q(j)$ if it's a decoy. The more the first outweighs the second, the safer the bet that $j$ is real. So the best possible guess that $j$ is real is the ratio of the two terms, divided by the sum of all the candidates' ratios:
 
 $$\frac{p(j \mid c) / q(j)}{\sum_{k \in \mathcal{C}} p(k \mid c) / q(k)}$$
 
-which grows the more $j$ tends to go with $c$, and shrinks the more $j$ tends to turn up as a negative. This has the same shape as the fraction inside the loss, with $\exp s(c, j)$ sitting where $p(j \mid c) / q(j)$ sits. The loss is smallest when the model's guess matches the true chance, which pins down the score of every item $j$, positive or not:
+Say the model is shown $i_1$, $i_2$, and $i_3$ for the context $u$. Their ratios are $\frac{2/4}{2/6} = 1.5$, $\frac{1/4}{2/6} = 0.75$, and $\frac{1/4}{2/6} = 0.75$, which add up to 3. So the best guesses of each item being real are 50%, 25%, and 25%.
+
+Now revisit the contrastive loss we laid out in step 2 --- 
+
+$$\mathcal{L} = -\log \frac{\exp s(c, i)}{\sum_{j \in \mathcal{C}} \exp s(c, j)}$$
+
+
+It's $-\log$ of the chance the model gives to the right answer. A loss of this kind (a cross-entropy) is minimized when the chances the model gives are the true ones. So $\exp s(c, j)$ has to be proportional to $p(j \mid c) / q(j)$. The sums are gone because they only make the chances add up to 1. The tops of the two fractions have to match up to a constant factor, and the log of that factor is the constant, which is shared by items under one context and would never change ranking.
 
 $$s^\star(c, j) = \log \frac{p(j \mid c)}{q(j)} + \text{const}$$
 
-The sum is gone because this is no longer the loss, but the value the loss pushes each single score toward. The constant is shared by all items under one context, so it never changes a ranking. In words, the best score is how much more often $j$ goes with $c$ than chance would have it, where "chance" is the negative distribution $q$.
+This is the number we opened with: the best score is the log of how many times more often $j$ goes with $c$ than chance would have it, where "chance" is how often $j$ turns up as a negative. Setting the constant aside, $u$'s best scores are $\log 1.5 \approx 0.41$ for $i_1$, and $\log 0.75 \approx -0.29$ for $i_2$ and $i_3$. A score above zero means "more often than chance", and below zero, "less often". Feed the three scores to the softmax in the loss, and we get 50%, 25%, and 25%.
 
-For $(u, i_1)$ with in-batch negatives, $p = 2/4$ and $q = 2/6$, so the graph model's best score is $\log 1.5$: the log of the ratio we opened with. With $q$ as popularity, this ratio is the pointwise mutual information that [Levy and Goldberg (2014)](https://proceedings.neurips.cc/paper/2014/hash/b78666971ceae55a8e87efb7cbfd9ad4-Abstract.html) found inside word2vec, and Weng's [tour](https://lilianweng.github.io/posts/2021-05-31-contrastive/) of contrastive learning covers the rest of the family.
+With $q$ as popularity, this ratio is the pointwise mutual information that [Levy and Goldberg (2014)](https://proceedings.neurips.cc/paper/2014/hash/b78666971ceae55a8e87efb7cbfd9ad4-Abstract.html) found inside word2vec, and Weng's [tour](https://lilianweng.github.io/posts/2021-05-31-contrastive/) of contrastive learning covers the rest of the family.
 
-**Step 4: the two targets, side by side.** With the same loss and the same negatives, the two models' best scores differ in the context $c$:
+**Step 4: the two targets, side by side.** Step 3 never asked what the context was, so its result holds for both models. The best scores of graph and sequence models differ only in the context $c$:
 
 | | Context $c$ | Best score, up to a constant |
 |---|---|---|
 | Graph model | $u$ | $\log \frac{p(i \mid u)}{q(i)}$ |
 | Sequence model | $(u, t)$ | $\log \frac{p(i \mid u, t)}{q(i)}$ |
 
-The graph model asks how often $u$ engages with $i$ over its whole log; the sequence model, how often right after state $(u, t)$. The two are tied by the law of total probability: to count how often $u$ engages with $i$ overall, add up how often it happens at each of $u$'s moments, weighted by the share of $u$'s engagements that fall there.
+The bottom is the same "chance" and only the top differs. The graph model asks how often $u$ engages with $i$ overall. The sequence model asks how likely $u$ is to engage with $i$ next, given its state $(u, t)$. 
+
+Let's work it out for $u$ and $i_1$. The graph model's ratio is 1.5 in Step 3, if we plug in $u$ as $c$. The sequence model has one ratio for each state:
+
+| State | What $u$ does next | $p(i_1 \mid u, t)$ | Ratio |
+|---|---|---|---|
+| $(u, 0)$ | $i_1$ | 1 | $\frac{1}{2/6} = 3$ |
+| $(u, 1)$ | $i_2$ | 0 | 0 |
+| $(u, 2)$ | $i_3$ | 0 | 0 |
+| $(u, 3)$ | $i_1$ | 1 | 3 |
+
+In a log this small, each state is followed by exactly one item, so every probability is 0 or 1. (A real model sees many similar states with different next items, so its probabilities fall in between.) When $i_1$ comes next, it is a sure thing against a chance of $2/6$, which makes it 3 times chance. When it doesn't, the ratio is 0. Now average the four ratios: $(3 + 0 + 0 + 3) / 4 = 1.5$, we get the graph model's 1.5.
+
+This is no accident because we derived from a toy log. It is the law of total probability --- the share of $u$'s engagements that go to $i$ is the average, over $u$'s states, of how likely $i$ is in each state.
 
 $$p(i \mid u) = \sum_t p(t \mid u) \cdot p(i \mid u, t)$$
 
-Divide both sides by $q(i)$, and we arrive at the equation we began with. On the toy log, it is $u$'s 4 moments weigh $1/4$ each, and the sequence model's ratio for $i_1$ is $\frac{1}{1/3} = 3$ when $i_1$ comes next and 0 otherwise.
+Here, $p(t \mid u)$ is the weight of each state $t$ in $u$'s timeline, which is $1/4$ for each of $u$'s four states. Divide both sides by $q(i)$:
 
-So the overlap is forced by the math. If what a user does next doesn't depend on when we ask, then every term in the average is the same, and the two models are fitting the same numbers. <span style="background-color: #FFC31B">So whatever is stable about a user's taste, both are trained to learn.</span> They can only differ on what moves from moment to moment, which the sequence model keeps and the graph model averages away. 
+$$\frac{p(i \mid u)}{q(i)} = \sum_t p(t \mid u) \cdot \frac{p(i \mid u, t)}{q(i)}$$
 
-In a more general sense, [HaoChen et al. (2021)](https://arxiv.org/abs/2106.04156) study contrastive learning on images, with no graph in sight: a positive pair is two augmented views of the same image. They treat every view as a node, connect two views by how likely they are to come from the same image, and prove that their contrastive loss performs a spectral decomposition of this graph. Nobody has deliberately built a graph, but the graph was always there, implied by the positive pairs. A "graph model" is just one where somebody drew it.
+The left side is the graph model's ratio. Each fraction on the right is the sequence model's ratio in one state. So the graph model's target is the sequence model's target, averaged over time. (The average is over ratios. Each model's score is then the log of its own ratio.)
+
+So the overlap is forced by the math. If what a user does next doesn't depend on when we ask, the two models are fitting the same numbers. <span style="background-color: #FFC31B">Whatever is stable about a user's taste, both are trained to learn.</span> They can only differ on what moves from moment to moment, which the sequence model keeps and the graph model averages away.
+
+In a more general sense, [HaoChen et al. (2021)](https://arxiv.org/abs/2106.04156) find a graph where nobody was looking for one. They study contrastive learning on images, where they alter an image at random twice (a crop here, a color shift there), call the two views a positive pair, and use views of other images as negatives. The authors then ask what graph this recipe *implies*. On paper, they make every possible view a node, and join two views with an edge weighted by how likely the two are to be drawn as a positive pair. Nobody builds this graph, which would need a node for every view of every image. Yet they prove that minimizing their contrastive loss, a close cousin of the one in Step 2, is the same as factorizing this graph's normalized adjacency matrix, so the embeddings that come out are built from its top eigenvectors, just as in spectral clustering. Anyone can draw a graph over data. The surprise is that the loss was doing graph math all along, on a graph nobody stored. Choosing positive pairs *is* drawing edges, for our sequence model too, whose pairs join each state to its next item. A "graph model" is just one where somebody drew the graph.
 
 ## So, How Can One Learn What the Other Can't?
 
