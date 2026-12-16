@@ -98,8 +98,8 @@
     },
     "/posts/attention_as_dict/": {
       "in": [
-        "/posts/representation_learning/",
         "/posts/generative_recommendation/",
+        "/posts/representation_learning/",
         "/posts/hardware_aware_transformers/",
         "/posts/seq_user_modeling/"
       ],
@@ -249,8 +249,8 @@
     },
     "/posts/seq_user_modeling/": {
       "in": [
-        "/posts/representation_learning/",
         "/posts/generative_recommendation/",
+        "/posts/representation_learning/",
         "/posts/hardware_aware_transformers/",
         "/posts/ml_infra_interviews/",
         "/posts/mle_interviews_2.0/"
