@@ -13,15 +13,15 @@
     Primitives of Representation: A Sequence is a Graph In Disguise | Yuan Meng
 </title>
   <meta name="description" content="I use a graph to track my blogposts and find that it all comes back to representation learning. The theme is quite fitting, for now I am an ML engineer in a representation learning org at Meta Ranking AI.
-I recently enjoyed reading my colleague’s blog, where she said all sequence models aim to “know someone a bit better.” I guess so does every representation model, including the human mind. In life, you get to know someone by looking at the people around them (a social graph) or the things they’ve done over time (an action sequence). At most companies, different kinds of representation learning each have their own turf — just as in a classic ML textbook like Murphy (2023), where each method gets its own chapter, hundreds of pages apart.
-But it hit me now, having worked on graph and sequence models back and forth, that a sequence is a graph in disguise: nodes user states over time and engaged items; edges connect someone’s past and future and from each state to items engaged in it. Perhaps representation learning models can all be described with a few primitives and one model can morph into another by changing one primitive at a time." />
+I recently enjoyed reading my colleague’s blog, in which she said all sequence models aim to “know someone a bit better.” I guess so does every representation model, including the human mind. In life, you get to know someone by looking at the people around them (a social graph) or the things they’ve done over time (an action sequence). At most companies, different kinds of representation learning each have their own turf — just as in a classic ML textbook like Murphy (2023), where each method gets its own chapter, hundreds of pages apart.
+But it hit me now, having worked on graph and sequence models back and forth, that a sequence is a graph in disguise: nodes are user states over time and engaged items; edges connect one’s past and future and from each state to items engaged in it. Perhaps representation learning models can all be described with a few primitives and one model can morph into another by changing one primitive at a time." />
 <link rel="icon" href="/favicon.ico" />
 <meta property="og:url" content="http://localhost:1313/posts/representation_learning/">
   <meta property="og:site_name" content="Yuan Meng">
   <meta property="og:title" content="Primitives of Representation: A Sequence is a Graph In Disguise">
   <meta property="og:description" content="I use a graph to track my blogposts and find that it all comes back to representation learning. The theme is quite fitting, for now I am an ML engineer in a representation learning org at Meta Ranking AI.
-I recently enjoyed reading my colleague’s blog, where she said all sequence models aim to “know someone a bit better.” I guess so does every representation model, including the human mind. In life, you get to know someone by looking at the people around them (a social graph) or the things they’ve done over time (an action sequence). At most companies, different kinds of representation learning each have their own turf — just as in a classic ML textbook like Murphy (2023), where each method gets its own chapter, hundreds of pages apart.
-But it hit me now, having worked on graph and sequence models back and forth, that a sequence is a graph in disguise: nodes user states over time and engaged items; edges connect someone’s past and future and from each state to items engaged in it. Perhaps representation learning models can all be described with a few primitives and one model can morph into another by changing one primitive at a time.">
+I recently enjoyed reading my colleague’s blog, in which she said all sequence models aim to “know someone a bit better.” I guess so does every representation model, including the human mind. In life, you get to know someone by looking at the people around them (a social graph) or the things they’ve done over time (an action sequence). At most companies, different kinds of representation learning each have their own turf — just as in a classic ML textbook like Murphy (2023), where each method gets its own chapter, hundreds of pages apart.
+But it hit me now, having worked on graph and sequence models back and forth, that a sequence is a graph in disguise: nodes are user states over time and engaged items; edges connect one’s past and future and from each state to items engaged in it. Perhaps representation learning models can all be described with a few primitives and one model can morph into another by changing one primitive at a time.">
   <meta property="og:locale" content="en_us">
   <meta property="og:type" content="article">
     <meta property="article:section" content="posts">
@@ -30,17 +30,17 @@ But it hit me now, having worked on graph and sequence models back and forth, th
 
   <meta itemprop="name" content="Primitives of Representation: A Sequence is a Graph In Disguise">
   <meta itemprop="description" content="I use a graph to track my blogposts and find that it all comes back to representation learning. The theme is quite fitting, for now I am an ML engineer in a representation learning org at Meta Ranking AI.
-I recently enjoyed reading my colleague’s blog, where she said all sequence models aim to “know someone a bit better.” I guess so does every representation model, including the human mind. In life, you get to know someone by looking at the people around them (a social graph) or the things they’ve done over time (an action sequence). At most companies, different kinds of representation learning each have their own turf — just as in a classic ML textbook like Murphy (2023), where each method gets its own chapter, hundreds of pages apart.
-But it hit me now, having worked on graph and sequence models back and forth, that a sequence is a graph in disguise: nodes user states over time and engaged items; edges connect someone’s past and future and from each state to items engaged in it. Perhaps representation learning models can all be described with a few primitives and one model can morph into another by changing one primitive at a time.">
+I recently enjoyed reading my colleague’s blog, in which she said all sequence models aim to “know someone a bit better.” I guess so does every representation model, including the human mind. In life, you get to know someone by looking at the people around them (a social graph) or the things they’ve done over time (an action sequence). At most companies, different kinds of representation learning each have their own turf — just as in a classic ML textbook like Murphy (2023), where each method gets its own chapter, hundreds of pages apart.
+But it hit me now, having worked on graph and sequence models back and forth, that a sequence is a graph in disguise: nodes are user states over time and engaged items; edges connect one’s past and future and from each state to items engaged in it. Perhaps representation learning models can all be described with a few primitives and one model can morph into another by changing one primitive at a time.">
   <meta itemprop="datePublished" content="2026-12-15T00:00:00+00:00">
-  <meta itemprop="wordCount" content="4943">
+  <meta itemprop="wordCount" content="5869">
   <meta itemprop="keywords" content="Recommender systems,Representation learning">
 
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Primitives of Representation: A Sequence is a Graph In Disguise">
   <meta name="twitter:description" content="I use a graph to track my blogposts and find that it all comes back to representation learning. The theme is quite fitting, for now I am an ML engineer in a representation learning org at Meta Ranking AI.
-I recently enjoyed reading my colleague’s blog, where she said all sequence models aim to “know someone a bit better.” I guess so does every representation model, including the human mind. In life, you get to know someone by looking at the people around them (a social graph) or the things they’ve done over time (an action sequence). At most companies, different kinds of representation learning each have their own turf — just as in a classic ML textbook like Murphy (2023), where each method gets its own chapter, hundreds of pages apart.
-But it hit me now, having worked on graph and sequence models back and forth, that a sequence is a graph in disguise: nodes user states over time and engaged items; edges connect someone’s past and future and from each state to items engaged in it. Perhaps representation learning models can all be described with a few primitives and one model can morph into another by changing one primitive at a time.">
+I recently enjoyed reading my colleague’s blog, in which she said all sequence models aim to “know someone a bit better.” I guess so does every representation model, including the human mind. In life, you get to know someone by looking at the people around them (a social graph) or the things they’ve done over time (an action sequence). At most companies, different kinds of representation learning each have their own turf — just as in a classic ML textbook like Murphy (2023), where each method gets its own chapter, hundreds of pages apart.
+But it hit me now, having worked on graph and sequence models back and forth, that a sequence is a graph in disguise: nodes are user states over time and engaged items; edges connect one’s past and future and from each state to items engaged in it. Perhaps representation learning models can all be described with a few primitives and one model can morph into another by changing one primitive at a time.">
 
 <link rel="canonical" href="http://localhost:1313/posts/representation_learning/" />
 
@@ -83,7 +83,7 @@ But it hit me now, having worked on graph and sequence models back and forth, th
   },
   "copyrightNotice": "Yuan Meng",
   "datePublished": "2026-12-15",
-  "description": "I use a graph to track my blogposts and find that it all comes back to representation learning. The theme is quite fitting, for now I am an ML engineer in a representation learning org at Meta Ranking AI.\nI recently enjoyed reading my colleague’s blog, where she said all sequence models aim to “know someone a bit better.” I guess so does every representation model, including the human mind. In life, you get to know someone by looking at the people around them (a social graph) or the things they’ve done over time (an action sequence). At most companies, different kinds of representation learning each have their own turf — just as in a classic ML textbook like Murphy (2023), where each method gets its own chapter, hundreds of pages apart.\nBut it hit me now, having worked on graph and sequence models back and forth, that a sequence is a graph in disguise: nodes user states over time and engaged items; edges connect someone’s past and future and from each state to items engaged in it. Perhaps representation learning models can all be described with a few primitives and one model can morph into another by changing one primitive at a time.",
+  "description": "I use a graph to track my blogposts and find that it all comes back to representation learning. The theme is quite fitting, for now I am an ML engineer in a representation learning org at Meta Ranking AI.\nI recently enjoyed reading my colleague’s blog, in which she said all sequence models aim to “know someone a bit better.” I guess so does every representation model, including the human mind. In life, you get to know someone by looking at the people around them (a social graph) or the things they’ve done over time (an action sequence). At most companies, different kinds of representation learning each have their own turf — just as in a classic ML textbook like Murphy (2023), where each method gets its own chapter, hundreds of pages apart.\nBut it hit me now, having worked on graph and sequence models back and forth, that a sequence is a graph in disguise: nodes are user states over time and engaged items; edges connect one’s past and future and from each state to items engaged in it. Perhaps representation learning models can all be described with a few primitives and one model can morph into another by changing one primitive at a time.",
   "headline": "Primitives of Representation: A Sequence is a Graph In Disguise",
   "isPartOf": {
     "@id": "http://localhost:1313/posts/",
@@ -92,9 +92,9 @@ But it hit me now, having worked on graph and sequence models back and forth, th
   },
   "mainEntityOfPage": "http://localhost:1313/posts/representation_learning/",
   "name": "Primitives of Representation: A Sequence is a Graph In Disguise",
-  "timeRequired": "PT24M",
+  "timeRequired": "PT28M",
   "url": "http://localhost:1313/posts/representation_learning/",
-  "wordCount": 4943
+  "wordCount": 5869
 }
 </script>
 
@@ -137,7 +137,7 @@ But it hit me now, having worked on graph and sequence models back and forth, th
 
     
     
-      Reading time: 24 minutes
+      Reading time: 28 minutes
     
 
     
@@ -207,12 +207,44 @@ But it hit me now, having worked on graph and sequence models back and forth, th
 <figure><img src="https://www.dropbox.com/scl/fi/mdnfg1bly5qb4bjq5d2lv/Screenshot-2026-12-13-at-10.45.19-AM.png?rlkey=r6dfzkmmgc570ddiq2vnke7rc&amp;st=ba7qaxex&amp;raw=1" width="1800">
 </figure>
 
-<p>I recently enjoyed reading my colleague&rsquo;s <a href="https://renee-jia.github.io/research-blog/">blog</a>, where she said all sequence models aim to &ldquo;know someone a bit better.&rdquo; I guess so does every representation model, including the human mind. In life, you get to know someone by looking at the people around them (a social graph) or the things they&rsquo;ve done over time (an action sequence). At most companies, different kinds of representation learning each have their own turf &mdash; just as in a classic ML textbook like <a href="https://probml.github.io/pml-book/book2.html">Murphy (2023)</a>, where each method gets its own chapter, hundreds of pages apart.</p>
-<p>But it hit me now, having worked on graph and sequence models back and forth, that <em>a sequence is a graph in disguise</em>: nodes user states over time and engaged items; edges connect someone&rsquo;s past and future and from each state to items engaged in it. Perhaps representation learning models can all be described with a few primitives and one model can morph into another by changing one primitive at a time.</p>
+<p>I recently enjoyed reading my colleague&rsquo;s <a href="https://renee-jia.github.io/research-blog/">blog</a>, in which she said all sequence models aim to &ldquo;know someone a bit better.&rdquo; I guess so does every representation model, including the human mind. In life, you get to know someone by looking at the people around them (a social graph) or the things they&rsquo;ve done over time (an action sequence). At most companies, different kinds of representation learning each have their own turf &mdash; just as in a classic ML textbook like <a href="https://probml.github.io/pml-book/book2.html">Murphy (2023)</a>, where each method gets its own chapter, hundreds of pages apart.</p>
 <figure><img src="https://www.dropbox.com/scl/fi/blxu5510is8j6b9xhuci9/Screenshot-2026-12-15-at-6.32.40-PM.png?rlkey=g0pnq733fpqyzz0mjlcu2ktec&amp;st=n4usu8u7&amp;raw=1" width="1800">
 </figure>
 
+<p>But it hit me now, having worked on graph and sequence models back and forth, that <em>a sequence is a graph in disguise</em>: nodes are user states over time and engaged items; edges connect one&rsquo;s past and future and from each state to items engaged in it. Perhaps representation learning models can all be described with a few primitives and one model can morph into another by changing one primitive at a time.</p>
 <p>I&rsquo;ve been trying to be &ldquo;productive&rdquo; for so long &mdash; this post is my theoretical indulgence. The theory also sheds light on where representation models must overlap and where they can&rsquo;t.</p>
+<figure
+  role="note"
+  id="admonition-02"
+  aria-labelledby="admonition-caption-02"
+  class="admonition note  not-prose"
+>
+  <div class="flex items-center space-x-2 pb-2 font-semibold">
+      <svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  fill="none"
+  stroke="currentColor"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  stroke-width="2"
+  class="lucide lucide-info block"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 16v-4M12 8h.01" />
+</svg>
+
+    <figcaption id="admonition-caption-02">
+        Note
+    </figcaption>
+  </div>
+
+  <div class="prose pl-8 text-inherit marker:text-inherit">
+    I don&rsquo;t write about Meta internal models, unless they have become public knowledge. Opinions are my own and don&rsquo;t reflect that of Meta.
+  </div>
+</figure>
+
 <h2 id="a-sequence-is-a-graph-in-disguise" class="scroll-mt-8 group">
   A Sequence is a Graph In Disguise
   
@@ -347,14 +379,14 @@ But it hit me now, having worked on graph and sequence models back and forth, th
     </figcaption>
 </figure>
 
-<p><a href="https://arxiv.org/abs/2006.10637">TGN</a> (2020) gives each node a <em>memory</em>, a vector that summarizes all events so far, like an RNN&rsquo;s hidden state summarizing the words it has read. Each event updates the memory of the nodes involved. When $u$ engages with $i_2$, a GRU updates $u$&rsquo;s memory with $i_2$&rsquo;s memory, the time since $u$&rsquo;s previous event, and the event features. $i_2$&rsquo;s memory is updated the same way, with $u$&rsquo;s. To embed $(u, t)$, TGN starts from $u$&rsquo;s memory and blends in the memories of recently engaged nodes by $u$, using TGAT&rsquo;s attention, which keeps the embedding fresh even when $u$ itself has been quiet. The memory runs <em>along</em> each node&rsquo;s own events &mdash; a sequence model per node &mdash; and attention reaches <em>across</em> to its neighbors. Taking either away regresses the model.</p>
+<p><a href="https://arxiv.org/abs/2006.10637">TGN</a> (2020) gives each node a <em>memory</em>, a vector that summarizes all events so far, like an RNN&rsquo;s hidden state summarizing the words it has read. Each event updates the memory of the nodes involved. When $u$ engages with $i_2$, a GRU updates $u$&rsquo;s memory with $i_2$&rsquo;s memory, the time since $u$&rsquo;s previous event, and the event features. $i_2$&rsquo;s memory is updated the same way, w.r.t. $u$&rsquo;s. To embed $(u, t)$, TGN starts from $u$&rsquo;s memory and blends in the memories of nodes recently engaged by $u$, using TGAT&rsquo;s attention to keep the embedding fresh even when $u$ itself has been quiet. Each node&rsquo;s memory runs <em>along</em> its own events &mdash; a &ldquo;sequence model&rdquo; per node &mdash; and attention reaches <em>across</em> to its neighbors. Taking either away regresses the model performance.</p>
 <figure><img src="/posts/representation_learning/tgn_toy.png"
     alt="TGN on the toy log: memory along, attention across." width="1800"><figcaption>
       <p>TGN on the toy log: memory along, attention across.</p>
     </figcaption>
 </figure>
 
-<p><em>Along and across</em> &mdash; hold on to that picture. In the end, this is what still separates a graph model from a sequence model after superficial gaps are bridged, and tells us what each can borrow from the other.</p>
+<p><em>Along and across</em> &mdash; at the end of the day, this is what still separates a graph model from a sequence model after superficial commonalities are stripped, and tells us what each can borrow from the other.</p>
 <h3 id="graphs-and-sequences-share-positives-and-losses" class="scroll-mt-8 group">
   Graphs and Sequences Share Positives and Losses
   
@@ -380,50 +412,117 @@ But it hit me now, having worked on graph and sequence models back and forth, th
     </a>
   
 </h3>
-<p>Fine, one log can be drawn two ways. Surely the two kinds of model learn different things from it? Barely.</p>
-<p><strong>The pairs.</strong> A graph model pulls together the two ends of an edge. A sequence model pulls together a state and the item that comes next.</p>
+<p>A major commonality is that a graph model and a sequence model share the same positive pairs and loss definitions. As a result, the two are trained to learn nearly the same thing. Here&rsquo;s the claim in full:</p>
+<ul>
+<li>
+<p>Each model gives a score to a user and an item. When a model&rsquo;s loss can&rsquo;t go slower, every score settles at this ratio &mdash; how much more often than <strong>chance</strong> does the user engage with the item.</p>
+</li>
+<li>
+<p>The graph model learns one ratio for each user and item. Take $u$ and $i_1$ in from toy log: $u$ spends 2 of its 4 engagements on $i_1$, while $i_1$ takes up only 2 of all 6 engagements (the chance), so $u$ engages with $i_1$ $\frac{2/4}{2/6} = 1.5$ times as often as chance.</p>
+</li>
+<li>
+<p>The sequence model learns one for each user state &mdash; how much more often than <strong>chance</strong> does the user engage with the item at the time. On days when when $i_1$ is the next item, the ratio is $i_1$ $\frac{1}{1/3} = 3$ (a sure thing, over a one-in-three chance, because there are 3 items), and 0 on days when $i_1$ isn&rsquo;t the next item.</p>
+</li>
+<li>
+<p>We can see that the graph model&rsquo;s ratio is the average of the sequence model&rsquo;s: $(3 + 0 + 0 + 3) / 4 = 1.5$. As an equation: $$\frac{p(i \mid u)}{q(i)} = \sum_t p(t \mid u) \cdot \frac{p(i \mid u, t)}{q(i)}$$</p>
+<ul>
+<li>$p(i \mid u)$ is the fraction of $u$&rsquo;s engagements that fall on $i$</li>
+<li>$q(i)$ is how often $i$ turns up by chance among all items</li>
+<li>$p(i \mid u, t)$ is how likely $u$ is to engage with $i$ at moment $t$</li>
+<li>$p(t \mid u)$ is the weight of that moment in $u$&rsquo;s timeline.</li>
+</ul>
+</li>
+</ul>
+<p>So, <strong>the graph model&rsquo;s target is the sequence model&rsquo;s target, averaged over time</strong>. Whatever doesn&rsquo;t change from moment to moment, both models must learn, so they can&rsquo;t help but overlap. Proof in 4 steps.</p>
+<p><strong>Step 1: shared positives.</strong> Every row of the log is a positive pair for each model. Both put engaged item on one side. On the other, the graph model puts the user, and the sequence model puts the user&rsquo;s state before the engagement (everything that user has done so far).</p>
 <table>
   <thead>
       <tr>
-          <th>Graph: a user and an item</th>
-          <th>Sequence: a state and the next item</th>
+          <th>Day</th>
+          <th>Engagement</th>
+          <th>Graph pair</th>
+          <th>Sequence pair</th>
       </tr>
   </thead>
   <tbody>
       <tr>
+          <td>1</td>
+          <td>$u$ engages $i_1$</td>
+          <td>$(u, i_1)$</td>
+          <td>$((u, 0), i_1)$</td>
+      </tr>
+      <tr>
+          <td>2</td>
+          <td>$u$ engages $i_2$</td>
           <td>$(u, i_2)$</td>
           <td>$((u, 1), i_2)$</td>
       </tr>
       <tr>
+          <td>2</td>
+          <td>$v$ engages $i_2$</td>
+          <td>$(v, i_2)$</td>
+          <td>$((v, 1), i_2)$</td>
+      </tr>
+      <tr>
+          <td>3</td>
+          <td>$u$ engages $i_3$</td>
           <td>$(u, i_3)$</td>
           <td>$((u, 2), i_3)$</td>
       </tr>
       <tr>
-          <td>$(u, i_1)$</td>
-          <td>$((u, 3), i_1)$</td>
-      </tr>
-      <tr>
+          <td>3</td>
+          <td>$v$ engages $i_3$</td>
           <td>$(v, i_3)$</td>
           <td>$((v, 2), i_3)$</td>
       </tr>
       <tr>
-          <td>$(v, i_2)$</td>
-          <td>None: $v$ has no past yet</td>
+          <td>4</td>
+          <td>$u$ engages $i_1$</td>
+          <td>$(u, i_1)$ again</td>
+          <td>$((u, 3), i_1)$</td>
       </tr>
   </tbody>
 </table>
-<p>Erase the day and the right column is the left one. Both models play the game in Lilian Weng&rsquo;s <a href="https://lilianweng.github.io/posts/2019-11-10-self-supervised/">post</a> on self-supervised learning: hide a piece of the data and predict it from the rest. They only disagree on what &ldquo;the rest&rdquo; is. The graph model hides one edge and may look at all the others, past or future. The sequence model hides one edge and everything after it. So &ldquo;similar&rdquo; comes out a little different: to the graph, two users are alike if they engaged with the same items; to the sequence, if their histories lead to the same next item.</p>
-<p><strong>The loss.</strong> Both then score the true item against sampled ones. In its most common form:</p>
-<p>$$\mathcal{L} = -\log \frac{\exp s(c, i)}{\sum_j \exp s(c, j)}$$</p>
-<p>Here $c$ is the context &mdash; $u$ for the graph, $(u, t)$ for the sequence &mdash; and $j$ runs over $i$ and the negatives. The best score this loss can reach is the density ratio of <a href="https://arxiv.org/abs/1807.03748">van den Oord et al. (2018)</a>, written here for any negative sampler $q$:</p>
-<p>$$s^\star(c, i) = \log \frac{p(i \mid c)}{q(i)} + \text{const}$$</p>
-<p>That is, how much more often $i$ goes with $c$ than chance would have it, where &ldquo;chance&rdquo; is whatever the negatives are drawn from (see my <a href="/posts/negative_sampling/" class="backlink">post</a>
+<p>A state is written as a pair: who and when. $(u, 2)$ is user $u$ as of day 2, and it stands for everything $u$ has done by then: $i_1 \rightarrow i_2$. For an engagement on day $t$, the sequence pair uses the state from the day before, $(u, t - 1)$, so the model never sees the answer. $(u, 0)$ and $(v, 1)$ are empty states: users haven&rsquo;t done anything yet. With no history to read, a sequence model can only predict a first engagement from whatever else it knows about the user, and many models skip it. Without the day, graph and sequence pairs are the same.</p>
+<p>Both models play the game from Lilian Weng&rsquo;s <a href="https://lilianweng.github.io/posts/2019-11-10-self-supervised/">post</a>: we hide a subset of information and predict it using the request &mdash; in other words, we &ldquo;let the data supervise itself.&rdquo; Here, we hide which item was engaged and ask the model to pick it out of a list of candidates. The hidden item is the positive. The models only differ in what &ldquo;the rest&rdquo; is: the graph model may look at every other engagement in the log, earlier or later; the sequence model, only at what the same user did before.</p>
+<p><strong>Step 2: shared loss.</strong> To play the guessing game, we hide the positive item $i$ amongst $K$ negatives, drawn at random from some distribution $q$. We give some clues to the model, or <em>context</em> $c$. For the graph model, $c$ is the user $u$ and for the sequence model, the state $(u, t)$. The model gives each candidate $j$ a score $s(c, j)$, usually a dot product of two embeddings, and is rewarded for scoring the positive highest:</p>
+<p>$$\mathcal{L} = -\log \frac{\exp s(c, i)}{\sum_{j \in \mathcal{C}} \exp s(c, j)}$$</p>
+<p>So the model is graded on a multiple-choice question with $(K + 1)$ options and one right answer and the score is given by the InfoNCE loss (<a href="https://arxiv.org/abs/1807.03748">van den Oord et al., 2018</a>) in contrastive learning, or &ldquo;sampled softmax.&rdquo; And $q$ is where the wrong options come from: uniform if we draw them from the catalog at random, popularity if we reuse the other positives in the batch (see my <a href="/posts/negative_sampling/" class="backlink">post</a>
   
-   on negative sampling). In the toy log, $u$ spends 2 of its 4 events on $i_1$, while $i_1$ takes 2 of all 6. With negatives drawn by popularity, as in-batch negatives are, the target for $(u, i_1)$ is $\log \frac{2/4}{2/6} = \log 1.5$: popularity is divided out of the score, and a logQ correction puts it back. <a href="https://proceedings.neurips.cc/paper/2014/hash/b78666971ceae55a8e87efb7cbfd9ad4-Abstract.html">Levy and Goldberg (2014)</a> found the same ratio hiding inside word2vec, and Weng&rsquo;s <a href="https://lilianweng.github.io/posts/2021-05-31-contrastive/">tour</a> of contrastive learning maps the rest of the family.</p>
-<p>The two readings chase this ratio at two resolutions:</p>
+   on negative sampling).</p>
+<p><strong>Step 3: what the loss wants.</strong> Which scores make this loss as small as it can get? Suppose we knew the truth: $p(j \mid c)$, how likely $c$ is to really engage with $j$, and $q(j)$, how likely $j$ is to be drawn as a negative. Then the chance that candidate $j$ is the real one would be</p>
+<p>$$\frac{p(j \mid c) / q(j)}{\sum_{k \in \mathcal{C}} p(k \mid c) / q(k)}$$</p>
+<p>which grows the more $j$ tends to go with $c$, and shrinks the more $j$ tends to turn up as a negative. This has the same shape as the fraction inside the loss, with $\exp s(c, j)$ sitting where $p(j \mid c) / q(j)$ sits. The loss is smallest when the model&rsquo;s guess matches the true chance, which pins down the score of every item $j$, positive or not:</p>
+<p>$$s^\star(c, j) = \log \frac{p(j \mid c)}{q(j)} + \text{const}$$</p>
+<p>The sum is gone because this is no longer the loss, but the value the loss pushes each single score toward. The constant is shared by all items under one context, so it never changes a ranking. In words, the best score is how much more often $j$ goes with $c$ than chance would have it, where &ldquo;chance&rdquo; is the negative distribution $q$.</p>
+<p>For $(u, i_1)$ with in-batch negatives, $p = 2/4$ and $q = 2/6$, so the graph model&rsquo;s best score is $\log 1.5$: the log of the ratio we opened with. With $q$ as popularity, this ratio is the pointwise mutual information that <a href="https://proceedings.neurips.cc/paper/2014/hash/b78666971ceae55a8e87efb7cbfd9ad4-Abstract.html">Levy and Goldberg (2014)</a> found inside word2vec, and Weng&rsquo;s <a href="https://lilianweng.github.io/posts/2021-05-31-contrastive/">tour</a> of contrastive learning covers the rest of the family.</p>
+<p><strong>Step 4: the two targets, side by side.</strong> With the same loss and the same negatives, the two models&rsquo; best scores differ in the context $c$:</p>
+<table>
+  <thead>
+      <tr>
+          <th></th>
+          <th>Context $c$</th>
+          <th>Best score, up to a constant</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Graph model</td>
+          <td>$u$</td>
+          <td>$\log \frac{p(i \mid u)}{q(i)}$</td>
+      </tr>
+      <tr>
+          <td>Sequence model</td>
+          <td>$(u, t)$</td>
+          <td>$\log \frac{p(i \mid u, t)}{q(i)}$</td>
+      </tr>
+  </tbody>
+</table>
+<p>The graph model asks how often $u$ engages with $i$ over its whole log; the sequence model, how often right after state $(u, t)$. The two are tied by the law of total probability: to count how often $u$ engages with $i$ overall, add up how often it happens at each of $u$&rsquo;s moments, weighted by the share of $u$&rsquo;s engagements that fall there.</p>
 <p>$$p(i \mid u) = \sum_t p(t \mid u) \cdot p(i \mid u, t)$$</p>
-<p>The left side is the graph model&rsquo;s numerator. The right side is the sequence model&rsquo;s, averaged over the moments of $u$&rsquo;s timeline. <strong>If what a user does next doesn&rsquo;t depend on when you ask, the two models are fitting the same numbers.</strong></p>
-<p>One more result makes the title literal. <a href="https://arxiv.org/abs/2106.04156">HaoChen et al. (2021)</a> start from contrastive learning on images, with no graph in sight, draw the positive pairs as the edges of a graph, and prove that their contrastive loss is a spectral decomposition of that graph. The graph was always there. A &ldquo;graph model&rdquo; is just one where somebody drew it.</p>
+<p>Divide both sides by $q(i)$, and we arrive at the equation we began with. On the toy log, it is $u$&rsquo;s 4 moments weigh $1/4$ each, and the sequence model&rsquo;s ratio for $i_1$ is $\frac{1}{1/3} = 3$ when $i_1$ comes next and 0 otherwise.</p>
+<p>So the overlap is forced by the math. If what a user does next doesn&rsquo;t depend on when we ask, then every term in the average is the same, and the two models are fitting the same numbers. <span style="background-color: #FFC31B">So whatever is stable about a user&rsquo;s taste, both are trained to learn.</span> They can only differ on what moves from moment to moment, which the sequence model keeps and the graph model averages away.</p>
+<p>In a more general sense, <a href="https://arxiv.org/abs/2106.04156">HaoChen et al. (2021)</a> study contrastive learning on images, with no graph in sight: a positive pair is two augmented views of the same image. They treat every view as a node, connect two views by how likely they are to come from the same image, and prove that their contrastive loss performs a spectral decomposition of this graph. Nobody has deliberately built a graph, but the graph was always there, implied by the positive pairs. A &ldquo;graph model&rdquo; is just one where somebody drew it.</p>
 <h3 id="so-how-can-one-learn-what-the-other-cant" class="scroll-mt-8 group">
   So, How Can One Learn What the Other Can&rsquo;t?
   
