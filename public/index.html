@@ -28,7 +28,7 @@ no pong intended 🏓 click/tap to begin • ⏸️ pause: space or button • �
   <meta itemprop="name" content="Probably Approximately Correct">
   <meta itemprop="description" content="An ML engineer’s musings on machine learning and life…
 no pong intended 🏓 click/tap to begin • ⏸️ pause: space or button • 🔄 restart: R or button start pause restart will 0 : 0 vecna click/tap start">
-  <meta itemprop="datePublished" content="2026-12-14T00:00:00+00:00">
+  <meta itemprop="datePublished" content="2026-12-15T00:00:00+00:00">
   <meta itemprop="wordCount" content="38">
 
   <meta name="twitter:card" content="summary">
@@ -518,16 +518,17 @@ document.addEventListener("DOMContentLoaded", function () {
                 class="underline decoration-slate-300 decoration-2 underline-offset-4 hover:decoration-inherit"
                 >Primitives of Representation: A Sequence is a Graph In Disguise</a
               >
-            </h3><time class="text-sm italic leading-5 opacity-80" datetime="2026-12-14T00:00:00&#43;00:00"
-              >December 14, 2026</time
+            </h3><time class="text-sm italic leading-5 opacity-80" datetime="2026-12-15T00:00:00&#43;00:00"
+              >December 15, 2026</time
             >
           </header>
 
-          <div class="text-sm"><p>I keep a graph to track my posts and find that it all comes back to representation learning. The theme is quite fitting, for now I am a representation learning engineer at Meta Ranking AI.</p>
+          <div class="text-sm"><p>I use a graph to track my blogposts and find that it all comes back to representation learning. The theme is quite fitting, for now I am an ML engineer in a representation learning org at Meta Ranking AI.</p>
 <figure><img src="https://www.dropbox.com/scl/fi/mdnfg1bly5qb4bjq5d2lv/Screenshot-2026-12-13-at-10.45.19-AM.png?rlkey=r6dfzkmmgc570ddiq2vnke7rc&amp;st=ba7qaxex&amp;raw=1" width="1800">
 </figure>
 
-<p>In life, you get to know someone by looking at the people around them (a social graph) or the things they&rsquo;ve done over time (an action sequence). At most companies, graph learning, sequence learning, and other kinds of representation learning each have their own turf and often contend with each other &mdash; just as in a classic ML textbook like <a href="https://probml.github.io/pml-book/book1.html">Murphy (2022)</a>, where each gets its own chapter, hundreds of pages apart. But deep down, <strong>all representation models are connected</strong>.</p></div>
+<p>I recently enjoyed reading my colleague&rsquo;s <a href="https://renee-jia.github.io/research-blog/">blog</a>, where she said all sequence models aim to &ldquo;know someone a bit better.&rdquo; I guess so does every representation model, including the human mind. In life, you get to know someone by looking at the people around them (a social graph) or the things they&rsquo;ve done over time (an action sequence). At most companies, different kinds of representation learning each have their own turf &mdash; just as in a classic ML textbook like <a href="https://probml.github.io/pml-book/book2.html">Murphy (2023)</a>, where each method gets its own chapter, hundreds of pages apart.</p>
+<p>But it hit me now, having worked on graph and sequence models back and forth, that <em>a sequence is a graph in disguise</em>: nodes user states over time and engaged items; edges connect someone&rsquo;s past and future and from each state to items engaged in it. Perhaps representation learning models can all be described with a few primitives and one model can morph into another by changing one primitive at a time.</p></div>
         </article>
       </li>
       <li class="mb-6">

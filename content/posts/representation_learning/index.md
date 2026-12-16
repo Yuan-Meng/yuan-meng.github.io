@@ -1,26 +1,31 @@
 ---
 title: "Primitives of Representation: A Sequence is a Graph In Disguise"
-date: 2026-12-14
+date: 2026-12-15
 math: true
 categories: ["recommender systems", "representation learning"]
 toc: true
 ---
 
-I keep a graph to track my posts and find that it all comes back to representation learning. The theme is quite fitting, for now I am a representation learning engineer at Meta Ranking AI.
+I use a graph to track my blogposts and find that it all comes back to representation learning. The theme is quite fitting, for now I am an ML engineer in a representation learning org at Meta Ranking AI.
 
 {{< figure src="https://www.dropbox.com/scl/fi/mdnfg1bly5qb4bjq5d2lv/Screenshot-2026-12-13-at-10.45.19-AM.png?rlkey=r6dfzkmmgc570ddiq2vnke7rc&st=ba7qaxex&raw=1" width="1800">}}
 
-In life, you get to know someone by looking at the people around them (a social graph) or the things they've done over time (an action sequence). At most companies, graph learning, sequence learning, and other kinds of representation learning each have their own turf and often contend with each other --- just as in a classic ML textbook like [Murphy (2022)](https://probml.github.io/pml-book/book1.html), where each gets its own chapter, hundreds of pages apart. But deep down, **all representation models are connected**.
+I recently enjoyed reading my colleague's [blog](https://renee-jia.github.io/research-blog/), where she said all sequence models aim to "know someone a bit better." I guess so does every representation model, including the human mind. In life, you get to know someone by looking at the people around them (a social graph) or the things they've done over time (an action sequence). At most companies, different kinds of representation learning each have their own turf --- just as in a classic ML textbook like [Murphy (2023)](https://probml.github.io/pml-book/book2.html), where each method gets its own chapter, hundreds of pages apart. 
+
+But it hit me now, having worked on graph and sequence models back and forth, that *a sequence is a graph in disguise*: nodes user states over time and engaged items; edges connect someone's past and future and from each state to items engaged in it. Perhaps representation learning models can all be described with a few primitives and one model can morph into another by changing one primitive at a time. 
 
 <!--more-->
 
-Having worked on both graph and sequence models, it only hit me now that a sequence is a graph in disguise: nodes are items and each user state $(u, t)$ over time; edges connect past and future states and each state to items engaged at that moment. Not just these two --- all representation learning models can be described with a few primitives.
+{{< figure src="https://www.dropbox.com/scl/fi/blxu5510is8j6b9xhuci9/Screenshot-2026-12-15-at-6.32.40-PM.png?rlkey=g0pnq733fpqyzz0mjlcu2ktec&st=n4usu8u7&raw=1" width="1800">}}
 
-One model morphs into another by changing one primitive at a time. I've been trying to be "productive" for so long --- this post is my theoretical indulgence. Perhaps the theory might also sheds light on where representation models must overlap and where they can't. Let's run with a toy engagement log and see how far it goes.
 
-# One Engagement Log, Three Readings
+I've been trying to be "productive" for so long --- this post is my theoretical indulgence. The theory also sheds light on where representation models must overlap and where they can't. 
 
-In this toy engagement log below, we have two users engaging with three items from two brands in a span of four days:
+# A Sequence is a Graph In Disguise
+
+## Sequence $\leftrightarrow$ Dynamic Graph $\rightarrow$ Static Graph
+
+Below is a toy engagement log showing users $u$ and $v$' activities on 3 items from 2 brands over 4 days. Each row is an an impression:
 
 | Day | User | Item | Brand |
 |---|---|---|---|
@@ -31,28 +36,36 @@ In this toy engagement log below, we have two users engaging with three items fr
 | 3 | $v$ | $i_3$ | $B$ |
 | 4 | $u$ | $i_1$ | $A$ |
 
-We can read the six impression rows as two user sequences or a graph connecting all users and items, with or without the time dimension.
+There are 3 ways to organize and read these engagements:
+1. **A sequence per user.** Each user's engagement log is organized into its own timeline: $u$ engaged with $i_1 \to i_2 \to i_3 \to i_1$, and $v$ with $i_2 \to i_3$. One user has no visibility of into what others do.
+2. **A graph that keeps time.** We organize the engagement log into a dynamic graph and let the nodes be engaged items and each user in a given state, $(u, t_i)$ and $(v, t_j)$. Edges connect each user's past to future, and from each state to items engaged in that moment. If we follow a user's edges, we reconstruct the sequence. Users are connected via shared same items or paths.
+3. **A graph that drops time.** If we don't care about time, we can let the nodes be users and engaged items, and see engagements from the same user to the same item over time as the same edge. Edge weights denote engagement counts. We can add metadata to enrich the static graph, such as from an item to its brand.
 
 {{< figure src="sequence_is_a_graph.png" caption="One engagement log, three readings. A history runs along one user's chain of states; shared items bridge the chains." width="1800">}}
 
-1. **A sequence per user.** Sort each user's rows by day. $u$ engaged with $i_1 \to i_2 \to i_3 \to i_1$, and $v$ with $i_2 \to i_3$. A sequence model reads how each user's engagements unfold in time.
-2. **A graph that keeps time.** Assign each user one node per *moment* --- in other words, a *state* $(u, t)$. We can draw a *then* edge from each state to the same user's next state, and an *engaged* edge from each state to its item. Nothing is lost: follow the *then* edges, read the item at each stop, and the sequences come back.
-3. **A graph that drops time.** We can merge states of each user into one node. The *then* edges vanish, the two visits to $i_1$ become one edge, and what's left is the user–item graph that most graph models train on. And a graph, unlike a timeline, has room for facts that were never events, like the brand behind an item.
+This is not a new idea. In fact, many classic papers view graphs and sequences through the lens of one another. The earliest of them, [DeepWalk](https://arxiv.org/abs/1403.6652) (2014), says so in its conclusion: "In our view, language modeling is actually sampling from an unobservable language graph." 
 
-So a sequence is a graph unrolled in time, and a graph is everyone's sequences with time collapsed. Each trip has its conditions:
+DeepWalk itself goes in the other direction. It has a graph and no timestamps, so it makes sequences up: from every node, it starts random walks, each step moving to a neighbor picked uniformly at random, and feeds the walks to word2vec as sentences. Nodes that keep landing in the same window end up with similar vectors.
 
-| Turn | Into | The catch |
-|---|---|---|
-| A sequence | A graph that keeps time | None |
-| A graph that keeps time | A sequence | None: follow the *then* edges, or sort the edges by time |
-| A graph that keeps time | A graph that drops time | Order, gaps, and return visits are gone for good |
-| A graph that drops time | A sequence | Impossible: the order is gone, and all you can do is sample walks |
+{{< figure src="deepwalk_toy.png" caption="DeepWalk on the toy log: one random walk, read as a sentence." width="1800">}}
 
-These are not new ideas. Many iconic papers view graphs and sequences through the lends of one another. Move the timestamps from the nodes onto the edges, and reading 2 is the temporal graph that [TGAT](https://arxiv.org/abs/2002.07962) attends over. [TGN](https://arxiv.org/abs/2006.10637) goes further and gives every node a memory, updated at each of its events --- a sequence model per node, under another name. And even with timestamps are gone, people can still construct sequences from random walks on a graph: [DeepWalk](https://arxiv.org/abs/1403.6652) samples random walks on the graph and feeds them to word2vec as sentences. Alibaba's [EGES](https://arxiv.org/abs/1803.02349) goes all the way around: sessions become an item graph, and walks on that graph become new sequences.
+Alibaba's [EGES](https://arxiv.org/abs/1803.02349) (2018) goes all the way around, starting from real sequences. It cuts each user's clicks into one-hour sessions, draws a directed edge between two items clicked back to back, and weighs the edge by how often that happens across all users. Walks on this item graph, which follow heavier edges more often, then become new sequences for word2vec. Time is used once, to draw the edges, and then let go. Why the detour? Because a graph can see all users' sessions, so a walk can chain moves that no single user ever made.
 
-But a walk is not a history. A walk goes $u \to i_2 \to v \to i_3$: it hops *across* users through the items they share. A history runs *along* the same user's chain. "Along and across" --- hold on to that picture.
+{{< figure src="eges_toy.png" caption="EGES on the toy log, with each user's whole history drawn as one session." width="1800">}}
 
-# Graph and Sequence Share (Positive) Pairs and Losses
+But a walk is not a history. A walk like $i_3 \to v \to i_2 \to u \to i_1$ hops *across* users through shared items, in an order nobody lived through. A history runs *along* one user's chain, in the order it happened.
+
+To keep the event order, the temporal graph attention network (TGAT; [Xu et al., 2020](https://arxiv.org/abs/2002.07962)) leaves time information on the edges. It computes the embedding of a node at a given time, $(u, t)$, by attending only to the neighbors $u$ interacted with before $t$. An edge that occurred at time $t_i$ carries a learned encoding $\Phi(t - t_i)$ representing how long ago it happened, helping the trained model to weigh recent edges more.
+
+{{< figure src="tgat_toy.png" caption="TGAT on the toy log: embedding a user on day 4 from its past edges." width="1800">}}
+
+[TGN](https://arxiv.org/abs/2006.10637) (2020) gives each node a *memory*, a vector that summarizes all events so far, like an RNN's hidden state summarizing the words it has read. Each event updates the memory of the nodes involved. When $u$ engages with $i_2$, a GRU updates $u$'s memory with $i_2$'s memory, the time since $u$'s previous event, and the event features. $i_2$'s memory is updated the same way, with $u$'s. To embed $(u, t)$, TGN starts from $u$'s memory and blends in the memories of recently engaged nodes by $u$, using TGAT's attention, which keeps the embedding fresh even when $u$ itself has been quiet. The memory runs *along* each node's own events --- a sequence model per node --- and attention reaches *across* to its neighbors. Taking either away regresses the model.
+
+{{< figure src="tgn_toy.png" caption="TGN on the toy log: memory along, attention across." width="1800">}}
+
+*Along and across* --- hold on to that picture. In the end, this is what still separates a graph model from a sequence model after superficial gaps are bridged, and tells us what each can borrow from the other.
+
+## Graphs and Sequences Share Positives and Losses
 
 Fine, one log can be drawn two ways. Surely the two kinds of model learn different things from it? Barely.
 
@@ -86,7 +99,7 @@ The left side is the graph model's numerator. The right side is the sequence mod
 
 One more result makes the title literal. [HaoChen et al. (2021)](https://arxiv.org/abs/2106.04156) start from contrastive learning on images, with no graph in sight, draw the positive pairs as the edges of a graph, and prove that their contrastive loss is a spectral decomposition of that graph. The graph was always there. A "graph model" is just one where somebody drew it.
 
-# What's Left to Differ?
+## So, How Can One Learn What the Other Can't?
 
 Same pairs, same loss. What's left is how the context $c$ gets its vector, and there the choices fall like dominoes.
 
@@ -146,9 +159,9 @@ At $\tau = 0.2$, attention puts weights of 0.52, 0.46, and 0.02 on the three ite
 
 For readers who want the theorem instead of the toy: [I-Con](https://arxiv.org/abs/2504.16929) shows that over 23 objectives --- k-means, t-SNE, contrastive learning, and cross-entropy classification among them --- minimize a single KL divergence between two distributions over each point's neighbors, one from the data and one from the model. [Bronstein et al. (2021)](https://arxiv.org/abs/2104.13478) derive CNNs, RNNs, GNNs, and Transformers from one blueprint. And Murphy's own last chapter, on graph embeddings, is already organized around an encoder, a decoder, and a similarity to reconstruct (§23.2).
 
-# So What?
+# So What Does It Mean for Representation Learning?
 
-## Where Models Must Overlap
+## See Where Models Must Overlap
 
 Wherever they share *pull* and *push*. Two models that pull the same pairs against the same notion of chance are after the same table of ratios, whatever their encoders look like. The textbook has clean cases: a linear autoencoder ends up at the same subspace as PCA (§20.3); word2vec and GloVe give similar results, and both come out of factorizing PMI counts (§20.5).
 
@@ -156,7 +169,7 @@ For graphs and sequences, the shared part is everything about a user that doesn'
 
 So before stacking a graph embedding on a sequence model, or either one on a ranker trained on the same labels, expect a lot of it to be redundant. The gain can only come from what one sees and the other can't.
 
-## What Only One Model Can See
+## know What Only One Model Can See
 
 Whatever its encoder is fed and the other's isn't. For our two, that comes down to along and across.
 
@@ -168,7 +181,7 @@ Whatever its encoder is fed and the other's isn't. For our two, that comes down 
 
 **And some of it is *store*, not graph or sequence.** A stored row is a cheap lookup, but a new user or item has none until the next training. A computed state costs a model call, but it exists after a user's first few events. A graph model can be either: TwHIN stores, GraphSAGE computes.
 
-## How to Borrow from One Other
+## Rethink How to Borrow from One Other
 
 Flip one primitive toward the other model and leave the rest alone.
 
