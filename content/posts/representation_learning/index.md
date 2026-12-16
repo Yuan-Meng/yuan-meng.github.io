@@ -10,9 +10,9 @@ I use a graph to track my blogposts and find that it all comes back to represent
 
 {{< figure src="https://www.dropbox.com/scl/fi/mdnfg1bly5qb4bjq5d2lv/Screenshot-2026-12-13-at-10.45.19-AM.png?rlkey=r6dfzkmmgc570ddiq2vnke7rc&st=ba7qaxex&raw=1" width="1800">}}
 
-I recently enjoyed reading my colleague's [blog](https://renee-jia.github.io/research-blog/), in which she said all sequence models aim to "know someone a bit better." Doesn't every representation model, including the human mind? In life, you get to know someone by looking at the people around them (a social graph) and the things they've done over time (an action sequence). 
+I recently enjoyed reading my colleague's [blog](https://renee-jia.github.io/research-blog/), in which she said all sequence models aim to "know someone a bit better." Well, doesn't every representation model, including the human mind? In life, you get to know someone by looking at the people around them (a social graph) and the things they've done over time (an action sequence). 
 
-At most companies, each representation learning model has its own turf (a team or an org with a dedicated scope) --- like in a classic ML textbook like [Murphy (2023)](https://probml.github.io/pml-book/book2.html), each one gets its own chapter, hundreds of pages apart. But it hit me now, having worked on graph and sequence models back and forth, that *a sequence is a graph in disguise*. Nodes are user states over time and engaged items; edges connect one's past and future and from each state to items engaged in it.
+At most companies, each representation learning method has its own turf (a team or an org with a dedicated scope) --- like in a classic ML textbook like [Murphy (2023)](https://probml.github.io/pml-book/book2.html), each one gets its own chapter, hundreds of pages apart. But it hit me now, having worked on graph and sequence models back and forth, that *a sequence is a graph in disguise*. Nodes are user states over time and engaged items; edges connect one's past and future and from each state to items engaged in it.
 
 
 {{< figure src="https://www.dropbox.com/scl/fi/blxu5510is8j6b9xhuci9/Screenshot-2026-12-15-at-6.32.40-PM.png?rlkey=g0pnq733fpqyzz0mjlcu2ktec&st=n4usu8u7&raw=1" width="1800">}}
@@ -68,9 +68,9 @@ To keep the event order, the temporal graph attention network (TGAT; [Xu et al.,
 
 *Along and across* --- at the end of the day, this is what still separates a graph model from a sequence model after superficial commonalities are stripped, and tells us what each can borrow from the other.
 
-## Graphs and Sequences Share Positives and Losses
+## Shared Positive Pairs and Losses
 
-A graph model and a sequence model share the same positive pairs and the same loss. In fact, *both are trained to fit the same number*. For a user and an item, that number is the log of how much more often than chance the user engages with the said item. For $u$ and $i_1$ in our toy log, it is $\log \frac{2/4}{2/6} = \log 1.5$ --- $u$ spends 2 of their 4 engagements on $i_1$, an item that only takes up 2 of all 6 engagements. The graph model fits this ratio directly. The sequence model fits it moment by moment, and its ratios average to the same 1.5. Proof in 4 steps.
+A graph model and a sequence model share the same positive pairs and the same loss. In fact, *both are trained to fit the same number*. That number, for a user and an item, is the log of how much more often than chance the user engages with the item. For $u$ and $i_1$ in our toy log, it is $\log \frac{2/4}{2/6} = \log 1.5$ --- $u$ spends 2 of their 4 engagements on $i_1$, an item that only takes up 2 of all 6 engagements. The graph model fits this ratio directly. The sequence model fits it moment by moment, and its ratios average to the same 1.5. Proof in 4 steps.
 
 **Step 1: shared positives.** Every row of the log is a positive pair for each model. Both put the engaged item on one side. On the other, the graph model puts the user, and the sequence model puts the user's state before the engagement (everything that user has done so far).
 
@@ -150,10 +150,10 @@ The left side is the graph model's ratio. Each fraction on the right is the sequ
 
 So the overlap is forced by the math. If what a user does next doesn't depend on when we ask, the two models are fitting the same numbers. <span style="background-color: #FFC31B">Whatever is stable about a user's taste, both are trained to learn.</span> They can only differ on what moves from moment to moment, which the sequence model keeps and the graph model averages away.
 
-No step above called for a graph: a recipe for positive pairs already *is* a graph and it says which things get paired, and how often. [HaoChen et al. (2021)](https://arxiv.org/abs/2106.04156) demonstrates this in contrastive learning on images, where no one draws a graph. There, a positive pair is two random views of the *same* photo (a crop here, a color shift there). The authors define a graph straight from this recipe: every possible view is a node, and the edge weight is how often the views are drawn as a positive pair. With a node for every view of every photo, the graph exists only on paper.
+<!-- No step above called for a graph: a recipe for positive pairs already *is* a graph and it says which things get paired, and how often. [HaoChen et al. (2021)](https://arxiv.org/abs/2106.04156) demonstrates this in contrastive learning on images, where no one draws a graph. There, a positive pair is two random views of the *same* photo (a crop here, a color shift there). The authors define a graph straight from this recipe: every possible view is a node, and the edge weight is how often the views are drawn as a positive pair. With a node for every view of every photo, the graph exists only on paper.
 
 On paper, it explains a puzzle: no one tells the model that two different photos of French bulldogs belong together, yet its embeddings separate bulldogs from cats. Similar photos produce look-alike views, so one bulldog links to another via a chain of views, while bulldogs and cats barely share views. Classes are tightly knit clusters of the graph. Spectral clustering finds such clusters by factorizing the adjacency matrix, the table of all edge weights: give every node a vector, so that the dot product of two vectors matches the weight of the edge between them. The authors expand this objective and arrive at a contrastive loss, similar to that in Step 2: raise the dot product for positive pairs, and shrink it toward zero for random pairs. Because drawing a positive pair *is* sampling an edge, mini-batches are enough to train it, with a network computing each view's vector in place of a table too large to store. They then prove that a linear classifier on these embeddings separates the classes, as long as views of different classes rarely coincide. So the loss does graph math on a graph that only its pairs describe. The same reading applies to sequence models, whose pairs join each state to its next item. A "graph model" is just one where somebody drew the graph from the beginning.
-
+ -->
 ## How Can One Learn What the Other Can't?
 
 What's left to differ between graph and sequence models is how the context $c$ gets its vector, and there the choices fall like dominoes.
@@ -180,7 +180,9 @@ So the two families differ in *whose* vectors get blended into a user (everythin
 
 There is no row where the graph model ends and the sequence model begins.
 
-# The Full Suite of Representation Primitives
+# A General View of Representation Learning
+
+## Six Representation Primitives
 
 Count what the comparison took: which pairs to *pull* together, what to *push* them away from, where to *store* a vector, whose vectors to *average*, and whether to keep *order*. Five primitives, and nothing about them is specific to graphs or sequences. So I went back to the textbook with the list in hand, and came back with a sixth: how to *compare* two vectors. My two models never disagreed on it, so it never came up.
 
@@ -214,8 +216,6 @@ At $\tau = 0.2$, attention puts weights of 0.52, 0.46, and 0.02 on the three ite
 
 For readers who want the theorem instead of the toy: [I-Con](https://arxiv.org/abs/2504.16929) shows that over 23 objectives --- k-means, t-SNE, contrastive learning, and cross-entropy classification among them --- minimize a single KL divergence between two distributions over each point's neighbors, one from the data and one from the model. [Bronstein et al. (2021)](https://arxiv.org/abs/2104.13478) derive CNNs, RNNs, GNNs, and Transformers from one blueprint. And Murphy's own last chapter, on graph embeddings, is already organized around an encoder, a decoder, and a similarity to reconstruct (§23.2).
 
-# So What Does It Mean for Representation Learning?
-
 ## See Where Models Must Overlap
 
 Wherever they share *pull* and *push*. Two models that pull the same pairs against the same notion of chance are after the same table of ratios, whatever their encoders look like. The textbook has clean cases: a linear autoencoder ends up at the same subspace as PCA (§20.3); word2vec and GloVe give similar results, and both come out of factorizing PMI counts (§20.5).
@@ -224,7 +224,7 @@ For graphs and sequences, the shared part is everything about a user that doesn'
 
 So before stacking a graph embedding on a sequence model, or either one on a ranker trained on the same labels, expect a lot of it to be redundant. The gain can only come from what one sees and the other can't.
 
-## know What Only One Model Can See
+## Know What Only One Model Can See
 
 Whatever its encoder is fed and the other's isn't. For our two, that comes down to along and across.
 
@@ -236,7 +236,7 @@ Whatever its encoder is fed and the other's isn't. For our two, that comes down 
 
 **And some of it is *store*, not graph or sequence.** A stored row is a cheap lookup, but a new user or item has none until the next training. A computed state costs a model call, but it exists after a user's first few events. A graph model can be either: TwHIN stores, GraphSAGE computes.
 
-## Rethink How to Borrow from One Other
+## Borrow Across Methods
 
 Flip one primitive toward the other model and leave the rest alone.
 
@@ -256,11 +256,12 @@ Flip one primitive toward the other model and leave the rest alone.
 
 Which flip is worth making depends on where each model falls short. If the graph wins on items a user reaches only through a shared brand, graph vectors as tokens are the cheap fix. If the sequence wins on tomorrow but not on next week, recency is what the graph is missing. And where neither beats a plain list of the user's recent items, neither needs the other.
 
-# The Company a Vector Keeps
+<!-- # The Company a Vector Keeps
 
 I opened with two ways of knowing someone: the people around them, or the things they've done over time. It's one log. Linguists have had a line for this since Firth: you know a word by the company it keeps. It holds for every vector in this post. A vector is an average of the company it was trained to keep; "graph" or "sequence" only settles who counts as company, and whether we remember the order they came in.
 
 None of this makes the engineering any easier. But the zoo is smaller than its table of contents, and when two models disagree, there are only six places to look. And every so often, two things I learned years apart, from different books, turn out to be one thing wearing two outfits --- kNN and attention, PCA and k-means, a graph and a sequence. That never gets old.
+ -->
 
 # References
 
