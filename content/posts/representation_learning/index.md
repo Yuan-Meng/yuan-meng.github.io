@@ -61,7 +61,7 @@ To keep the event order, the temporal graph attention network (TGAT; [Xu et al.,
 
 {{< figure src="tgat_toy.png" caption="TGAT on the toy log: embedding a user on day 4 from its past edges." width="1800">}}
 
-[TGN](https://arxiv.org/abs/2006.10637) (2020) gives each node a *memory*, a vector that summarizes all its events so far, like an RNN's hidden state. Each event updates the memory of both nodes involved: when $u$ engages with $i_2$, a GRU updates $u$'s memory with $i_2$'s memory, the time since $u$'s previous event, and the event features, and $i_2$'s memory is updated the same way. To embed $(u, t)$, TGN starts from $u$'s memory and blends in the memories of its recent neighbors with TGAT's attention, which keeps the embedding fresh even when $u$ itself has been quiet. Each node's memory runs *along* its own events --- a "sequence model" per node --- and attention reaches *across* to its neighbors. Taking either away regresses the model performance.
+[TGN](https://arxiv.org/abs/2006.10637) (2020) gives each node a *memory*, a vector that summarizes all its events so far, like an RNN's hidden state. Each event updates the memory of both nodes involved: when $u$ engages with $i_2$, a GRU updates $u$'s memory with $i_2$'s memory, the time since $u$'s previous event, and the event features, and $i_2$'s memory is updated the same way w.r.t. $u$. To embed $(u, t)$, TGN starts from $u$'s memory and blends in the memories of its recent neighbors using TGAT-style attention. Even if $u$ itself has been quiet, its embedding still gets updated by current memories of $u$'s neighbors. Each node's memory runs *along* its own events --- a "sequence model" per node --- and its attention reaches *across* to neighbors. Taking either away regresses the model.
 
 {{< figure src="tgn_toy.png" caption="TGN on the toy log: memory along, attention across." width="1800">}}
 
@@ -69,7 +69,7 @@ To keep the event order, the temporal graph attention network (TGAT; [Xu et al.,
 
 ## Shared Positive Pairs and Losses
 
-A graph model and a sequence model share the same positive pairs and the same loss. In fact, *both are trained to fit the same number*. That number, for a user and an item, is the log of how much more often than chance the user engages with the item. For $u$ and $i_1$ in our toy log, it is $\log \frac{2/4}{2/6} = \log 1.5$ --- $u$ spends 2 of their 4 engagements on $i_1$, an item that only takes up 2 of all 6 engagements. The graph model fits this ratio directly. The sequence model fits it moment by moment, and its ratios average to the same 1.5. Proof in 4 steps.
+A graph model and a sequence model share the same positive pairs and the same loss. In fact, *both are trained to fit the same number*. That number, for a user and an item, is the log of how much more often than chance the user engages with the item. For $u$ and $i_1$ in our toy log, it is $\log \frac{2/4}{2/6} = \log 1.5$ --- $u$ spends 2 of their 4 engagements on $i_1$, an item that only takes up 2 of all 6 engagements. The graph model fits this ratio directly. The sequence model fits it moment by moment, and its ratios average to the same 1.5. Let's see proof in 4 steps.
 
 **Step 1: Shared positives.** Every row of the log is a positive pair for each model. Both put the engaged item on one side. On the other, the graph model puts the user, and the sequence model puts the user's state before the engagement (everything that user has done so far).
 
@@ -84,13 +84,13 @@ A graph model and a sequence model share the same positive pairs and the same lo
 
 A state is written as a pair: who and when. $(u, 2)$ is user $u$ as of day 2, and it stands for everything $u$ has done by then: $i_1 \rightarrow i_2$. On day $t$, the sequence pair uses the state from the day before, $(u, t - 1)$. $(u, 0)$ and $(v, 1)$ are empty states: the user hasn't done anything yet. With no history, a sequence model can only predict a first engagement from whatever else it knows about the user, and many models skip it. Without the day, the graph and sequence columns are the same.
 
-Both models play the self-supervised game from Lilian Weng's [post](https://lilianweng.github.io/posts/2019-11-10-self-supervised/): hide a piece of the data and predict it from the rest. Here the hidden piece is the engaged item, the *positive*, and the models only differ in what "the rest" is: the graph model may look at every other engagement in the log, earlier or later; the sequence model, only at what the same user did before.
+Both models play the self-supervised game from Lilian Weng's [post](https://lilianweng.github.io/posts/2019-11-10-self-supervised/): hide a piece of the data and predict it from the rest. The hidden piece is the engaged item, the *positive*, and models differ in what "the rest" is: the graph model looks at every other engagement in the log, earlier or later; the sequence model, only at what the same user did before.
 
-**Step 2: Shared loss.** To play the guessing game, we hide the positive item $i$ amongst $K$ *negatives*, items drawn at random from some distribution $q$. We also give the model a clue, the *context* $c$: the user $u$ for the graph model, the state $(u, t)$ for the sequence model. The model gives each candidate $j$ a score $s(c, j)$, usually a dot product of two embeddings, and is rewarded for scoring the positive highest:
+**Step 2: Shared loss.** To play the guessing game, we hide the positive item $i$ amongst $K$ *negatives*, i.e., $K$ items drawn at random from some distribution $q$. $q$ is where the wrong options come from. It's uniform if we draw negatives from the catalog at random, popularity if we reuse the other positives in the batch (see my {{< backlink "negative_sampling" "post" >}} on negative sampling). We need to give the model a clue, the *context* $c$: the user $u$ for the graph model, the state $(u, t)$ for the sequence model. The model gives each candidate $j$ a score $s(c, j)$, usually a dot product of two embeddings, and is rewarded for scoring the positive highest:
 
 $$\mathcal{L} = -\log \frac{\exp s(c, i)}{\sum_{j \in \mathcal{C}} \exp s(c, j)}$$
 
-Here $\mathcal{C}$ is the list of candidates: the positive plus the $K$ negatives. The model is graded on a multiple-choice question with $K + 1$ options and one right answer. The grade is the InfoNCE loss ([van den Oord et al., 2018](https://arxiv.org/abs/1807.03748)) from contrastive learning, also known as the sampled softmax. And $q$ is where the wrong options come from: uniform if we draw them from the catalog at random, popularity if we reuse the other positives in the batch (see my {{< backlink "negative_sampling" "post" >}} on negative sampling).
+$\mathcal{C}$ is the list of candidates: the positive plus the $K$ negatives. The model is graded on a multiple-choice question with $K + 1$ options and one right answer. The grade is the InfoNCE loss ([van den Oord et al., 2018](https://arxiv.org/abs/1807.03748)) from contrastive learning, a.k.a. the sampled softmax. 
 
 **Step 3: What the loss wants.** Which scores make this loss as small as it can get? Suppose we knew two things about the data:
 
@@ -109,7 +109,7 @@ $$\begin{aligned} \frac{\exp s(c, j)}{\sum_{k \in \mathcal{C}} \exp s(c, k)} &= 
 
 Line 1 sets the model's chance equal to the best guess. Line 2 moves both bottoms to the right --- each sums over the whole list and is the same for every candidate, so the left bottom divided by the right bottom is a constant $A$. Line 3 takes the log on both sides.
 
-So the best score is the log of how many times more often $j$ goes with $c$ than chance, where "chance" is how often $j$ turns up as a negative. The constant $\log A$ shared by every candidate never changes the ranking, so we can take it to be zero. For the context $u$, the best scores are then $\log 1.5 \approx 0.41$ for $i_1$, and $\log 0.75 \approx -0.29$ for $i_2$ and $i_3$. A score above zero means "more often than chance", and below zero, "less often". With $q$ as popularity, this ratio is the pointwise mutual information that [Levy and Goldberg (2014)](https://proceedings.neurips.cc/paper/2014/hash/b78666971ceae55a8e87efb7cbfd9ad4-Abstract.html) found inside word2vec, and Weng's [tour](https://lilianweng.github.io/posts/2021-05-31-contrastive/) of contrastive learning covers the rest of the family.
+So the best score is the log of how much more often than chance does $j$ go with $c$ , where "chance" is how often $j$ turns up as a negative. The constant $\log A$ shared by every candidate never changes the ranking, so we can take it to be zero. For the context $u$, the best scores are then $\log 1.5 \approx 0.41$ for $i_1$, and $\log 0.75 \approx -0.29$ for $i_2$ and $i_3$. A score above zero means "more often than chance", and below zero, "less often". With $q$ as popularity, this ratio is the pointwise mutual information that [Levy and Goldberg (2014)](https://proceedings.neurips.cc/paper/2014/hash/b78666971ceae55a8e87efb7cbfd9ad4-Abstract.html) found inside word2vec, and Weng's [tour](https://lilianweng.github.io/posts/2021-05-31-contrastive/) of contrastive learning covers the rest of the family.
 
 **Step 4: The two targets, side by side.** Step 3 never asked what the context was, so its result holds for both graph and sequence models. The two models' best scores differ only in the context $c$:
 
@@ -189,7 +189,7 @@ To turn this knob, we can give one model some of the other's pairs. A sequence m
 
 Where the negatives are drawn from becomes "chance". Draw them in proportion to popularity, as in-batch negatives do, and item popularity is factored out from the model score. Draw them only from items that were shown but skipped, and a retriever turns into a ranker: it learns to split hairs among loosely relevant items, as opposed to finding them in the whole corpus. At Facebook Search, swapping random negatives for shown-but-skipped ones regresses Recall@K by 55% in absolute terms ([Huang et al., 2020](https://arxiv.org/abs/2006.11632)). So it goes to show while positives are similar, it's really the negatives that make or break or shape a model.
 
-To turn this knob for a sequence model, we can let the graph pick the negatives. Yet another example comes from Pinterest: its graph model, [PinSage](https://arxiv.org/abs/1806.01973), ranks candidates by personalized PageRank and uses near misses as hard negatives --- close in the graph, but not positively engaged.
+To turn this knob for a sequence model, we can let the graph pick the negatives. Another example from Pinterest: its graph model, [PinSage](https://arxiv.org/abs/1806.01973), ranks candidates by personalized PageRank and uses "near misses" close in the graph but not positively engaged as hard negatives.
 
 ## Order: Whether Time Is Kept
 
@@ -204,13 +204,11 @@ To turn this knob for a graph model, we can put time back on the edges. Weight e
 
 ## Store: Where a Vector Comes From
 
-We can store each representation as a row in an embedding table and learn it directly, or we can compute it on the fly, based on some neighbors or features. A user shows up in many rows of the log, so it can have a row of its own. A state shows up once and never again, so it has to be *computed* from things that do come back: the items.
+We can store each representation as a row in an embedding table and learn it directly, or we can compute it on the fly from some neighbors or features. A user $u$ shows up in many rows of the log, so it can have a row of its own. A state $(u, t)$ shows up once and never again, so it has to be *computed* from things that do come back: the items.
 
-The two are closer than they look, because the stored row is a computed average too. Take one gradient step on $u$'s row, for a loss that pulls $u$ toward its items $a$ and away from negatives $n$:
+The two are closer than they look, because a stored row is a blend of other rows, too. Each time a training batch contains $u$, a gradient step adds a little of each engaged item's row to $u$'s row, and takes away a little of each sampled negative's. Over many steps, $u$'s row becomes a blend of the rows of $i_1$, $i_2$, and $i_3$, the items it engaged with. Those rows are themselves blends: $i_2$'s is built from $u$'s and $v$'s. So through $i_2$, $u$'s row picks up a little of $v$, a user it never shares a pair with.
 
-$$u \leftarrow u + \eta \Big( \sum_a w_a a - \sum_n w_n n \Big)$$
-
-The weights, $w_a = 1 - \sigma(u \cdot a)$ and $w_n = \sigma(u \cdot n)$, only say how wrong the model still is. Training a table is neighbor averaging in slow motion. Each step moves information one hop, and the hops add up: $i_2$ and $i_3$ are both pulled toward $u$ and $v$, so they end up side by side, though no edge joins two items. A computed model does the same averaging inside one forward pass. So the two do the same thing at different moments, and the moment is what this knob sets:
+A computed model does the same kind of blending, but every time it is called: a graph network averages a node's neighbors, and attention in a sequence model weighs the items in a history. Training no longer just writes into a user's stored row, but the shared weights in the network and the corresponding item vectors. So the "store" knob decides when a vector is put together, and where the model knowledge is kept:
 
 | | Stored | Computed |
 |---|---|---|
@@ -221,11 +219,11 @@ The weights, $w_a = 1 - \sigma(u \cdot a)$ and $w_n = \sigma(u \cdot n)$, only s
 
 A stored row memorizes, and a computed vector generalizes through weights that everyone shares. Cold start, freshness, and long memory follow from this knob. To turn this knob, we can mix the two forms.
 
-For a node with no stored row yet, a graph model can compute one from its neighbors' rows, [GraphSAGE](https://arxiv.org/abs/1706.02216)-style, or keep a node memory updated at every event, TGN-style. A sequence model can read stored vectors as tokens: in PinnerFormer, every Pin in the sequence enters as its PinSage embedding, so each token carries its neighborhood.
+For a node with no stored row yet, a graph model can compute one from its neighbors' rows, [GraphSAGE](https://arxiv.org/abs/1706.02216)-style, which covers new users and items. Or it can keep a memory on each node updated at every event, TGN-style, so the vector doesn't wait for the next training. A sequence model can read stored vectors as tokens: in PinnerFormer, every Pin in the sequence enters as its PinSage embedding, so each token carries what the graph learned about its neighborhood.
 
 ## Average: Whose Vectors Get Blended In
 
-How to compute a representation on the fly? By blending the target's neighbors --- the knob controls which. A graph model blends *across* users: it looks at every node linked to the target, other users included. A sequence model blends *along* one user's timeline: an RNN builds each state from its two incoming edges, the previous state and the current item, and a Transformer adds shortcut edges from every earlier state and lets attention weigh them. [Joshi (2025)](https://arxiv.org/abs/2506.22084) even titled a paper "Transformers are Graph Neural Networks". Essentially, a sequence model is a graph neural network that never leaves one user's chain.
+How to compute a representation on the fly? By blending the target's neighbors --- the knob controls which ones. A graph model blends *across* users: it looks at every node linked to the target, other users included. A sequence model blends *along* one user's timeline: an RNN builds each state from its two incoming edges, the previous state and the current item, and a Transformer adds shortcut edges from every earlier state and lets attention weigh them. [Joshi (2025)](https://arxiv.org/abs/2506.22084) even titled a paper "Transformers are Graph Neural Networks". A sequence model is just a graph neural network that never leaves one user's chain.
 
 Staying on one chain may not be a fatal flaw. An item that $u$ will engage with can be reached from $u$ in 3 ways, each a path:
 
