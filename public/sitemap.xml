@@ -2,192 +2,192 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>http://localhost:64068/categories/</loc>
+    <loc>http://localhost:64359/categories/</loc>
   </url><url>
-    <loc>http://localhost:64068/posts/</loc>
+    <loc>http://localhost:64359/posts/</loc>
   </url><url>
-    <loc>http://localhost:64068/posts/representation_learning/</loc>
+    <loc>http://localhost:64359/posts/representation_learning/</loc>
   </url><url>
-    <loc>http://localhost:64068/</loc>
+    <loc>http://localhost:64359/</loc>
   </url><url>
-    <loc>http://localhost:64068/categories/recommender-systems/</loc>
+    <loc>http://localhost:64359/categories/recommender-systems/</loc>
   </url><url>
-    <loc>http://localhost:64068/categories/representation-learning/</loc>
+    <loc>http://localhost:64359/categories/representation-learning/</loc>
   </url><url>
-    <loc>http://localhost:64068/notes/bereavement/</loc>
+    <loc>http://localhost:64359/notes/bereavement/</loc>
   </url><url>
-    <loc>http://localhost:64068/notes/</loc>
+    <loc>http://localhost:64359/notes/</loc>
   </url><url>
-    <loc>http://localhost:64068/categories/personal-reflections/</loc>
+    <loc>http://localhost:64359/categories/personal-reflections/</loc>
   </url><url>
-    <loc>http://localhost:64068/posts/llm_weight_editing/</loc>
+    <loc>http://localhost:64359/posts/llm_weight_editing/</loc>
   </url><url>
-    <loc>http://localhost:64068/categories/large-language-models/</loc>
+    <loc>http://localhost:64359/categories/large-language-models/</loc>
   </url><url>
-    <loc>http://localhost:64068/notes/meta_reflection/</loc>
+    <loc>http://localhost:64359/notes/meta_reflection/</loc>
   </url><url>
-    <loc>http://localhost:64068/notes/recsys_papers_2026/</loc>
+    <loc>http://localhost:64359/notes/recsys_papers_2026/</loc>
   </url><url>
-    <loc>http://localhost:64068/categories/literature-review/</loc>
+    <loc>http://localhost:64359/categories/literature-review/</loc>
   </url><url>
-    <loc>http://localhost:64068/categories/coding/</loc>
+    <loc>http://localhost:64359/categories/coding/</loc>
   </url><url>
-    <loc>http://localhost:64068/categories/distributed-systems/</loc>
+    <loc>http://localhost:64359/categories/distributed-systems/</loc>
   </url><url>
-    <loc>http://localhost:64068/posts/concurrency_101/</loc>
+    <loc>http://localhost:64359/posts/concurrency_101/</loc>
   </url><url>
-    <loc>http://localhost:64068/categories/career/</loc>
+    <loc>http://localhost:64359/categories/career/</loc>
   </url><url>
-    <loc>http://localhost:64068/categories/interview/</loc>
+    <loc>http://localhost:64359/categories/interview/</loc>
   </url><url>
-    <loc>http://localhost:64068/categories/machine-learning/</loc>
+    <loc>http://localhost:64359/categories/machine-learning/</loc>
   </url><url>
-    <loc>http://localhost:64068/posts/mle_interviews_2.0/</loc>
+    <loc>http://localhost:64359/posts/mle_interviews_2.0/</loc>
   </url><url>
-    <loc>http://localhost:64068/notes/stranger_things/</loc>
+    <loc>http://localhost:64359/notes/stranger_things/</loc>
   </url><url>
-    <loc>http://localhost:64068/notes/new_year_wish_2026/</loc>
+    <loc>http://localhost:64359/notes/new_year_wish_2026/</loc>
   </url><url>
-    <loc>http://localhost:64068/notes/ambition_and_answers/</loc>
+    <loc>http://localhost:64359/notes/ambition_and_answers/</loc>
   </url><url>
-    <loc>http://localhost:64068/categories/ml-infra/</loc>
+    <loc>http://localhost:64359/categories/ml-infra/</loc>
   </url><url>
-    <loc>http://localhost:64068/posts/ml_infra_interviews/</loc>
+    <loc>http://localhost:64359/posts/ml_infra_interviews/</loc>
   </url><url>
-    <loc>http://localhost:64068/notes/rag/</loc>
+    <loc>http://localhost:64359/notes/rag/</loc>
   </url><url>
-    <loc>http://localhost:64068/categories/llm/</loc>
+    <loc>http://localhost:64359/categories/llm/</loc>
   </url><url>
-    <loc>http://localhost:64068/categories/rag/</loc>
+    <loc>http://localhost:64359/categories/rag/</loc>
   </url><url>
-    <loc>http://localhost:64068/categories/search/</loc>
+    <loc>http://localhost:64359/categories/search/</loc>
   </url><url>
-    <loc>http://localhost:64068/categories/career-advice/</loc>
+    <loc>http://localhost:64359/categories/career-advice/</loc>
   </url><url>
-    <loc>http://localhost:64068/notes/project_complexity/</loc>
+    <loc>http://localhost:64359/notes/project_complexity/</loc>
   </url><url>
-    <loc>http://localhost:64068/categories/generative-recommendation/</loc>
+    <loc>http://localhost:64359/categories/generative-recommendation/</loc>
   </url><url>
-    <loc>http://localhost:64068/posts/generative_recommendation/</loc>
+    <loc>http://localhost:64359/posts/generative_recommendation/</loc>
   </url><url>
-    <loc>http://localhost:64068/notes/birthday_2025/</loc>
+    <loc>http://localhost:64359/notes/birthday_2025/</loc>
   </url><url>
-    <loc>http://localhost:64068/categories/gpu/</loc>
+    <loc>http://localhost:64359/categories/gpu/</loc>
   </url><url>
-    <loc>http://localhost:64068/posts/hardware_aware_transformers/</loc>
+    <loc>http://localhost:64359/posts/hardware_aware_transformers/</loc>
   </url><url>
-    <loc>http://localhost:64068/categories/ml-systems/</loc>
+    <loc>http://localhost:64359/categories/ml-systems/</loc>
   </url><url>
-    <loc>http://localhost:64068/categories/transformers/</loc>
+    <loc>http://localhost:64359/categories/transformers/</loc>
   </url><url>
-    <loc>http://localhost:64068/notes/beauty_of_dnn/</loc>
+    <loc>http://localhost:64359/notes/beauty_of_dnn/</loc>
   </url><url>
-    <loc>http://localhost:64068/notes/poem/</loc>
+    <loc>http://localhost:64359/notes/poem/</loc>
   </url><url>
-    <loc>http://localhost:64068/categories/memory/</loc>
+    <loc>http://localhost:64359/categories/memory/</loc>
   </url><url>
-    <loc>http://localhost:64068/notes/power_of_wish/</loc>
+    <loc>http://localhost:64359/notes/power_of_wish/</loc>
   </url><url>
-    <loc>http://localhost:64068/posts/career_reflection/</loc>
+    <loc>http://localhost:64359/posts/career_reflection/</loc>
   </url><url>
-    <loc>http://localhost:64068/notes/awakening/</loc>
+    <loc>http://localhost:64359/notes/awakening/</loc>
   </url><url>
-    <loc>http://localhost:64068/notes/ml_wishlist/</loc>
+    <loc>http://localhost:64359/notes/ml_wishlist/</loc>
   </url><url>
-    <loc>http://localhost:64068/posts/seq_user_modeling/</loc>
+    <loc>http://localhost:64359/posts/seq_user_modeling/</loc>
   </url><url>
-    <loc>http://localhost:64068/categories/information-retrieval/</loc>
+    <loc>http://localhost:64359/categories/information-retrieval/</loc>
   </url><url>
-    <loc>http://localhost:64068/notes/how_i_read_papers/</loc>
+    <loc>http://localhost:64359/notes/how_i_read_papers/</loc>
   </url><url>
-    <loc>http://localhost:64068/categories/writing/</loc>
+    <loc>http://localhost:64359/categories/writing/</loc>
   </url><url>
-    <loc>http://localhost:64068/posts/mle_interviews/</loc>
+    <loc>http://localhost:64359/posts/mle_interviews/</loc>
   </url><url>
-    <loc>http://localhost:64068/categories/ai/</loc>
+    <loc>http://localhost:64359/categories/ai/</loc>
   </url><url>
-    <loc>http://localhost:64068/categories/cognitive-science/</loc>
+    <loc>http://localhost:64359/categories/cognitive-science/</loc>
   </url><url>
-    <loc>http://localhost:64068/posts/human_vision/</loc>
+    <loc>http://localhost:64359/posts/human_vision/</loc>
   </url><url>
-    <loc>http://localhost:64068/categories/negative-sampling/</loc>
+    <loc>http://localhost:64359/categories/negative-sampling/</loc>
   </url><url>
-    <loc>http://localhost:64068/posts/negative_sampling/</loc>
+    <loc>http://localhost:64359/posts/negative_sampling/</loc>
   </url><url>
-    <loc>http://localhost:64068/categories/recommender-system/</loc>
+    <loc>http://localhost:64359/categories/recommender-system/</loc>
   </url><url>
-    <loc>http://localhost:64068/categories/multi-task-learning/</loc>
+    <loc>http://localhost:64359/categories/multi-task-learning/</loc>
   </url><url>
-    <loc>http://localhost:64068/posts/mtml/</loc>
+    <loc>http://localhost:64359/posts/mtml/</loc>
   </url><url>
-    <loc>http://localhost:64068/posts/ebr/</loc>
+    <loc>http://localhost:64359/posts/ebr/</loc>
   </url><url>
-    <loc>http://localhost:64068/categories/embedding/</loc>
+    <loc>http://localhost:64359/categories/embedding/</loc>
   </url><url>
-    <loc>http://localhost:64068/categories/vector-based-search/</loc>
+    <loc>http://localhost:64359/categories/vector-based-search/</loc>
   </url><url>
-    <loc>http://localhost:64068/notes/17_going_under/</loc>
+    <loc>http://localhost:64359/notes/17_going_under/</loc>
   </url><url>
-    <loc>http://localhost:64068/posts/attention_as_dict/</loc>
+    <loc>http://localhost:64359/posts/attention_as_dict/</loc>
   </url><url>
-    <loc>http://localhost:64068/categories/natural-language-processing/</loc>
+    <loc>http://localhost:64359/categories/natural-language-processing/</loc>
   </url><url>
-    <loc>http://localhost:64068/posts/ltr/</loc>
+    <loc>http://localhost:64359/posts/ltr/</loc>
   </url><url>
-    <loc>http://localhost:64068/categories/learning-to-rank/</loc>
+    <loc>http://localhost:64359/categories/learning-to-rank/</loc>
   </url><url>
-    <loc>http://localhost:64068/categories/autocomplete/</loc>
+    <loc>http://localhost:64359/categories/autocomplete/</loc>
   </url><url>
-    <loc>http://localhost:64068/posts/autocomplete/</loc>
+    <loc>http://localhost:64359/posts/autocomplete/</loc>
   </url><url>
-    <loc>http://localhost:64068/posts/perceptron/</loc>
+    <loc>http://localhost:64359/posts/perceptron/</loc>
   </url><url>
-    <loc>http://localhost:64068/notes/birthday_2024/</loc>
+    <loc>http://localhost:64359/notes/birthday_2024/</loc>
   </url><url>
-    <loc>http://localhost:64068/categories/algorithms/</loc>
+    <loc>http://localhost:64359/categories/algorithms/</loc>
   </url><url>
-    <loc>http://localhost:64068/posts/md_coding/</loc>
+    <loc>http://localhost:64359/posts/md_coding/</loc>
   </url><url>
-    <loc>http://localhost:64068/notes/empathy/</loc>
+    <loc>http://localhost:64359/notes/empathy/</loc>
   </url><url>
-    <loc>http://localhost:64068/posts/newgrads/</loc>
+    <loc>http://localhost:64359/posts/newgrads/</loc>
   </url><url>
-    <loc>http://localhost:64068/categories/data-science/</loc>
+    <loc>http://localhost:64359/categories/data-science/</loc>
   </url><url>
-    <loc>http://localhost:64068/notes/nothingness/</loc>
+    <loc>http://localhost:64359/notes/nothingness/</loc>
   </url><url>
-    <loc>http://localhost:64068/categories/jupyter/</loc>
+    <loc>http://localhost:64359/categories/jupyter/</loc>
   </url><url>
-    <loc>http://localhost:64068/categories/python/</loc>
+    <loc>http://localhost:64359/categories/python/</loc>
   </url><url>
-    <loc>http://localhost:64068/notes/python_env/</loc>
+    <loc>http://localhost:64359/notes/python_env/</loc>
   </url><url>
-    <loc>http://localhost:64068/notes/resolutions-2022/</loc>
+    <loc>http://localhost:64359/notes/resolutions-2022/</loc>
   </url><url>
-    <loc>http://localhost:64068/notes/guitar/</loc>
+    <loc>http://localhost:64359/notes/guitar/</loc>
   </url><url>
-    <loc>http://localhost:64068/categories/guitar/</loc>
+    <loc>http://localhost:64359/categories/guitar/</loc>
   </url><url>
-    <loc>http://localhost:64068/categories/music/</loc>
+    <loc>http://localhost:64359/categories/music/</loc>
   </url><url>
-    <loc>http://localhost:64068/categories/causal-inference/</loc>
+    <loc>http://localhost:64359/categories/causal-inference/</loc>
   </url><url>
-    <loc>http://localhost:64068/posts/causality/causality/</loc>
+    <loc>http://localhost:64359/posts/causality/causality/</loc>
   </url><url>
-    <loc>http://localhost:64068/categories/quasi-experiment/</loc>
+    <loc>http://localhost:64359/categories/quasi-experiment/</loc>
   </url><url>
-    <loc>http://localhost:64068/notes/cocosci/</loc>
+    <loc>http://localhost:64359/notes/cocosci/</loc>
   </url><url>
-    <loc>http://localhost:64068/posts/metrics/</loc>
+    <loc>http://localhost:64359/posts/metrics/</loc>
   </url><url>
-    <loc>http://localhost:64068/categories/metrics/</loc>
+    <loc>http://localhost:64359/categories/metrics/</loc>
   </url><url>
-    <loc>http://localhost:64068/categories/product/</loc>
+    <loc>http://localhost:64359/categories/product/</loc>
   </url><url>
-    <loc>http://localhost:64068/about/</loc>
+    <loc>http://localhost:64359/about/</loc>
   </url><url>
-    <loc>http://localhost:64068/graph/</loc>
+    <loc>http://localhost:64359/graph/</loc>
   </url><url>
-    <loc>http://localhost:64068/tags/</loc>
+    <loc>http://localhost:64359/tags/</loc>
   </url>
 </urlset>

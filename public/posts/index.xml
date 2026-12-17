@@ -12,7 +12,7 @@
     <lastBuildDate>Mon, 01 Jan 0001 00:00:00 +0000</lastBuildDate>
     <atom:link href="http://localhost:1313/posts/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Primitives of Representation: A Sequence is a Graph In Disguise</title>
+      <title>Primitives of Representation: A Sequence Is a Graph in Disguise</title>
       <link>http://localhost:1313/posts/representation_learning/</link>
       <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate><author>mycaptainmy@gmail.com (Yuan Meng)</author>
       <guid>http://localhost:1313/posts/representation_learning/</guid>

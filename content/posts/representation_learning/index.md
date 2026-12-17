@@ -1,5 +1,5 @@
 ---
-title: "Primitives of Representation: A Sequence is a Graph In Disguise"
+title: "Primitives of Representation: A Sequence Is a Graph in Disguise"
 date: 2026-12-16
 math: true
 categories: ["recommender systems", "representation learning"]
@@ -23,7 +23,7 @@ Perhaps representation learning models can all be described with a few primitive
 
 {{< admonition >}} I don't write about Meta internal models, unless they have become public knowledge. Opinions are my own and don't reflect that of Meta. {{< /admonition >}}
 
-# A Sequence is a Graph In Disguise
+# A Sequence Is a Graph in Disguise
 
 ## Sequence $\leftrightarrow$ Dynamic Graph $\rightarrow$ Static Graph
 
@@ -69,7 +69,7 @@ To keep the event order, the temporal graph attention network (TGAT; [Xu et al.,
 
 ## Shared Positive Pairs and Losses
 
-A graph model and a sequence model share the same positive pairs and the same loss. In fact, *both are trained to fit the same number*. That number, for a user and an item, is the log of how much more often than chance the user engages with the item. For $u$ and $i_1$ in our toy log, it is $\log \frac{2/4}{2/6} = \log 1.5$ --- $u$ spends 2 of their 4 engagements on $i_1$, an item that only takes up 2 of all 6 engagements. The graph model fits this ratio directly. The sequence model fits it moment by moment, and its ratios average to the same 1.5. Let's see proof in 4 steps.
+A graph model and a sequence model share the same positive pairs and the same loss. In fact, *both are trained to fit the same number*. That number, for a user and an item, is the log of how much more often than chance the user engages with the item. For $u$ and $i_1$ in our toy log, it is $\log \frac{2/4}{2/6} = \log 1.5$ --- $u$ spends 2 of their 4 engagements on $i_1$, an item that only takes up 2 of all 6 engagements. The graph model fits this ratio directly. The sequence model fits it moment by moment, and its ratios average to the same 1.5. Let's see the proof in 4 steps.
 
 **Step 1: Shared positives.** Every row of the log is a positive pair for each model. Both put the engaged item on one side. On the other, the graph model puts the user, and the sequence model puts the user's state before the engagement (everything that user has done so far).
 
@@ -109,7 +109,7 @@ $$\begin{aligned} \frac{\exp s(c, j)}{\sum_{k \in \mathcal{C}} \exp s(c, k)} &= 
 
 Line 1 sets the model's chance equal to the best guess. Line 2 moves both bottoms to the right --- each sums over the whole list and is the same for every candidate, so the left bottom divided by the right bottom is a constant $A$. Line 3 takes the log on both sides.
 
-So the best score is the log of how much more often than chance does $j$ go with $c$ , where "chance" is how often $j$ turns up as a negative. The constant $\log A$ shared by every candidate never changes the ranking, so we can take it to be zero. For the context $u$, the best scores are then $\log 1.5 \approx 0.41$ for $i_1$, and $\log 0.75 \approx -0.29$ for $i_2$ and $i_3$. A score above zero means "more often than chance", and below zero, "less often". With $q$ as popularity, this ratio is the pointwise mutual information that [Levy and Goldberg (2014)](https://proceedings.neurips.cc/paper/2014/hash/b78666971ceae55a8e87efb7cbfd9ad4-Abstract.html) found inside word2vec, and Weng's [tour](https://lilianweng.github.io/posts/2021-05-31-contrastive/) of contrastive learning covers the rest of the family.
+So the best score is the log of how much more often than chance $j$ goes with $c$, where "chance" is how often $j$ turns up as a negative. The constant $\log A$ shared by every candidate never changes the ranking, so we can take it to be zero. For the context $u$, the best scores are then $\log 1.5 \approx 0.41$ for $i_1$, and $\log 0.75 \approx -0.29$ for $i_2$ and $i_3$. A score above zero means "more often than chance", and below zero, "less often". With $q$ as popularity, this ratio is the pointwise mutual information that [Levy and Goldberg (2014)](https://proceedings.neurips.cc/paper/2014/hash/b78666971ceae55a8e87efb7cbfd9ad4-Abstract.html) found inside word2vec, and Weng's [tour](https://lilianweng.github.io/posts/2021-05-31-contrastive/) of contrastive learning covers the rest of the family.
 
 **Step 4: The two targets, side by side.** Step 3 never asked what the context was, so its result holds for both graph and sequence models. The two models' best scores differ only in the context $c$:
 
@@ -187,9 +187,9 @@ To turn this knob, we can give one model some of the other's pairs. A sequence m
 
 ## Push: What Counts as Chance
 
-Where the negatives are drawn from becomes "chance". Draw them in proportion to popularity, as in-batch negatives do, and item popularity is factored out from the model score. Draw them only from items that were shown but skipped, and a retriever turns into a ranker: it learns to split hairs among loosely relevant items, as opposed to finding them in the whole corpus. At Facebook Search, swapping random negatives for shown-but-skipped ones regresses Recall@K by 55% in absolute terms ([Huang et al., 2020](https://arxiv.org/abs/2006.11632)). So it goes to show while positives are similar, it's really the negatives that make or break or shape a model.
+Where the negatives are drawn from becomes "chance". Draw them in proportion to popularity, as in-batch negatives do, and item popularity is factored out from the model score. Draw them only from items that were shown but skipped, and a retriever turns into a ranker: it learns to split hairs among loosely relevant items, as opposed to finding them in the whole corpus. At Facebook Search, swapping random negatives for shown-but-skipped ones regresses Recall@K by 55% in absolute terms ([Huang et al., 2020](https://arxiv.org/abs/2006.11632)). So it goes to show while positives are similar, it's really the negatives that make, break, or shape a model.
 
-To turn this knob for a sequence model, we can let the graph pick the negatives. Another example from Pinterest: its graph model, [PinSage](https://arxiv.org/abs/1806.01973), ranks candidates by personalized PageRank and uses "near misses" close in the graph but not positively engaged as hard negatives.
+To turn this knob for a sequence model, we can let the graph pick the negatives. Another example from Pinterest: its graph model, [PinSage](https://arxiv.org/abs/1806.01973), ranks candidates by personalized PageRank and uses "near misses", close in the graph but not positively engaged, as hard negatives.
 
 ## Order: Whether Time Is Kept
 
@@ -208,7 +208,7 @@ We can store each representation as a row in an embedding table and learn it dir
 
 The two are closer than they look, because a stored row is a blend of other rows, too. Each time a training batch contains $u$, a gradient step adds a little of each engaged item's row to $u$'s row, and takes away a little of each sampled negative's. Over many steps, $u$'s row becomes a blend of the rows of $i_1$, $i_2$, and $i_3$, the items it engaged with. Those rows are themselves blends: $i_2$'s is built from $u$'s and $v$'s. So through $i_2$, $u$'s row picks up a little of $v$, a user it never shares a pair with.
 
-A computed model does the same kind of blending, but every time it is called: a graph network averages a node's neighbors, and attention in a sequence model weighs the items in a history. Training no longer just writes into a user's stored row, but the shared weights in the network and the corresponding item vectors. So the "store" knob decides when a vector is put together, and where the model knowledge is kept:
+A computed model does the same kind of blending, but every time it is called: a graph network averages a node's neighbors, and attention in a sequence model weighs the items in a history. Training no longer writes into a user's stored row, but into the shared weights in the network and the corresponding item vectors. So the "store" knob decides when a vector is put together, and where the model knowledge is kept:
 
 | | Stored | Computed |
 |---|---|---|
@@ -256,27 +256,9 @@ We rarely need to walk all the way. Which knob is worth turning depends on where
 
 Linguists say that you know a word by the company it keeps. The same holds for every vector in this post. A vector is an average of the company it was trained to keep. "Graph" or "sequence" says who counts as company, and if we remember the order they came in. What the vector is good for downstream is settled there too, by which things its pairs wire together. When models disagree, there are only five places to look, and when one of them falls short, we turn those knobs.
 
-# Appendix A: References
+# Appendix A: Attention $\leftrightarrow$ kNN $\leftrightarrow$ k-Means
 
-## On Sequences and Graphs
-1. Random walks turn a graph into "sentences" 👉 [*DeepWalk: Online Learning of Social Representations*](https://arxiv.org/abs/1403.6652) (2014) by Perozzi et al., *KDD*.
-2. Alibaba's round trip from sessions to an item graph and back to walks 👉 [*Billion-scale Commodity Embedding for E-commerce Recommendation in Alibaba*](https://arxiv.org/abs/1803.02349) (2018) by Wang et al., *KDD*.
-3. Attention over a node's time-stamped neighbors 👉 [*Inductive Representation Learning on Temporal Graphs*](https://arxiv.org/abs/2002.07962) (2020) by Xu et al., *ICLR*.
-4. A memory on every node, updated at each event 👉 [*Temporal Graph Networks for Deep Learning on Dynamic Graphs*](https://arxiv.org/abs/2006.10637) (2020) by Rossi et al., *arXiv*.
-5. InfoNCE and the density ratio it estimates 👉 [*Representation Learning with Contrastive Predictive Coding*](https://arxiv.org/abs/1807.03748) (2018) by van den Oord et al., *arXiv*.
-6. Word2vec's negative sampling factorizes a shifted PMI matrix 👉 [*Neural Word Embedding as Implicit Matrix Factorization*](https://proceedings.neurips.cc/paper/2014/hash/b78666971ceae55a8e87efb7cbfd9ad4-Abstract.html) (2014) by Levy and Goldberg, *NeurIPS*.
-7. Positive pairs as edges, a contrastive loss as spectral decomposition 👉 [*Provable Guarantees for Self-Supervised Deep Learning with Spectral Contrastive Loss*](https://arxiv.org/abs/2106.04156) (2021) by HaoChen et al., *NeurIPS*.
-
-## On Representation Primitives
-8. The textbooks where these ideas live chapters apart 👉 [*Probabilistic Machine Learning: An Introduction*](https://probml.github.io/pml-book/book1.html) (2022) and [*Advanced Topics*](https://probml.github.io/pml-book/book2.html) (2023) by Kevin P. Murphy, *MIT Press*.
-9. The title says it all 👉 [*Transformers are Graph Neural Networks*](https://arxiv.org/abs/2506.22084) (2025) by Joshi, *arXiv*.
-10. Graph convolution with everything but neighbor averaging stripped away 👉 [*LightGCN: Simplifying and Powering Graph Convolution Network for Recommendation*](https://arxiv.org/abs/2002.02126) (2020) by He et al., *SIGIR*.
-11. Attention's three kinds of fixed points 👉 [*Hopfield Networks is All You Need*](https://arxiv.org/abs/2008.02217) (2021) by Ramsauer et al., *ICLR*.
-12. Over 23 losses as one KL divergence 👉 [*I-Con: A Unifying Framework for Representation Learning*](https://arxiv.org/abs/2504.16929) (2025) by Alshammari et al., *ICLR*.
-
-# Appendix B: Attention $\leftrightarrow$ kNN $\leftrightarrow$ k-Means
-
-Sequence and graph models are only two examples amongst many. What fascinates me is that, more broadly, deep learning methods are deeply connected via shared primitives, often one twist of the knob apart. My favorite example is how softmax attention, kNN, and k-means are the same thing. Take the 3 items as a memory: $i_1 = (1, 0)$, $i_2 = (0.8, 0.6)$, $i_3 = (0, 1)$. The two brand-$A$ items point in similar directions; the brand-$B$ item is off on its own. A new brand-$A$ item arrives as a query, $q = (0.96, 0.28)$, with dot products 0.96, 0.94, and 0.28 against the memory. What should the memory answer?
+Sequence and graph models are only two examples amongst many. What fascinates me is that, more broadly, deep learning methods are deeply connected via shared primitives, often one twist of the knob apart. My favorite example is how softmax attention, kNN, and k-means are the same thing. Take the 3 items as a memory: $i_1 = (1, 0)$, $i_2 = (0.8, 0.6)$, $i_3 = (0, 1)$. The two brand-$A$ items point in similar directions; the brand-$B$ item is off on its own. A new brand-$A$ item arrives as a query, $q = (0.96, 0.28)$, with dot products 0.96, 0.936, and 0.28 against the memory. What should the memory answer?
 
 - **Softmax attention** answers with a weighted average of the memory, with weights $w_j \propto \exp(q \cdot i_j / \tau)$ (see my {{< backlink "attention_as_dict" "post" >}} on attention as a soft dictionary lookup).
 - **kNN** answers with the plain average of the top $k$: the same weights, rounded to $1/k$ or $0$.
@@ -294,3 +276,21 @@ Sequence and graph models are only two examples amongst many. What fascinates me
 At $\tau = 0.2$, attention puts weights of 0.52, 0.46, and 0.02 on the three items; kNN with $k = 2$ rounds them to 0.5, 0.5, and 0. A dial controls how many neighbors blend into the answer. The only other difference is *store* again: attention and kNN average when the query arrives, while k-means averaged ahead of time and kept the result. [Ramsauer et al. (2021)](https://arxiv.org/abs/2008.02217) proved the general version: attention is the update rule of a modern Hopfield network, and what it settles on comes in exactly these three kinds --- an average of everything, an average of a subset, or one stored pattern. Recommenders have walked the dial too: YouTube mean-pooled the watch history ([Covington et al., 2016](https://research.google/pubs/deep-neural-networks-for-youtube-recommendations/)), [DIN](https://arxiv.org/abs/1706.06978) let the candidate set the weights, [SIM](https://arxiv.org/abs/2006.05639) took the top $k$ first, and [PinnerSage](https://arxiv.org/abs/2007.03634) kept a few clusters per user (see my {{< backlink "seq_user_modeling" "post" >}} on sequential user modeling).
 
 For readers who want the theorem instead of the toy: [I-Con](https://arxiv.org/abs/2504.16929) shows that over 23 objectives --- k-means, t-SNE, contrastive learning, and cross-entropy classification among them --- minimize a single KL divergence between two distributions over each point's neighbors, one from the data and one from the model.
+
+# Appendix B: References
+
+## On Sequences and Graphs
+1. Random walks turn a graph into "sentences" 👉 [*DeepWalk: Online Learning of Social Representations*](https://arxiv.org/abs/1403.6652) (2014) by Perozzi et al., *KDD*.
+2. Alibaba's round trip from sessions to an item graph and back to walks 👉 [*Billion-scale Commodity Embedding for E-commerce Recommendation in Alibaba*](https://arxiv.org/abs/1803.02349) (2018) by Wang et al., *KDD*.
+3. Attention over a node's time-stamped neighbors 👉 [*Inductive Representation Learning on Temporal Graphs*](https://arxiv.org/abs/2002.07962) (2020) by Xu et al., *ICLR*.
+4. A memory on every node, updated at each event 👉 [*Temporal Graph Networks for Deep Learning on Dynamic Graphs*](https://arxiv.org/abs/2006.10637) (2020) by Rossi et al., *arXiv*.
+5. InfoNCE and the density ratio it estimates 👉 [*Representation Learning with Contrastive Predictive Coding*](https://arxiv.org/abs/1807.03748) (2018) by van den Oord et al., *arXiv*.
+6. Word2vec's negative sampling factorizes a shifted PMI matrix 👉 [*Neural Word Embedding as Implicit Matrix Factorization*](https://proceedings.neurips.cc/paper/2014/hash/b78666971ceae55a8e87efb7cbfd9ad4-Abstract.html) (2014) by Levy and Goldberg, *NeurIPS*.
+7. Positive pairs as edges, a contrastive loss as spectral decomposition 👉 [*Provable Guarantees for Self-Supervised Deep Learning with Spectral Contrastive Loss*](https://arxiv.org/abs/2106.04156) (2021) by HaoChen et al., *NeurIPS*.
+
+## On Representation Primitives
+8. The textbooks where these ideas live chapters apart 👉 [*Probabilistic Machine Learning: An Introduction*](https://probml.github.io/pml-book/book1.html) (2022) and [*Advanced Topics*](https://probml.github.io/pml-book/book2.html) (2023) by Kevin P. Murphy, *MIT Press*.
+9. The title says it all 👉 [*Transformers are Graph Neural Networks*](https://arxiv.org/abs/2506.22084) (2025) by Joshi, *arXiv*.
+10. Graph convolution with everything but neighbor averaging stripped away 👉 [*LightGCN: Simplifying and Powering Graph Convolution Network for Recommendation*](https://arxiv.org/abs/2002.02126) (2020) by He et al., *SIGIR*.
+11. Attention's three kinds of fixed points 👉 [*Hopfield Networks is All You Need*](https://arxiv.org/abs/2008.02217) (2021) by Ramsauer et al., *ICLR*.
+12. Over 23 losses as one KL divergence 👉 [*I-Con: A Unifying Framework for Representation Learning*](https://arxiv.org/abs/2504.16929) (2025) by Alshammari et al., *ICLR*.

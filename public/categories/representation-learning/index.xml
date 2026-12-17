@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Representation learning on Yuan Meng</title>
-    <link>http://localhost:64068/categories/representation-learning/</link>
+    <link>http://localhost:64359/categories/representation-learning/</link>
     <description>Recent content in Representation learning on Yuan Meng</description>
     <generator>Hugo</generator>
     <language>en-us</language>
@@ -10,12 +10,12 @@
     <webMaster>mycaptainmy@gmail.com (Yuan Meng)</webMaster>
     <copyright>Yuan Meng</copyright>
     <lastBuildDate>Mon, 01 Jan 0001 00:00:00 +0000</lastBuildDate>
-    <atom:link href="http://localhost:64068/categories/representation-learning/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="http://localhost:64359/categories/representation-learning/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Primitives of Representation: A Sequence is a Graph In Disguise</title>
-      <link>http://localhost:64068/posts/representation_learning/</link>
+      <link>http://localhost:64359/posts/representation_learning/</link>
       <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate><author>mycaptainmy@gmail.com (Yuan Meng)</author>
-      <guid>http://localhost:64068/posts/representation_learning/</guid>
+      <guid>http://localhost:64359/posts/representation_learning/</guid>
       <description>&lt;p&gt;I use a graph to track my blogposts and find that it all comes back to representation learning. The theme is quite fitting, for now I am an ML engineer in a representation learning org at Meta Ranking AI.&lt;/p&gt;&#xA;&lt;figure&gt;&lt;img src=&#34;https://www.dropbox.com/scl/fi/mdnfg1bly5qb4bjq5d2lv/Screenshot-2026-12-13-at-10.45.19-AM.png?rlkey=r6dfzkmmgc570ddiq2vnke7rc&amp;amp;st=ba7qaxex&amp;amp;raw=1&#34; width=&#34;1800&#34;&gt;&#xA;&lt;/figure&gt;&#xA;&#xA;&lt;p&gt;I recently enjoyed reading my colleague&amp;rsquo;s &lt;a href=&#34;https://renee-jia.github.io/research-blog/&#34;&gt;blog&lt;/a&gt;, in which she said all sequence models aim to &amp;ldquo;know someone a bit better.&amp;rdquo; Well, doesn&amp;rsquo;t every representation model, including the human mind? In life, you get to know someone by looking at the people around them (a social graph) and the things they&amp;rsquo;ve done over time (an action sequence).&lt;/p&gt;&#xA;&lt;p&gt;At most companies, each representation learning method has its own turf (a team or an org with a dedicated scope) &amp;mdash; like in classic ML textbooks such as Murphy (&lt;a href=&#34;https://probml.github.io/pml-book/book1.html&#34;&gt;2022&lt;/a&gt;, &lt;a href=&#34;https://probml.github.io/pml-book/book2.html&#34;&gt;2023&lt;/a&gt;), each one gets its own chapter, hundreds of pages apart. But it hit me now, having worked on graph and sequence models back and forth, that &lt;em&gt;a sequence is a graph in disguise&lt;/em&gt;. Nodes are user states over time and engaged items; edges connect one&amp;rsquo;s past and future and from a state to items engaged in it.&lt;/p&gt;</description>
     </item>
   </channel>
